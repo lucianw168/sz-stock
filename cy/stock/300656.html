@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>300656 K线图</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <link rel="stylesheet" href="../static/style.css">
+    
+<script src="../static/echarts.min.js"></script>
+<style>
+@media (max-width: 600px) {
+  nav { flex-wrap:wrap; overflow:visible; gap:8px; padding:12px 16px; }
+  nav ul { flex-wrap:wrap; gap:8px 16px; white-space:normal; }
+  nav .market-links { padding:8px 0 0; border-left:0; border-top:1px solid #1E2A3A; width:100%; }
+  #kline-chart { height:800px!important; }
+}
+</style>
+
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a class="brand" href="../index.html">CY</a></li>
+            <li><a href="../index.html">今日选股</a></li>
+            <li><a href="../history.html">历史记录</a></li>
+            <li><a href="../index.html#second">二次启动</a></li>
+            <li><a href="../index.html#bottom">底部异动</a></li>
+            <li><a href="../index.html#first_open">一字首开</a></li>
+            <li><a href="../index.html#abc">ABC调整浪</a></li>
+            <li><a href="../index.html#manual">手工精选</a></li>
+            <li><a href="../index.html#monitor">运行监测</a></li>
+        </ul>
+        <ul class="market-links">
+            <li><a class="market-btn" href="../../index.html" style="background:#30363d;color:#fff">🏠首页</a></li>
+            <li><a class="market-btn" href="../../news/index.html" style="background:#9c27b0;color:#fff">早盘必读</a></li>
+            <li><a class="market-btn" href="../../analyzer/search.html" style="background:#f0883e;color:#fff">🔍个股分析</a></li>
+            <li><a class="market-btn" href="../../sz/index.html">SZ</a></li>
+            <li><a class="market-btn" href="../../sh/index.html">SH</a></li>
+            <li><a class="market-btn" href="../../kc/index.html">KC</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        
+        
+<div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem">
+    <a id="product-return" href="../../index.html#overview">返回选股</a>
+    <a href="../../analyzer/search.html?q=300656">公司与资金分析</a>
+    <a href="../../news/index.html">市场简报</a>
+</div>
+<h1 style="font-size:1.6rem;overflow-wrap:anywhere"> 300656</h1>
+
+<p id="chart-period" style="font-size:0.85rem;color:var(--text-secondary)">复权价格 · 成交量（手） · ADX / RSI / OBV</p>
+<div id="kline-chart" style="width:100%;height:860px;min-width:0;margin:1rem 0"></div>
+<p id="chart-unavailable" role="status" hidden>该股票行情暂不可用，历史选股记录仍保留。</p>
+
+
+<h2 class="section-title">策略选股记录</h2>
+<div class="overflow-auto">
+<table>
+    <thead>
+        <tr><th>日期</th><th>策略</th></tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            
+            <td><a href="../days/2026-11-30.html">2026-11-30</a></td>
+            <td><a href="../strategy/OBV涨停梦.html">OBV涨停梦</a></td>
+            
+        </tr>
+        
+    </tbody>
+</table>
+</div>
+
+
+    </main>
+
+    <footer>
+        <p>CY 创业板量化选股系统 v2.0 | 数据来源: 深交所 | 生成于 2026-11-30 10:27 | 仅供研究参考</p>
+        <p style="font-size:0.75em;opacity:0.6">
+            build 18a3d269215 · 
+            data_as_of 2026-11-30 · 
+            backtest_window 250d · 
+            <a href="../../methodology.html" style="color:inherit">方法论</a>
+        </p>
+    </footer>
+
+    
+<script>
+(function() {
+    var data = {"adx": [19.58, 20.41, 21.94, 20.39, 19.38, 18.51, 19.24, 18.48, 17.81, 17.06, 16.4, 15.86, 21.22, 26.15, 31.8, 36.75, 39.64, 41.48, 43.09, 39.43, 37.77, 37.91, 34.81, 32.19, 30.69, 30.98, 31.24, 32.76, 34.72, 37.32, 37.7, 34.84, 33.46, 34.02, 34.36, 32.7, 31.24, 31.99, 34.16, 36.6, 38.73, 38.93, 34.25, 30.15, 26.56, 23.42, 21.74, 21.64, 19.41, 18.84, 19.4, 19.89, 20.22, 20.51, 18.49, 20.97, 19.09, 16.99, 17.46, 18.71], "adxr": [25.42, 25.69, 24.66, 22.85, 21.26, 19.71, 19.3, 19.03, 19.11, 19.5, 18.39, 17.62, 19.86, 22.69, 25.14, 27.28, 28.35, 28.94, 29.47, 30.32, 31.96, 34.86, 35.78, 35.91, 36.08, 37.03, 35.33, 35.26, 36.31, 36.07, 34.94, 32.77, 32.22, 32.63, 33.56, 33.71, 34.28, 34.85, 34.5, 35.03, 36.37, 36.65, 33.47, 30.7, 29.28, 28.79, 29.17, 30.18, 29.17, 26.55, 24.77, 23.22, 21.82, 21.13, 20.06, 20.19, 18.97, 18.19, 18.68, 19.47], "crsi": [36.91, 41.55, 26.27, 40.84, 38.87, 41.19, 42.49, 61.93, 51.45, 41.68, 34.84, 41.57, 79.05, 70.61, 75.82, 65.93, 51.5, 49.43, 53.86, 50.58, 57.99, 46.11, 55.42, 43.99, 42.62, 28.87, 35.24, 32.91, 24.68, 22.71, 35.46, 37.8, 49.55, 39.55, 35.58, 36.05, 39.37, 44.78, 36.62, 26.02, 31.7, 49.67, 65.81, 52.49, 45.65, 51.8, 45.35, 46.74, 44.84, 40.38, 29.07, 29.19, 53.15, 51.77, 50.43, 51.37, 53.11, 34.23, 60.67, null], "dates": ["2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-08", "2026-10-09", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-30"], "minus_dm": [2.67, 2.61, 2.62, 2.29, 2.13, 1.86, 2.09, 1.83, 1.6, 2.31, 2.02, 1.77, 1.55, 1.35, 1.18, 1.04, 1.37, 1.41, 1.23, 2.76, 2.41, 2.11, 3.23, 4.85, 4.85, 5.59, 4.89, 5.46, 5.43, 5.77, 5.05, 4.42, 4.66, 5.57, 4.88, 4.27, 3.73, 4.66, 5.49, 5.41, 4.73, 4.14, 3.62, 3.17, 2.77, 2.43, 2.12, 1.86, 2.31, 2.94, 3.06, 2.68, 2.34, 2.05, 2.6, 2.28, 3.97, 4.1, 3.58, 3.14], "obv": [2913627, 2878858, 2841878, 2879195, 2842153, 2877333, 2848140, 2928010, 2865902, 2820107, 2852647, 2888462, 3017663, 2873960, 3048006, 2943220, 2867828, 2946644, 2901467, 2838836, 2924306, 3024877, 2962948, 2896281, 2837055, 2888094, 2855085, 2813335, 2772818, 2735565, 2768013, 2819416, 2774639, 2846664, 2813892, 2766232, 2812807, 2756280, 2703618, 2771236, 2731887, 2785443, 2866680, 2811172, 2769893, 2815721, 2846151, 2808403, 2781255, 2746882, 2708492, 2740389, 2825460, 2748877, 2813960, 2887878, 2817905, 2769658, 2858372, 2890758], "ohlc": [[25.01, 25.64, 24.75, 25.74], [25.56, 24.78, 24.48, 25.61], [24.5, 24.61, 24.14, 25.05], [24.8, 25.16, 24.63, 25.78], [25.29, 24.87, 24.51, 25.71], [25.12, 25.13, 24.89, 25.6], [25.2, 24.6, 24.43, 25.39], [24.59, 25.92, 24.56, 26.66], [25.79, 24.91, 24.63, 25.84], [24.52, 24.21, 23.72, 24.64], [24.05, 24.42, 23.62, 24.74], [24.3, 24.64, 24.3, 25.6], [24.66, 29.57, 24.36, 29.57], [28.48, 28.58, 28.48, 29.9], [29.0, 31.72, 29.0, 32.16], [31.58, 30.19, 30.07, 31.64], [30.61, 29.76, 29.61, 30.88], [29.9, 30.06, 29.4, 30.4], [29.98, 29.58, 29.48, 30.3], [29.58, 28.3, 27.8, 29.67], [28.26, 29.73, 28.08, 30.6], [29.73, 29.92, 29.69, 31.8], [30.13, 28.5, 28.31, 30.23], [28.35, 27.59, 26.28, 28.42], [27.4, 25.71, 25.68, 27.76], [24.79, 26.04, 24.33, 26.37], [25.78, 25.25, 25.18, 26.14], [24.5, 24.2, 24.0, 24.96], [24.8, 23.58, 23.35, 24.89], [23.19, 23.19, 22.33, 23.55], [23.16, 24.13, 22.94, 24.25], [24.35, 24.71, 24.19, 25.65], [24.55, 23.45, 23.4, 24.92], [22.99, 23.98, 21.9, 24.13], [23.86, 23.6, 23.28, 24.19], [23.8, 22.69, 22.66, 25.0], [22.92, 23.37, 22.72, 23.71], [22.89, 21.45, 21.33, 23.02], [20.72, 19.92, 19.91, 21.45], [20.26, 20.32, 19.31, 20.67], [20.29, 19.75, 19.7, 20.6], [19.57, 20.96, 19.4, 21.11], [20.5, 22.69, 20.44, 23.3], [21.5, 21.9, 21.16, 22.72], [22.28, 21.2, 21.16, 22.43], [21.71, 22.12, 21.64, 22.27], [21.98, 22.52, 21.88, 22.68], [22.6, 22.1, 21.93, 23.25], [22.0, 21.4, 21.25, 22.56], [21.44, 20.59, 20.33, 22.05], [20.59, 20.19, 19.84, 21.27], [20.61, 20.56, 20.02, 21.05], [20.84, 21.52, 20.16, 23.3], [20.88, 20.3, 20.2, 21.61], [19.8, 21.08, 19.39, 21.1], [21.77, 21.61, 21.38, 23.73], [21.35, 19.4, 19.4, 21.4], [19.73, 19.0, 18.78, 19.88], [19.08, 21.82, 18.81, 21.92], [21.6, 22.53, 21.31, 22.65]], "plus_dm": [1.74, 1.52, 1.33, 1.9, 1.66, 1.45, 1.27, 2.38, 2.08, 1.82, 1.6, 2.26, 5.94, 5.53, 7.1, 6.21, 5.44, 4.76, 4.16, 3.64, 4.12, 4.8, 4.2, 3.68, 3.22, 2.81, 2.46, 2.16, 1.89, 1.65, 2.14, 3.28, 2.87, 2.51, 2.25, 2.78, 2.43, 2.13, 1.86, 1.63, 1.43, 1.76, 3.73, 3.26, 2.86, 2.5, 2.6, 2.84, 2.49, 2.18, 1.9, 1.67, 3.71, 3.24, 2.84, 5.11, 4.47, 3.92, 5.47, 5.51], "rsi12": [45.3, 41.49, 40.76, 44.26, 42.8, 44.59, 41.7, 50.43, 44.82, 41.35, 42.8, 44.37, 66.73, 61.33, 69.79, 62.52, 60.59, 61.49, 59.12, 53.15, 58.28, 58.94, 52.27, 48.44, 41.58, 43.12, 40.34, 36.88, 34.96, 33.75, 39.27, 42.5, 37.75, 40.79, 39.29, 35.84, 40.12, 33.28, 28.99, 31.51, 29.86, 37.44, 46.46, 43.35, 40.71, 45.47, 47.47, 45.55, 42.44, 39.07, 37.47, 39.96, 46.03, 40.37, 45.08, 48.11, 38.44, 36.98, 51.28, 54.14], "rsi6": [41.52, 32.59, 31.01, 41.95, 38.12, 43.65, 35.82, 58.22, 44.09, 36.69, 40.3, 44.29, 80.09, 69.35, 79.71, 66.56, 63.05, 64.61, 59.76, 48.19, 58.87, 60.18, 46.82, 39.99, 29.37, 33.11, 28.74, 23.74, 21.13, 19.52, 34.1, 41.89, 32.02, 39.25, 35.96, 28.98, 39.51, 26.3, 19.93, 25.58, 22.83, 39.45, 55.79, 48.6, 42.75, 51.89, 55.59, 50.68, 43.07, 35.64, 32.33, 38.65, 52.46, 39.05, 49.05, 55.05, 34.62, 32.04, 58.33, 62.69], "volume": [36865, 34769, 36979, 37316, 37042, 35179, 29192, 79870, 62108, 45794, 32540, 35815, 129200, 143703, 174045, 104785, 75391, 78816, 45177, 62631, 85470, 100570, 61929, 66666, 59226, 51038, 33009, 41749, 40517, 37253, 32448, 51403, 44777, 72025, 32772, 47660, 46575, 56526, 52662, 67617, 39349, 53556, 81236, 55507, 41279, 45828, 30429, 37748, 27148, 34372, 38389, 31896, 85071, 76583, 65083, 73917, 69972, 48247, 88713, 32385]};
+    var query = new URLSearchParams(location.search);
+    var product = query.get('product');
+    var back = query.get('return');
+    if (back && /^#(overview|history|second|bottom|first_open|abc|manual)(\?|$)/.test(back)) {
+        document.getElementById('product-return').href = '../../index.html' + back;
+    } else if (['second','bottom','first_open','abc','manual'].includes(product)) {
+        var chosen = query.get('signal');
+        document.getElementById('product-return').href = '../../index.html#' + product +
+            (/^\d{4}-\d{2}-\d{2}$/.test(chosen || '') ? '?date=' + chosen + '&range=all' : '');
+    }
+    if (!data.dates || !data.dates.length || !window.echarts) {
+        document.getElementById('kline-chart').hidden = true;
+        document.getElementById('chart-unavailable').hidden = false;
+        return;
+    }
+    document.getElementById('chart-period').textContent = data.dates[0]+' 至 '+data.dates[data.dates.length-1]+' · 复权价格 · 成交量（手） · ADX / RSI / OBV';
+    var chart = echarts.init(document.getElementById('kline-chart'));
+
+    var gridColor = '#1E2A3A';
+    var textColor = '#9FB0C6';
+    var upColor = '#ec0000', downColor = '#00da3c';
+
+    // Determine volume colors based on OHLC close vs open
+    var volumeColor = data.volume.map(function(v, i) {
+        var c = data.ohlc[i];
+        return c[1] >= c[0] ? upColor : downColor;  // close >= open
+    });
+
+    chart.setOption({
+        backgroundColor: 'transparent',
+        animation: false,
+        tooltip: {
+            trigger: 'axis',
+            axisPointer: { type: 'cross', crossStyle: { color: textColor } },
+            backgroundColor: '#101A2E',
+            borderColor: gridColor,
+            textStyle: { color: '#E6EDF7', fontSize: 12 }
+        },
+        axisPointer: { link: [{ xAxisIndex: 'all' }] },
+        legend: {
+            data: ['ADX', 'ADXR', '+DM', '-DM', 'CRSI', 'RSI-6', 'RSI-12', 'OBV'],
+            top: 0, type: 'scroll',
+            textStyle: { fontSize: 10, color: textColor }
+        },
+        dataZoom: [
+            { type: 'inside', xAxisIndex: [0,1,2,3,4], start: 0, end: 100 },
+            { type: 'slider', xAxisIndex: [0,1,2,3,4], bottom: 5, height: 20, borderColor: gridColor, backgroundColor: '#0B1220', dataBackground: { lineStyle: { color: gridColor }, areaStyle: { color: 'rgba(76,141,255,0.1)' } }, fillerColor: 'rgba(76,141,255,0.15)', handleStyle: { color: '#4C8DFF' }, textStyle: { color: textColor } }
+        ],
+        grid: [
+            { left: 60, right: 20, top: '5%',  height: '28%' },
+            { left: 60, right: 20, top: '35%', height: '10%' },
+            { left: 60, right: 20, top: '48%', height: '13%' },
+            { left: 60, right: 20, top: '64%', height: '13%' },
+            { left: 60, right: 20, top: '80%', height: '13%' }
+        ],
+        xAxis: [
+            { type: 'category', data: data.dates, gridIndex: 0, axisLabel: { show: false }, axisTick: { show: false }, axisLine: { lineStyle: { color: gridColor } } },
+            { type: 'category', data: data.dates, gridIndex: 1, axisLabel: { show: false }, axisTick: { show: false }, axisLine: { lineStyle: { color: gridColor } } },
+            { type: 'category', data: data.dates, gridIndex: 2, axisLabel: { show: false }, axisTick: { show: false }, axisLine: { lineStyle: { color: gridColor } } },
+            { type: 'category', data: data.dates, gridIndex: 3, axisLabel: { show: false }, axisTick: { show: false }, axisLine: { lineStyle: { color: gridColor } } },
+            { type: 'category', data: data.dates, gridIndex: 4, axisLabel: { color: textColor, fontSize: 10 }, axisLine: { lineStyle: { color: gridColor } } }
+        ],
+        yAxis: [
+            { gridIndex: 0, scale: true, splitArea: { show: false }, splitLine: { lineStyle: { color: gridColor } }, axisLine: { lineStyle: { color: gridColor } }, axisLabel: { color: textColor }, name: '价格', nameTextStyle: { fontSize: 10, color: textColor } },
+            { gridIndex: 1, scale: true, splitLine: { lineStyle: { color: gridColor } }, axisLine: { lineStyle: { color: gridColor } }, axisLabel: { color: textColor, formatter: function(v) { return v >= 1e6 ? (v/1e6).toFixed(1)+'M' : v >= 1e3 ? (v/1e3).toFixed(0)+'K' : v; } }, name: '成交量', nameTextStyle: { fontSize: 10, color: textColor } },
+            { gridIndex: 2, scale: true, splitLine: { lineStyle: { color: gridColor } }, axisLine: { lineStyle: { color: gridColor } }, axisLabel: { color: textColor }, name: 'ADX', nameTextStyle: { fontSize: 10, color: textColor } },
+            { gridIndex: 3, scale: true, splitLine: { lineStyle: { color: gridColor } }, axisLine: { lineStyle: { color: gridColor } }, axisLabel: { color: textColor }, name: 'RSI/CRSI', nameTextStyle: { fontSize: 10, color: textColor } },
+            { gridIndex: 4, scale: true, splitLine: { lineStyle: { color: gridColor } }, axisLine: { lineStyle: { color: gridColor } }, axisLabel: { color: textColor, fontSize: 10, formatter: function(v) { var a = Math.abs(v); return a >= 1e9 ? (v/1e9).toFixed(1)+'B' : a >= 1e6 ? (v/1e6).toFixed(1)+'M' : a >= 1e3 ? (v/1e3).toFixed(0)+'K' : v; } }, name: 'OBV', nameTextStyle: { fontSize: 10, color: textColor } }
+        ],
+        series: [
+            // Grid 0: Candlestick
+            {
+                type: 'candlestick',
+                data: data.ohlc,
+                xAxisIndex: 0, yAxisIndex: 0,
+                itemStyle: { color: upColor, color0: downColor, borderColor: upColor, borderColor0: downColor }
+            },
+            // Grid 1: Volume bars
+            {
+                type: 'bar',
+                data: data.volume,
+                xAxisIndex: 1, yAxisIndex: 1,
+                name: '成交量',
+                barWidth: '60%',
+                itemStyle: {
+                    color: function(params) { return volumeColor[params.dataIndex]; }
+                }
+            },
+            // Grid 2: ADX / ADXR / +DM / -DM
+            { type: 'line', data: data.adx, xAxisIndex: 2, yAxisIndex: 2, name: 'ADX', symbol: 'none', lineStyle: { width: 1, color: '#4caf50' } },
+            { type: 'line', data: data.adxr, xAxisIndex: 2, yAxisIndex: 2, name: 'ADXR', symbol: 'none', lineStyle: { width: 1, color: '#ff9800' } },
+            { type: 'line', data: data.plus_dm, xAxisIndex: 2, yAxisIndex: 2, name: '+DM', symbol: 'none', lineStyle: { width: 1, color: '#f44336' } },
+            { type: 'line', data: data.minus_dm, xAxisIndex: 2, yAxisIndex: 2, name: '-DM', symbol: 'none', lineStyle: { width: 1, color: '#2196f3' } },
+            // Grid 3: CRSI / RSI-6 / RSI-12
+            { type: 'line', data: data.crsi, xAxisIndex: 3, yAxisIndex: 3, name: 'CRSI', symbol: 'none', lineStyle: { width: 1.5, color: '#9c27b0' } },
+            { type: 'line', data: data.rsi6, xAxisIndex: 3, yAxisIndex: 3, name: 'RSI-6', symbol: 'none', lineStyle: { width: 1, color: '#ff9800' } },
+            { type: 'line', data: data.rsi12, xAxisIndex: 3, yAxisIndex: 3, name: 'RSI-12', symbol: 'none', lineStyle: { width: 1, color: '#2196f3' } },
+            // Grid 4: OBV
+            { type: 'line', data: data.obv, xAxisIndex: 4, yAxisIndex: 4, name: 'OBV', symbol: 'none', lineStyle: { width: 1.5, color: '#f44336' }, areaStyle: { opacity: 0.1, color: '#f44336' } }
+        ]
+    });
+
+    var signal = query.get('signal');
+    var at = data.dates.indexOf(signal);
+    var start = at >= 0 ? Math.max(0, at-30) : Math.max(0, data.dates.length-60);
+    var end = at >= 0 ? Math.min(data.dates.length-1, at+30) : data.dates.length-1;
+    chart.dispatchAction({type:'dataZoom',startValue:data.dates[start],endValue:data.dates[end]});
+    if (at >= 0) {
+        chart.setOption({series:[{markLine:{symbol:['none','none'],label:{formatter:'选股日'},data:[{xAxis:signal}]}}]});
+    }
+    window.addEventListener('resize', function() { chart.resize(); });
+})();
+</script>
+
+</body>
+</html>
