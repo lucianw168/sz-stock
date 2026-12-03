@@ -1,22 +1,70 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>000034.SZ 神州数码</title>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个股分析 - 000034.SZ 神州数码集团股份有限公司</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,'PingFang SC',sans-serif;background:#0d1117;color:#c9d1d9;line-height:1.6}
-.c{max-width:900px;margin:0 auto;padding:20px}.card{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px;margin-bottom:12px}
-h1{color:#58a6ff;margin-bottom:3px}h2{color:#58a6ff;font-size:15px;margin-bottom:10px;border-bottom:1px solid #21262d;padding-bottom:5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}.m{background:#0d1117;border-radius:6px;padding:8px}
-.m .l{color:#8b949e;font-size:11px}.m .v{font-size:16px;font-weight:bold}.pos{color:#3fb950}.neg{color:#f85149}
-.back{color:#58a6ff;text-decoration:none;font-size:14px}.ft{text-align:center;color:#484f58;font-size:12px;margin-top:30px;padding:20px}
-.top-nav{background:#0d1117;border-bottom:1px solid #21262d;padding:0.5em 1em;display:flex;gap:0.6em;flex-wrap:wrap;align-items:center}
-.top-nav .brand{color:#f0883e;font-weight:700;margin-right:0.4em;text-decoration:none}
-.top-nav a{color:#9fb0c6;font-size:13px;text-decoration:none;padding:0.2em 0.6em;border-radius:4px}
-.top-nav a:hover{background:#161b22;color:#c9d1d9}
-.top-nav .market-btn{color:#fff;padding:0.2em 0.7em}
-.top-nav .market-btn[data-market="news"]{background:#9c27b0}
-.top-nav .market-btn[data-market="sz"],.top-nav .market-btn[data-market="sh"]{background:#1f6feb}
-.top-nav .market-btn[data-market="kc"],.top-nav .market-btn[data-market="cy"]{background:#3fb950}
-</style></head><body>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, 'PingFang SC', sans-serif; background: #0d1117; color: #c9d1d9; line-height: 1.6; }
+.container { max-width: 900px; margin: 0 auto; padding: 20px; }
+h1 { color: #58a6ff; margin-bottom: 5px; }
+.subtitle { color: #8b949e; margin-bottom: 20px; }
+.search-box { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 15px; margin-bottom: 20px; display: flex; gap: 10px; }
+.search-box input { flex: 1; background: #0d1117; border: 1px solid #30363d; border-radius: 6px; padding: 8px 12px; color: #c9d1d9; font-size: 16px; }
+.search-box button { background: #238636; color: white; border: none; border-radius: 6px; padding: 8px 20px; cursor: pointer; font-size: 14px; }
+.search-box button:hover { background: #2ea043; }
+.card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; margin-bottom: 15px; }
+.card h2 { color: #58a6ff; font-size: 16px; margin-bottom: 12px; border-bottom: 1px solid #21262d; padding-bottom: 8px; }
+.intro { color: #c9d1d9; font-size: 14px; }
+.main-biz { color: #f0883e; font-weight: bold; margin: 10px 0; }
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.metric { background: #0d1117; border-radius: 6px; padding: 10px; }
+.metric .label { color: #8b949e; font-size: 12px; }
+.metric .value { color: #c9d1d9; font-size: 18px; font-weight: bold; }
+.metric .value.positive { color: #3fb950; }
+.metric .value.negative { color: #f85149; }
+.signal { display: flex; align-items: center; gap: 8px; padding: 6px 0; }
+.signal .icon { font-size: 16px; }
+.signal .name { color: #c9d1d9; font-weight: bold; }
+.signal .desc { color: #8b949e; font-size: 13px; }
+.phase-badge { display: inline-block; padding: 4px 12px; border-radius: 12px; font-weight: bold; font-size: 14px; }
+.phase-oversold { background: #1f6feb33; color: #58a6ff; }
+.phase-decline { background: #f8514933; color: #f85149; }
+.phase-accumulation { background: #3fb95033; color: #3fb950; }
+.phase-breakout { background: #3fb95033; color: #3fb950; }
+.phase-markup { background: #3fb95033; color: #3fb950; }
+.phase-distribution { background: #f8514933; color: #f85149; }
+.phase-sideways { background: #8b949e33; color: #8b949e; }
+.concepts { display: flex; flex-wrap: wrap; gap: 6px; }
+.concept-tag { background: #21262d; color: #8b949e; padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+.concept-tag.hot { background: #f0883e33; color: #f0883e; border: 1px solid #f0883e55; }
+.summary-box { background: #161b22; border: 2px solid #f0883e; border-radius: 10px; padding: 18px 22px; margin-bottom: 18px; }
+.summary-overall { font-size: 17px; font-weight: bold; color: #f0883e; margin-bottom: 8px; }
+.summary-row { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: #8b949e; }
+.summary-row .tag { padding: 2px 10px; border-radius: 8px; font-size: 13px; }
+.tag-good { background: #3fb95022; color: #3fb950; }
+.tag-bad { background: #f8514922; color: #f85149; }
+.tag-neutral { background: #8b949e22; color: #c9d1d9; }
+.financial-bar { display: flex; gap: 12px; flex-wrap: wrap; padding: 8px 14px; background: #0d1117; border-radius: 6px; font-size: 14px; font-family: monospace; color: #c9d1d9; margin-bottom: 15px; }
+.footer { text-align: center; color: #484f58; font-size: 12px; margin-top: 30px; padding: 20px; }
+.stock-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; margin-top: 10px; }
+.stock-link { background: #0d1117; border: 1px solid #30363d; border-radius: 6px; padding: 10px 14px; text-decoration: none; color: #58a6ff; display: block; }
+.stock-link:hover { border-color: #58a6ff; }
+.stock-link .code { font-weight: bold; }
+.stock-link .name { color: #8b949e; font-size: 13px; }
+.stock-link .mini-summary { color: #c9d1d9; font-size: 12px; margin-top: 4px; display: block; }
+.top-nav { background: #0d1117; border-bottom: 1px solid #21262d; padding: 0.6em 1em; display: flex; gap: 0.6em; flex-wrap: wrap; align-items: center; }
+.top-nav .brand { color: #f0883e; font-weight: 700; margin-right: 0.6em; text-decoration: none; }
+.top-nav a { color: #9fb0c6; font-size: 13px; text-decoration: none; padding: 0.2em 0.6em; border-radius: 4px; }
+.top-nav a:hover { background: #161b22; color: #c9d1d9; }
+.top-nav .market-btn { color: #fff; padding: 0.25em 0.7em; }
+.top-nav .market-btn[data-market="news"] { background: #9c27b0; }
+.top-nav .market-btn[data-market="sz"], .top-nav .market-btn[data-market="sh"] { background: #1f6feb; }
+.top-nav .market-btn[data-market="kc"], .top-nav .market-btn[data-market="cy"] { background: #3fb950; }
+</style>
+</head>
+<body>
 <nav class="top-nav">
   <a class="brand" href="search.html">🔍 个股分析</a>
   <a href="../index.html">总览</a>
@@ -26,47 +74,61 @@ h1{color:#58a6ff;margin-bottom:3px}h2{color:#58a6ff;font-size:15px;margin-bottom
   <a class="market-btn" data-market="kc" href="../kc/index.html">KC</a>
   <a class="market-btn" data-market="cy" href="../cy/index.html">CY</a>
 </nav>
-<div class="c">
-<a href="search.html" class="back">← 返回搜索</a>
-<h1>000034.SZ 神州数码 <span style="color:#3fb950;font-size:20px">26.17 (+10.00%)</span></h1>
-<p style="color:#8b949e;margin-bottom:15px">行业: 软件服务 · 市值266亿</p>
+<div class="container">
+  <h1>个股综合分析</h1>
+  <p class="subtitle">公司画像 / 财务数据 / 世界模型 / 信息仅供参考</p>
 
-<div class="card" style="border:2px solid #f0883e">
-<div style="color:#f0883e;font-size:16px;font-weight:bold;margin-bottom:8px">★ 下跌2笔未走完 → 观望</div>
-<div style="color:#8b949e;font-size:13px">估值中性 · 下跌, 2笔下跌, 动能转弱</div>
-<div style="margin-top:8px"><span style="background:#f0883e33;color:#f0883e;padding:2px 10px;border-radius:10px;font-size:13px">🔥 匹配今日热门板块: 软件服务</span></div>
+  <div class="search-box">
+    <input type="text" id="search" placeholder="输入股票代码 (如 000001 或 600519)" value="000034">
+    <button onclick="doSearch()">分析</button>
+  </div>
+
+  <div class="summary-box"><div class="summary-overall">★ **谨慎观望**（建议等待回踩40日均线或18.89支撑位企稳，确认资金面由“承接”转为“拉升”后再行介入）。</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📊 **估值与盈利**：公司PE(TTM)为45.5倍，略高于行业45倍的中位数，PB为2.45倍显著低于行业5.0倍的中位数，显示股价处于相对低估区间；但ROE仅6.9%，且负债率高达82.8%，财务杠杆极高，抗风险能力较弱。
+**成长性与健康度**：营收同比+33.6%与净利润+16.4%的双位数增长展现了强劲的业务扩张能力，但高负债率（82.8%）与低ROE形成鲜明反差，表明公司更多依赖杠杆而非内生造血能力驱动增长，财务健康度存在隐患。
+
+###</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📈 **市场阶段与动能**：世界模型判定当前处于“下跌段”的第2笔走势，MACD死叉确认动能转弱，且下方风险空间（5.8 ATR）远大于上方空间（-3.3 ATR），盈亏比仅为-0.6:1，属于典型的“下跌中继”或“弱势反弹”结构。
+**关键信号与资金验证**：模型提示“异常放量”伴随MACD死叉，意味着下跌有真实卖压而非无量阴跌；然而，资金面显示主力近5日净流入12.5亿且融资余额激增，这种“主力大举买入但股价仍处下跌趋势”的背离现象，通常意味着主力在承接抛压或进行左侧布局，尚未形成右侧反转确认。
+**结论**：资金面并未完全否定世界模型的“下跌”判断，反而印证了当前存在巨大的分歧和抛压，主力在低位吸筹但尚未扭转趋势。
+
+###</div><div style="margin:10px 0;padding:12px;background:#0d1117;border-radius:6px;border-left:3px solid #58a6ff"><div style="color:#58a6ff;font-weight:bold;margin-bottom:6px">📋 交易计划</div><div style="color:#c9d1d9;font-size:14px;white-space:pre-line">**分析师判断**：
+*   **同意世界模型的“等待”判断，但需结合资金面微调策略。**
+    世界模型给出的-0.6:1盈亏比确实极差，直接做多风险收益不对等；但资金面显示主力连续2日大幅净流入，说明当前位置并非无人问津的“死地”，而是主力与散户的激烈博弈区。
+*   **可行性分析**：
+    如果单纯依据世界模型，此时应空仓观望；但如果依据资金面，主力正在积极运作。考虑到高负债率和MACD死叉的压制，直接追高容易遭遇“主力诱多”后的二次杀跌。
+*   **具体操作建议（若坚持做多）**：
+    *   **策略**：不建议现价（28.33）直接建立重仓，建议采用“底仓+右侧加仓”策略。
+    *   **入场价**：等待股价回踩 **21.21**（40日均线）或 **18.89**（世界模型支撑位）企稳后再介入，此处盈亏比将大幅改善至1:3以上。
+    *   **目标价**：第一目标 **23.00**，强目标 **28.00**（前高压力）。
+    *   **止损价**：严格设在 **18.32**（跌破支撑位即离场）。
+    *   **仓位**：建议轻仓（<20%），因为高负债率限制了上涨空间。
+*   **如果不做**：
+    等待MACD绿柱缩短或股价站稳 **23.00** 压力位后再考虑右侧交易，目前属于“下跌中的反弹”概率更大。
+
+###</div></div><div style="margin:8px 0;color:#f85149;font-size:14px">⚠️ 1.  **高负债爆雷风险**：82.8%的负债率在科技行业属于极高水平，一旦宏观流动性收紧或公司回款受阻，极易引发债务危机，导致股价闪崩。
+2.  **技术面“假突破”风险**：虽然主力净流入，但MACD死叉和放量下跌显示上方套牢盘沉重，主力可能利用资金优势制造“主力护盘”假象，诱导散户接盘后继续下探 **18.89** 支撑。
+
+###</div><div class="financial-bar" style="margin-top:10px">PE 45.5 | PB 2.5 | ROE 6.9% | 利润+16% | 营收+34%</div></div><div class="card"><h2>000034.SZ 神州数码集团股份有限公司 <span class="value positive" style="font-size:18px;margin-left:12px">28.33 (+0.00%)</span> <span style="color:#8b949e;font-size:13px;margin-left:8px">软件服务</span></h2><div class="intro">神州数码集团股份有限公司（股票代码：000034.SZ，简称：神州数码），其名字源于Digital China，数字中国。深耕中国信息化20年，神州数码现已成为中国优秀的整合IT服务提供商，依托覆盖3...</div><div class="main-biz">主营: 数云服务及软件、自有品牌产品、IT分销及增值服务、国际业务</div><div style="color:#8b949e;font-size:13px">广东深圳市 · 员工5,548人 · 成立1982年 · www.digitalchina.com</div></div><div class="card"><h2>💰 资金动向</h2><div class="metric-grid"><div class="metric"><div class="label">今日主力</div><div class="value positive">净流入4.9亿</div></div><div class="metric"><div class="label">近5日主力</div><div class="value positive">+12.5亿</div></div><div class="metric"><div class="label">今日散户</div><div class="value negative">散户净卖出5572万</div></div><div class="metric"><div class="label">融资融券</div><div class="value" style="font-size:13px">融资余额16.5亿(近5日+2.27亿)</div></div><div class="metric"><div class="label">北向资金</div><div class="value" style="font-size:13px">未进入沪深港通十大成交</div></div><div class="metric"><div class="label">大宗交易</div><div class="value" style="font-size:13px">近30日无大宗交易</div></div></div><div style="margin-top:8px"><span class="tag tag-good">连续2日流入</span></div><div style="margin-top:8px;color:#8b949e;font-size:13px">📊 主力近5日持续流入，融资余额增加，主力买散户卖</div></div><div class="card"><h2>📰 新闻与板块</h2><div style="margin-bottom:8px">行业: <b>软件服务</b></div><div style="padding:8px;background:#f0883e22;border-radius:6px;margin-bottom:8px">🔥 匹配热门板块: <b style="color:#f0883e">软件服务</b></div><div style="color:#8b949e;font-size:13px">近期无重大相关新闻</div></div><div class="card"><h2>财务数据</h2><div class="metric-grid"><div class="metric"><div class="label">PE(TTM)</div><div class="value ">45.5 (行业中位45)</div></div><div class="metric"><div class="label">PB</div><div class="value ">2.45 (行业中位5.0, 偏低)</div></div><div class="metric"><div class="label">市值</div><div class="value ">288亿</div></div><div class="metric"><div class="label">ROE</div><div class="value positive">6.9%</div></div><div class="metric"><div class="label">净利润YoY</div><div class="value positive">+16.4%</div></div><div class="metric"><div class="label">营收YoY</div><div class="value positive">+33.6%</div></div><div class="metric"><div class="label">负债率</div><div class="value negative">82.8%</div></div><div class="metric"><div class="label">换手率</div><div class="value ">27.24%</div></div></div></div><div class="card"><h2>走势结构分析</h2><div class="intro" style="margin-bottom:15px">下跌段，价格处于近期低位。低位继续下探17.9%，弱势格局。动能转弱（MACD出现死叉，短期动能转向空方）。量能异常放量，多空均衡。处于近60日底部区域。</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px"><span class="phase-decline phase-badge">下跌段</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">下跌趋势 · 2笔</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">动能转弱</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">异常放量</span></div><div class="metric-grid"><div class="metric"><div class="label">趋势</div><div class="value " style="font-size:14px">下跌趋势</div></div><div class="metric"><div class="label">动能</div><div class="value " style="font-size:14px">转弱</div></div><div class="metric"><div class="label">MACD</div><div class="value " style="font-size:14px">零轴上方 近期死叉</div></div><div class="metric"><div class="label">量能</div><div class="value " style="font-size:14px">异常放量</div></div><div class="metric"><div class="label">买卖力量</div><div class="value " style="font-size:14px">多空均衡</div></div><div class="metric"><div class="label">位置</div><div class="value " style="font-size:14px">处于近60日底部区域</div></div><div class="metric"><div class="label">上方空间</div><div class="value " style="font-size:14px">-3.3 ATR</div></div><div class="metric"><div class="label">下方风险</div><div class="value negative" style="font-size:14px">5.8 ATR</div></div></div><div style="margin-top:15px"><b style="color:#f0883e">关键发现</b></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">🔴 <b>MACD死叉</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 短期动能转空</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">🔴 <b>放量下跌</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 有真实卖压，谨慎对待</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">📊 <b>下方风险(6.4ATR)明显大于上方空间(0.3ATR)</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 盈亏比不利</div></div></div>
+
+  <div class="footer">
+    生成时间: 2026-12-03 18:16 · 数据来源: Tushare · 世界模型: V6j Joy-JEPA<br>
+    信息仅供参考，请结合自身判断做出投资决策
+  </div>
 </div>
 
-<div class="card"><h2>公司信息</h2>
-<div style="color:#c9d1d9;font-size:14px;margin-bottom:8px">神州数码集团股份有限公司（股票代码：000034.SZ，简称：神州数码），其名字源于Digital China，数字中国。深耕中国信息化20年，神州数码现已成为中国优秀的整合IT服务提供商，依托覆盖30000余家合作伙伴的生态网络，为百万家...</div>
-<div style="color:#f0883e;font-weight:bold;font-size:13px">主营: 数云服务及软件、自有品牌产品、IT分销及增值服务、国际业务</div>
-</div>
-
-<div class="card"><h2>走势结构分析</h2>
-<div class="grid">
-<div class="m"><div class="l">阶段</div><div class="v">下跌段</div></div>
-<div class="m"><div class="l">趋势</div><div class="v">下跌 2笔</div></div>
-<div class="m"><div class="l">动能</div><div class="v">转弱</div></div>
-<div class="m"><div class="l">量能</div><div class="v">异常放量</div></div>
-<div class="m"><div class="l">压力位</div><div class="v">23.0</div></div>
-<div class="m"><div class="l">支撑位</div><div class="v">18.89</div></div>
-<div class="m"><div class="l">40均线</div><div class="v">21.06</div></div>
-<div class="m"><div class="l">盈亏比</div><div class="v neg">-0.4:1</div></div>
-</div>
-<div style="padding:3px 0;color:#484f58">⬜ MACD背驰</div><div style="padding:3px 0;color:#484f58">⬜ MACD金叉</div><div style="padding:3px 0;color:#484f58">⬜ ≥5笔走势</div><div style="padding:3px 0;color:#484f58">⬜ 确认建仓</div>
-<div style="background:#0d1117;border-left:3px solid #f85149;border-radius:6px;padding:12px;margin:10px 0">
-                <b style="color:#f85149">当前不建议入场</b><br>
-                盈亏比不足(-0.4:1)<br>下跌2笔未走完<br>
-                支撑: 18.89 | 压力: 23.0</div>
-</div>
-
-<div class="card"><h2>基本面</h2>
-<div class="grid">
-<div class="m"><div class="l">PE(TTM)</div><div class="v">42.0 (行业中位45)</div></div>
-<div class="m"><div class="l">PB</div><div class="v">2.27 (行业中位5.0, 偏低)</div></div>
-<div class="m"><div class="l">市值</div><div class="v">266亿</div></div>
-<div class="m"><div class="l">换手率</div><div class="v">3.09%</div></div>
-</div></div>
-
-<div class="ft">信息仅供参考 · 世界模型V6j · 请结合自身判断</div>
-</div></body></html>
+<script>
+function doSearch() {
+  var code = document.getElementById('search').value.trim();
+  if (!code) return;
+  // 去掉点和后缀，只保留数字
+  code = code.replace(/[^0-9]/g, '');
+  if (code.length !== 6) { alert('请输入6位股票代码'); return; }
+  // 判断市场
+  var suffix = code.startsWith('6') ? '.SH' : '.SZ';
+  window.location.href = code + suffix + '.html';
+}
+document.getElementById('search').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') doSearch();
+});
+</script>
+</body>
+</html>
