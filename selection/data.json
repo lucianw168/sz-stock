@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-16T14:42:15+08:00",
-  "expected_session": "2026-12-15",
+  "built_at": "2026-12-16T18:25:19+08:00",
+  "expected_session": "2026-12-16",
   "cards": [
     {
       "key": "second",
@@ -105,7 +105,7 @@
         "status": "监测待补数据",
         "tone": "warn",
         "performance": "证据不足",
-        "lag_sessions": 72,
+        "lag_sessions": 73,
         "reference_end": "2026-09-03",
         "certified_valid": false,
         "certified_failed": false
@@ -2157,31 +2157,7 @@
       "account_asof": "2026-09-03",
       "signal_asof": "2026-08-27",
       "evidence_type": "历史样本外模拟账户",
-      "current_signals": [
-        {
-          "date": "2026-12-15",
-          "ts_code": "002096.SZ",
-          "name": "易普力",
-          "market": "sz",
-          "score": 0.019193780235829436,
-          "kind": "daily_observation",
-          "account_status": "待下一交易日观察",
-          "pnl_pct": null,
-          "entry_date": null,
-          "exit_date": null,
-          "sources": "",
-          "evidence": {
-            "phase_leg_gain": 0.21305418719211833,
-            "phase_peak_age": 7,
-            "phase_pullback_depth": -0.1614213197969543,
-            "phase_recovery_fraction": 0.33962264150943455
-          },
-          "pool_rank": 1,
-          "pool_size": 105,
-          "score_percentile": 99.52380952380952,
-          "score_tie_count": 1
-        }
-      ],
+      "current_signals": [],
       "live_orders_enabled": false,
       "source_verified": true,
       "candidates": [
@@ -17451,7 +17427,7 @@
           "source_count": null
         }
       ],
-      "signal_message": "已完成盘后筛选。每日观察与下方历史模拟账户分别记录，尚未产生实盘成绩。",
+      "signal_message": "数据构建失败，未产生名单。每日观察与下方历史模拟账户分别记录，尚未产生实盘成绩。",
       "inference_audit": {
         "features": 83,
         "scored_rows": 2030,
@@ -18596,43 +18572,53 @@
           },
           "observation_policy": "review-warning-observations-v1-20261103",
           "review_state": "expired"
+        },
+        {
+          "date": "2026-12-16",
+          "state": "blocked",
+          "message": "数据构建失败，未产生名单",
+          "captured_at": "2026-12-16T17:49:11.846087+08:00",
+          "timely": false,
+          "pool_rows": null,
+          "selected_rows": 0,
+          "sources": {},
+          "observation_policy": "review-warning-observations-v1-20261103",
+          "review_state": null,
+          "reason_code": "build_failed",
+          "status_label": "生成失败"
         }
       ],
       "daily_run": {
-        "date": "2026-12-15",
-        "state": "ready",
-        "message": "已完成盘后筛选",
-        "captured_at": "2026-12-16T08:38:53.496000+08:00",
-        "timely": true,
-        "pool_rows": 105,
-        "selected_rows": 1,
-        "sources": {
-          "prices": "20261215",
-          "daily_basic": "20261215",
-          "moneyflow": "20261215",
-          "cyq_perf": "20261214",
-          "limit_ths_up": "20261215"
-        },
+        "date": "2026-12-16",
+        "state": "blocked",
+        "message": "数据构建失败，未产生名单",
+        "captured_at": "2026-12-16T17:49:11.846087+08:00",
+        "timely": false,
+        "pool_rows": null,
+        "selected_rows": 0,
+        "sources": {},
         "observation_policy": "review-warning-observations-v1-20261103",
-        "review_state": "expired"
+        "review_state": null,
+        "reason_code": "build_failed",
+        "status_label": "生成失败"
       },
       "forward": {
         "state": "active",
         "evidence": "盘前留存名单的日线模拟核算；非实盘成交，不与历史回测拼接",
-        "asof": "20261215",
-        "account_asof": "20261215",
+        "asof": "20261216",
+        "account_asof": "20261216",
         "start": "20260911",
         "observations": 57,
-        "pending": 1,
+        "pending": 0,
         "unknown": 0,
         "legacy_risk_snapshots": 23,
         "opportunities": {
-          "trades": 52,
-          "wins": 21,
-          "win_rate": 40.38461538461539,
-          "profit_factor": 0.5188023251623188,
+          "trades": 53,
+          "wins": 22,
+          "win_rate": 41.509433962264154,
+          "profit_factor": 0.5189888061196775,
           "no_losses": false,
-          "mean_pnl": -1.548935534382702
+          "mean_pnl": -1.5191213946239273
         },
         "rows": [
           {
@@ -19264,9 +19250,9 @@
             "ts_code": "002096.SZ",
             "name": "易普力",
             "market": "sz",
-            "status": "持有中",
-            "pnl_pct": null,
-            "exit_date": null,
+            "status": "已结算",
+            "pnl_pct": 0.031213872832358713,
+            "exit_date": "2026-12-16",
             "risk_evidence": "captured_in_receipt",
             "receipt_sha256": "09d6a402b4a365f203df481660d44a4d6206e31aabcc4b0bc6bf743d601a2cf7",
             "funded": false
@@ -19312,7 +19298,7 @@
             "ts_code": "002096.SZ",
             "name": "易普力",
             "market": "sz",
-            "status": "等待入场日",
+            "status": "持有中",
             "pnl_pct": null,
             "exit_date": null,
             "risk_evidence": "captured_in_receipt",
@@ -19521,8 +19507,8 @@
           "profit_factor": 0.1474460627998603,
           "no_losses": false,
           "mean_pnl": -3.9859092980446325,
-          "return_pct": -27.008082795259703,
-          "drawdown_pct": 27.641676559556004,
+          "return_pct": -27.648685881945887,
+          "drawdown_pct": 27.648685881945887,
           "stale_marks": 0
         },
         "windows": {
@@ -19533,13 +19519,13 @@
             "profit_factor": 0.1474460627998603,
             "no_losses": false,
             "mean_pnl": -3.9859092980446325,
-            "return_pct": -27.008082795259703,
-            "drawdown_pct": 27.641676559556004,
+            "return_pct": -27.648685881945887,
+            "drawdown_pct": 27.648685881945887,
             "start": "2026-09-11",
-            "end": "2026-12-15",
-            "requested_start": "2024-12-15",
+            "end": "2026-12-16",
+            "requested_start": "2024-12-16",
             "coverage_complete": false,
-            "sessions": 62
+            "sessions": 63
           },
           "1y": {
             "trades": 15,
@@ -19548,13 +19534,13 @@
             "profit_factor": 0.1474460627998603,
             "no_losses": false,
             "mean_pnl": -3.9859092980446325,
-            "return_pct": -27.008082795259703,
-            "drawdown_pct": 27.641676559556004,
+            "return_pct": -27.648685881945887,
+            "drawdown_pct": 27.648685881945887,
             "start": "2026-09-11",
-            "end": "2026-12-15",
-            "requested_start": "2025-12-15",
+            "end": "2026-12-16",
+            "requested_start": "2025-12-16",
             "coverage_complete": false,
-            "sessions": 62
+            "sessions": 63
           },
           "6m": {
             "trades": 15,
@@ -19563,26 +19549,26 @@
             "profit_factor": 0.1474460627998603,
             "no_losses": false,
             "mean_pnl": -3.9859092980446325,
-            "return_pct": -27.008082795259703,
-            "drawdown_pct": 27.641676559556004,
+            "return_pct": -27.648685881945887,
+            "drawdown_pct": 27.648685881945887,
             "start": "2026-09-11",
-            "end": "2026-12-15",
-            "requested_start": "2026-06-15",
+            "end": "2026-12-16",
+            "requested_start": "2026-06-16",
             "coverage_complete": false,
-            "sessions": 62
+            "sessions": 63
           },
           "3m": {
-            "trades": 15,
+            "trades": 14,
             "wins": 4,
-            "win_rate": 26.666666666666668,
-            "profit_factor": 0.1474460627998603,
+            "win_rate": 28.57142857142857,
+            "profit_factor": 0.16555042733081676,
             "no_losses": false,
-            "mean_pnl": -3.9859092980446325,
-            "return_pct": -26.696197593405856,
-            "drawdown_pct": 27.332498623474024,
-            "start": "2026-09-15",
-            "end": "2026-12-15",
-            "requested_start": "2026-09-15",
+            "mean_pnl": -3.72281745527592,
+            "return_pct": -24.76367563223065,
+            "drawdown_pct": 26.37232869320635,
+            "start": "2026-09-16",
+            "end": "2026-12-16",
+            "requested_start": "2026-09-16",
             "coverage_complete": true,
             "sessions": 60
           }
@@ -19599,7 +19585,7 @@
         "training_labels_through": null,
         "review_due": "2026-11-01",
         "state": "expired",
-        "days_remaining": -44,
+        "days_remaining": -45,
         "last_reviewed_at": null,
         "automatic_renewal": false,
         "review_basis": "legacy_deadline_preserved"
@@ -19707,7 +19693,7 @@
         "status": "监测待补数据",
         "tone": "warn",
         "performance": "近期正收益",
-        "lag_sessions": 72,
+        "lag_sessions": 73,
         "reference_end": "2026-09-03",
         "certified_valid": false,
         "certified_failed": false
@@ -21759,74 +21745,7 @@
       "account_asof": "2026-09-03",
       "signal_asof": "2026-08-27",
       "evidence_type": "历史样本外模拟账户",
-      "current_signals": [
-        {
-          "date": "2026-12-15",
-          "ts_code": "002538.SZ",
-          "name": "ST司特",
-          "market": "sz",
-          "score": 0.44159690588878353,
-          "kind": "daily_observation",
-          "account_status": "待下一交易日观察",
-          "pnl_pct": null,
-          "entry_date": null,
-          "exit_date": null,
-          "sources": "",
-          "evidence": {
-            "st_pos60": 0.5535714285714287,
-            "st_amount_shock": 1.4816411624764951,
-            "ret5": 0.11304347826086958
-          },
-          "pool_rank": 1,
-          "pool_size": 486,
-          "score_percentile": 99.89711934156378,
-          "score_tie_count": 1
-        },
-        {
-          "date": "2026-12-15",
-          "ts_code": "600637.SH",
-          "name": "东方明珠",
-          "market": "sh",
-          "score": 0.4079585751430609,
-          "kind": "daily_observation",
-          "account_status": "待下一交易日观察",
-          "pnl_pct": null,
-          "entry_date": null,
-          "exit_date": null,
-          "sources": "",
-          "evidence": {
-            "st_pos60": 0.5690376569037653,
-            "st_amount_shock": 1.2892816308885695,
-            "ret5": 0.04960835509138373
-          },
-          "pool_rank": 2,
-          "pool_size": 486,
-          "score_percentile": 99.69135802469135,
-          "score_tie_count": 1
-        },
-        {
-          "date": "2026-12-15",
-          "ts_code": "600528.SH",
-          "name": "中铁工业",
-          "market": "sh",
-          "score": 0.3964592318547393,
-          "kind": "daily_observation",
-          "account_status": "待下一交易日观察",
-          "pnl_pct": null,
-          "entry_date": null,
-          "exit_date": null,
-          "sources": "",
-          "evidence": {
-            "st_pos60": 0.6323529411764705,
-            "st_amount_shock": 1.2663021825181022,
-            "ret5": 0.028231797919762158
-          },
-          "pool_rank": 3,
-          "pool_size": 486,
-          "score_percentile": 99.48559670781893,
-          "score_tie_count": 1
-        }
-      ],
+      "current_signals": [],
       "live_orders_enabled": false,
       "source_verified": true,
       "candidates": [
@@ -28889,7 +28808,7 @@
         {
           "date": "2025-05-14",
           "ts_code": "603155.SH",
-          "name": "XD新亚强",
+          "name": "新亚强",
           "market": "sh",
           "score": 0.497033877727336,
           "kind": "historical",
@@ -35273,7 +35192,7 @@
         {
           "date": "2025-08-29",
           "ts_code": "600887.SH",
-          "name": "伊利股份",
+          "name": "XD伊利股",
           "market": "sh",
           "score": 1.030819820312545,
           "kind": "historical",
@@ -49637,7 +49556,7 @@
         {
           "date": "2026-05-21",
           "ts_code": "688318.SH",
-          "name": "财富趋势",
+          "name": "XD财富趋",
           "market": "kc",
           "score": 1.2399062520141446,
           "kind": "historical",
@@ -52073,7 +51992,7 @@
         {
           "date": "2026-07-02",
           "ts_code": "688318.SH",
-          "name": "财富趋势",
+          "name": "XD财富趋",
           "market": "kc",
           "score": 0.07858135847715422,
           "kind": "historical",
@@ -62745,7 +62664,7 @@
         {
           "date": "2026-05-21",
           "ts_code": "688318.SH",
-          "name": "财富趋势",
+          "name": "XD财富趋",
           "market": "kc",
           "score": 1.2399062520141446,
           "kind": "historical",
@@ -63695,7 +63614,7 @@
           "source_count": null
         }
       ],
-      "signal_message": "已完成盘后筛选。每日观察与下方历史模拟账户分别记录，尚未产生实盘成绩。",
+      "signal_message": "数据构建失败，未产生名单。每日观察与下方历史模拟账户分别记录，尚未产生实盘成绩。",
       "inference_audit": {
         "features": 17,
         "scored_rows": 39036,
@@ -64876,43 +64795,53 @@
           },
           "observation_policy": "review-warning-observations-v1-20261103",
           "review_state": "expired"
+        },
+        {
+          "date": "2026-12-16",
+          "state": "blocked",
+          "message": "数据构建失败，未产生名单",
+          "captured_at": "2026-12-16T17:49:11.846087+08:00",
+          "timely": false,
+          "pool_rows": null,
+          "selected_rows": 0,
+          "sources": {},
+          "observation_policy": "review-warning-observations-v1-20261103",
+          "review_state": null,
+          "reason_code": "build_failed",
+          "status_label": "生成失败"
         }
       ],
       "daily_run": {
-        "date": "2026-12-15",
-        "state": "ready",
-        "message": "已完成盘后筛选",
-        "captured_at": "2026-12-16T08:38:53.496000+08:00",
-        "timely": true,
-        "pool_rows": 486,
-        "selected_rows": 3,
-        "sources": {
-          "prices": "20261215",
-          "daily_basic": "20261215",
-          "moneyflow": "20261215",
-          "cyq_perf": "20261214",
-          "limit_ths_up": "20261215"
-        },
+        "date": "2026-12-16",
+        "state": "blocked",
+        "message": "数据构建失败，未产生名单",
+        "captured_at": "2026-12-16T17:49:11.846087+08:00",
+        "timely": false,
+        "pool_rows": null,
+        "selected_rows": 0,
+        "sources": {},
         "observation_policy": "review-warning-observations-v1-20261103",
-        "review_state": "expired"
+        "review_state": null,
+        "reason_code": "build_failed",
+        "status_label": "生成失败"
       },
       "forward": {
         "state": "active",
         "evidence": "盘前留存名单的日线模拟核算；非实盘成交，不与历史回测拼接",
-        "asof": "20261215",
-        "account_asof": "20261215",
+        "asof": "20261216",
+        "account_asof": "20261216",
         "start": "20260911",
         "observations": 123,
-        "pending": 3,
+        "pending": 0,
         "unknown": 0,
         "legacy_risk_snapshots": 0,
         "opportunities": {
-          "trades": 113,
+          "trades": 114,
           "wins": 52,
-          "win_rate": 46.017699115044245,
-          "profit_factor": 1.2256570546367527,
+          "win_rate": 45.614035087719294,
+          "profit_factor": 1.2241567151249144,
           "no_losses": false,
-          "mean_pnl": 0.5047270455260333
+          "mean_pnl": 0.4975823391259504
         },
         "rows": [
           {
@@ -66240,9 +66169,9 @@
             "ts_code": "600197.SH",
             "name": "伊力特",
             "market": "sh",
-            "status": "持有中",
-            "pnl_pct": null,
-            "exit_date": null,
+            "status": "已结算",
+            "pnl_pct": -0.3097694840834218,
+            "exit_date": "2026-12-16",
             "risk_evidence": "fixed_policy",
             "receipt_sha256": "09d6a402b4a365f203df481660d44a4d6206e31aabcc4b0bc6bf743d601a2cf7",
             "funded": false
@@ -66360,7 +66289,7 @@
             "ts_code": "002538.SZ",
             "name": "ST司特",
             "market": "sz",
-            "status": "等待入场日",
+            "status": "持有中",
             "pnl_pct": null,
             "exit_date": null,
             "risk_evidence": "fixed_policy",
@@ -66372,7 +66301,7 @@
             "ts_code": "600637.SH",
             "name": "东方明珠",
             "market": "sh",
-            "status": "等待入场日",
+            "status": "持有中",
             "pnl_pct": null,
             "exit_date": null,
             "risk_evidence": "fixed_policy",
@@ -66384,7 +66313,7 @@
             "ts_code": "600528.SH",
             "name": "中铁工业",
             "market": "sh",
-            "status": "等待入场日",
+            "status": "持有中",
             "pnl_pct": null,
             "exit_date": null,
             "risk_evidence": "fixed_policy",
@@ -66641,8 +66570,8 @@
           "profit_factor": 0.5948695368636797,
           "no_losses": false,
           "mean_pnl": -1.0475750430991775,
-          "return_pct": -9.359717949094627,
-          "drawdown_pct": 9.938504810519944,
+          "return_pct": -10.627065070116537,
+          "drawdown_pct": 11.137527912217527,
           "stale_marks": 0
         },
         "windows": {
@@ -66653,13 +66582,13 @@
             "profit_factor": 0.5948695368636797,
             "no_losses": false,
             "mean_pnl": -1.0475750430991775,
-            "return_pct": -9.359717949094627,
-            "drawdown_pct": 9.938504810519944,
+            "return_pct": -10.627065070116537,
+            "drawdown_pct": 11.137527912217527,
             "start": "2026-09-11",
-            "end": "2026-12-15",
-            "requested_start": "2024-12-15",
+            "end": "2026-12-16",
+            "requested_start": "2024-12-16",
             "coverage_complete": false,
-            "sessions": 62
+            "sessions": 63
           },
           "1y": {
             "trades": 19,
@@ -66668,13 +66597,13 @@
             "profit_factor": 0.5948695368636797,
             "no_losses": false,
             "mean_pnl": -1.0475750430991775,
-            "return_pct": -9.359717949094627,
-            "drawdown_pct": 9.938504810519944,
+            "return_pct": -10.627065070116537,
+            "drawdown_pct": 11.137527912217527,
             "start": "2026-09-11",
-            "end": "2026-12-15",
-            "requested_start": "2025-12-15",
+            "end": "2026-12-16",
+            "requested_start": "2025-12-16",
             "coverage_complete": false,
-            "sessions": 62
+            "sessions": 63
           },
           "6m": {
             "trades": 19,
@@ -66683,13 +66612,13 @@
             "profit_factor": 0.5948695368636797,
             "no_losses": false,
             "mean_pnl": -1.0475750430991775,
-            "return_pct": -9.359717949094627,
-            "drawdown_pct": 9.938504810519944,
+            "return_pct": -10.627065070116537,
+            "drawdown_pct": 11.137527912217527,
             "start": "2026-09-11",
-            "end": "2026-12-15",
-            "requested_start": "2026-06-15",
+            "end": "2026-12-16",
+            "requested_start": "2026-06-16",
             "coverage_complete": false,
-            "sessions": 62
+            "sessions": 63
           },
           "3m": {
             "trades": 19,
@@ -66698,11 +66627,11 @@
             "profit_factor": 0.5948695368636797,
             "no_losses": false,
             "mean_pnl": -1.0475750430991775,
-            "return_pct": -9.87741937649924,
-            "drawdown_pct": 9.938504810519944,
-            "start": "2026-09-15",
-            "end": "2026-12-15",
-            "requested_start": "2026-09-15",
+            "return_pct": -9.217593801955214,
+            "drawdown_pct": 10.52154382189212,
+            "start": "2026-09-16",
+            "end": "2026-12-16",
+            "requested_start": "2026-09-16",
             "coverage_complete": true,
             "sessions": 60
           }
@@ -66719,7 +66648,7 @@
         "training_labels_through": "2026-06-18",
         "review_due": "2026-09-29",
         "state": "expired",
-        "days_remaining": -77,
+        "days_remaining": -78,
         "last_reviewed_at": null,
         "automatic_renewal": false,
         "review_basis": "legacy_deadline_preserved"
@@ -66829,7 +66758,7 @@
         "status": "监测待补数据",
         "tone": "warn",
         "performance": "证据不足",
-        "lag_sessions": 72,
+        "lag_sessions": 73,
         "reference_end": "2026-09-03",
         "certified_valid": false,
         "certified_failed": false
@@ -68881,34 +68810,7 @@
       "account_asof": "2026-09-03",
       "signal_asof": "2026-08-27",
       "evidence_type": "历史滚动开发回测 · 非独立留出测试",
-      "current_signals": [
-        {
-          "date": "2026-12-15",
-          "ts_code": "600719.SH",
-          "name": "大连热电",
-          "market": "sh",
-          "score": -0.7420437245581514,
-          "kind": "daily_observation",
-          "account_status": "待下一交易日观察",
-          "pnl_pct": null,
-          "entry_date": null,
-          "exit_date": null,
-          "sources": "",
-          "evidence": {
-            "st_streak": 3.0,
-            "st_oneword": 1.0,
-            "mr_board_turnover_today": 0.0277,
-            "ks_fast_high_progress": -7.152317880794702,
-            "ks_slow_low_progress": -7.2847682119205235,
-            "br_peer_excess5": 0.01542068974713802,
-            "br_breadth_change": 0.5399585921325052
-          },
-          "pool_rank": 1,
-          "pool_size": 1,
-          "score_percentile": null,
-          "score_tie_count": 1
-        }
-      ],
+      "current_signals": [],
       "live_orders_enabled": false,
       "source_verified": true,
       "version_comparison": {
@@ -70549,7 +70451,7 @@
         {
           "date": "2025-07-16",
           "ts_code": "600826.SH",
-          "name": "XD兰生股",
+          "name": "兰生股份",
           "market": "sh",
           "score": -0.24203842869786596,
           "kind": "historical",
@@ -72487,7 +72389,7 @@
         {
           "date": "2026-04-20",
           "ts_code": "600961.SH",
-          "name": "株冶集团",
+          "name": "XD株冶集",
           "market": "sh",
           "score": 0.7746066800656276,
           "kind": "historical",
@@ -72504,7 +72406,7 @@
         {
           "date": "2026-04-21",
           "ts_code": "600961.SH",
-          "name": "株冶集团",
+          "name": "XD株冶集",
           "market": "sh",
           "score": 0.29985735309659034,
           "kind": "historical",
@@ -74601,7 +74503,7 @@
         {
           "date": "2025-07-16",
           "ts_code": "600826.SH",
-          "name": "XD兰生股",
+          "name": "兰生股份",
           "market": "sh",
           "score": -0.24203842869786596,
           "kind": "historical",
@@ -75060,7 +74962,7 @@
         {
           "date": "2026-04-21",
           "ts_code": "600961.SH",
-          "name": "株冶集团",
+          "name": "XD株冶集",
           "market": "sh",
           "score": 0.29985735309659034,
           "kind": "historical",
@@ -75228,7 +75130,7 @@
           "source_count": null
         }
       ],
-      "signal_message": "已完成盘后筛选。每日观察与下方历史模拟账户分别记录，尚未产生实盘成绩。",
+      "signal_message": "数据构建失败，未产生名单。每日观察与下方历史模拟账户分别记录，尚未产生实盘成绩。",
       "inference_audit": {
         "features": 112,
         "scored_rows": 16,
@@ -76301,34 +76203,44 @@
           },
           "observation_policy": "review-warning-observations-v1-20261103",
           "review_state": "expired"
+        },
+        {
+          "date": "2026-12-16",
+          "state": "blocked",
+          "message": "数据构建失败，未产生名单",
+          "captured_at": "2026-12-16T17:49:11.846087+08:00",
+          "timely": false,
+          "pool_rows": null,
+          "selected_rows": 0,
+          "sources": {},
+          "observation_policy": "review-warning-observations-v1-20261103",
+          "review_state": null,
+          "reason_code": "build_failed",
+          "status_label": "生成失败"
         }
       ],
       "daily_run": {
-        "date": "2026-12-15",
-        "state": "ready",
-        "message": "已完成盘后筛选",
-        "captured_at": "2026-12-16T08:38:53.496000+08:00",
-        "timely": true,
-        "pool_rows": 1,
-        "selected_rows": 1,
-        "sources": {
-          "prices": "20261215",
-          "daily_basic": "20261215",
-          "moneyflow": "20261215",
-          "cyq_perf": "20261214",
-          "limit_ths_up": "20261215"
-        },
+        "date": "2026-12-16",
+        "state": "blocked",
+        "message": "数据构建失败，未产生名单",
+        "captured_at": "2026-12-16T17:49:11.846087+08:00",
+        "timely": false,
+        "pool_rows": null,
+        "selected_rows": 0,
+        "sources": {},
         "observation_policy": "review-warning-observations-v1-20261103",
-        "review_state": "expired"
+        "review_state": null,
+        "reason_code": "build_failed",
+        "status_label": "生成失败"
       },
       "forward": {
         "state": "active",
         "evidence": "盘前留存名单的日线模拟核算；非实盘成交，不与历史回测拼接",
-        "asof": "20261215",
-        "account_asof": "20261215",
+        "asof": "20261216",
+        "account_asof": "20261216",
         "start": "20260921",
         "observations": 39,
-        "pending": 1,
+        "pending": 0,
         "unknown": 0,
         "legacy_risk_snapshots": 0,
         "opportunities": {
@@ -76801,7 +76713,7 @@
             "ts_code": "600719.SH",
             "name": "大连热电",
             "market": "sh",
-            "status": "等待入场日",
+            "status": "未成交",
             "pnl_pct": null,
             "exit_date": null,
             "risk_evidence": "time_exit",
@@ -77205,6 +77117,18 @@
             "risk_evidence": "time_exit",
             "receipt_sha256": "a97a6802cac485c47528514f079a29b22eb0abc209eba81dfaa40f9256870b73",
             "funded": true
+          },
+          {
+            "date": "2026-12-15",
+            "ts_code": "600719.SH",
+            "name": "大连热电",
+            "market": "sh",
+            "status": "未成交",
+            "pnl_pct": null,
+            "exit_date": null,
+            "risk_evidence": "time_exit",
+            "receipt_sha256": "ef53d382569e292b885ad5674fabb9c6e3880dc47d8bc104eae448528e645894",
+            "funded": true
           }
         ],
         "account": {
@@ -77229,10 +77153,10 @@
             "return_pct": 30.624339637333797,
             "drawdown_pct": 1.4012368942955544,
             "start": "2026-09-21",
-            "end": "2026-12-15",
-            "requested_start": "2024-12-15",
+            "end": "2026-12-16",
+            "requested_start": "2024-12-16",
             "coverage_complete": false,
-            "sessions": 56
+            "sessions": 57
           },
           "1y": {
             "trades": 6,
@@ -77244,10 +77168,10 @@
             "return_pct": 30.624339637333797,
             "drawdown_pct": 1.4012368942955544,
             "start": "2026-09-21",
-            "end": "2026-12-15",
-            "requested_start": "2025-12-15",
+            "end": "2026-12-16",
+            "requested_start": "2025-12-16",
             "coverage_complete": false,
-            "sessions": 56
+            "sessions": 57
           },
           "6m": {
             "trades": 6,
@@ -77259,10 +77183,10 @@
             "return_pct": 30.624339637333797,
             "drawdown_pct": 1.4012368942955544,
             "start": "2026-09-21",
-            "end": "2026-12-15",
-            "requested_start": "2026-06-15",
+            "end": "2026-12-16",
+            "requested_start": "2026-06-16",
             "coverage_complete": false,
-            "sessions": 56
+            "sessions": 57
           },
           "3m": {
             "trades": 6,
@@ -77274,10 +77198,10 @@
             "return_pct": 30.624339637333797,
             "drawdown_pct": 1.4012368942955544,
             "start": "2026-09-21",
-            "end": "2026-12-15",
-            "requested_start": "2026-09-15",
+            "end": "2026-12-16",
+            "requested_start": "2026-09-16",
             "coverage_complete": false,
-            "sessions": 56
+            "sessions": 57
           }
         },
         "recorded_runs": 57,
@@ -77292,7 +77216,7 @@
         "training_labels_through": "2026-07-22",
         "review_due": "2026-11-01",
         "state": "expired",
-        "days_remaining": -44,
+        "days_remaining": -45,
         "last_reviewed_at": null,
         "automatic_renewal": false,
         "review_basis": "legacy_deadline_preserved"
@@ -77402,7 +77326,7 @@
         "status": "监测待补数据",
         "tone": "warn",
         "performance": "证据不足",
-        "lag_sessions": 119,
+        "lag_sessions": 120,
         "reference_end": "2026-09-03",
         "certified_valid": false,
         "certified_failed": false
@@ -78986,57 +78910,7 @@
       "account_asof": "2026-09-03",
       "signal_asof": "2026-06-23",
       "evidence_type": "历史按月滚动开发回测 · 非独立留出测试",
-      "current_signals": [
-        {
-          "date": "2026-12-15",
-          "ts_code": "600699.SH",
-          "name": "均胜电子",
-          "market": "sh",
-          "score": 5.046298027038574,
-          "kind": "daily_observation",
-          "account_status": "待下一交易日观察",
-          "pnl_pct": null,
-          "entry_date": null,
-          "exit_date": null,
-          "sources": "",
-          "evidence": {
-            "a_date": "20260928",
-            "a_known": "20261113",
-            "a_price": 24.5,
-            "b_date": "20261015",
-            "b_known": "20261113",
-            "b_price": 18.43,
-            "c_date": "20261111",
-            "c_known": "20261113",
-            "c_price": 23.31,
-            "x_date": "20261126",
-            "x_known": "20261201",
-            "x_price": 16.59,
-            "e_date": "20261130",
-            "e_known": "20261215",
-            "e_price": 20.38,
-            "f_date": "20261208",
-            "f_known": "20261215",
-            "f_price": 18.0,
-            "macro_frozen_date": "20261113",
-            "macro_lookback": 60,
-            "extension": 1.1070840197693572,
-            "retest_fraction": 0.6279683377308706,
-            "support_distance_pct": 7.644946126218565,
-            "room_to_e_pct": 4.566444330425856,
-            "width70_1": null,
-            "width90_1": null,
-            "phase_chip_known": null,
-            "watch_date": "20261201",
-            "action_close": 19.49,
-            "watch_relative_atr": 0.06861978918914538
-          },
-          "pool_rank": 1,
-          "pool_size": 2,
-          "score_percentile": 75.0,
-          "score_tie_count": 1
-        }
-      ],
+      "current_signals": [],
       "live_orders_enabled": false,
       "source_verified": true,
       "account_version": "abc-overlapping-10pct-20261120",
@@ -79052,7 +78926,7 @@
         "no_losses": false,
         "mean_pnl": 2.633069175962414
       },
-      "signal_message": "已完成盘后筛选。每日观察与下方历史模拟账户分别记录，尚未产生实盘成绩。",
+      "signal_message": "数据构建失败，未产生名单。每日观察与下方历史模拟账户分别记录，尚未产生实盘成绩。",
       "activation_date": "2026-11-20",
       "activation_pending": false,
       "candidates": [
@@ -87338,25 +87212,35 @@
           },
           "observation_policy": "review-warning-observations-v1-20261103",
           "review_state": "due_soon"
+        },
+        {
+          "date": "2026-12-16",
+          "state": "blocked",
+          "message": "数据构建失败，未产生名单",
+          "captured_at": "2026-12-16T17:49:11.846087+08:00",
+          "timely": false,
+          "pool_rows": null,
+          "selected_rows": 0,
+          "sources": {},
+          "observation_policy": "review-warning-observations-v1-20261103",
+          "review_state": null,
+          "reason_code": "build_failed",
+          "status_label": "生成失败"
         }
       ],
       "daily_run": {
-        "date": "2026-12-15",
-        "state": "ready",
-        "message": "已完成盘后筛选",
-        "captured_at": "2026-12-16T08:38:53.496000+08:00",
-        "timely": true,
-        "pool_rows": 2,
-        "selected_rows": 1,
-        "sources": {
-          "prices": "20261215",
-          "daily_basic": "20261215",
-          "moneyflow": "20261215",
-          "cyq_perf": "20261214",
-          "limit_ths_up": "20261215"
-        },
+        "date": "2026-12-16",
+        "state": "blocked",
+        "message": "数据构建失败，未产生名单",
+        "captured_at": "2026-12-16T17:49:11.846087+08:00",
+        "timely": false,
+        "pool_rows": null,
+        "selected_rows": 0,
+        "sources": {},
         "observation_policy": "review-warning-observations-v1-20261103",
-        "review_state": "due_soon"
+        "review_state": null,
+        "reason_code": "build_failed",
+        "status_label": "生成失败"
       },
       "forward": {
         "state": "active",
@@ -87364,11 +87248,11 @@
         "version": "abc-action-aligned-xgb-v3-20261120",
         "account_version": "abc-overlapping-10pct-20261120",
         "allocation_pct": 10,
-        "asof": "20261215",
-        "account_asof": "20261215",
+        "asof": "20261216",
+        "account_asof": "20261216",
         "start": "20261127",
         "observations": 10,
-        "pending": 1,
+        "pending": 0,
         "unknown": 0,
         "legacy_risk_snapshots": 0,
         "opportunities": {
@@ -87520,7 +87404,7 @@
             "ts_code": "600699.SH",
             "name": "均胜电子",
             "market": "sh",
-            "status": "等待入场日",
+            "status": "持有中",
             "pnl_pct": null,
             "exit_date": null,
             "risk_evidence": "captured_watch_atr_in_receipt",
@@ -87693,6 +87577,24 @@
             "allocation": 0.1,
             "entry_date": "20261215",
             "funded": true
+          },
+          {
+            "date": "2026-12-15",
+            "ts_code": "600699.SH",
+            "name": "均胜电子",
+            "market": "sh",
+            "status": "持有中",
+            "pnl_pct": null,
+            "exit_date": null,
+            "risk_evidence": "captured_watch_atr_in_receipt",
+            "receipt_sha256": "ef53d382569e292b885ad5674fabb9c6e3880dc47d8bc104eae448528e645894",
+            "version": "abc-action-aligned-xgb-v3-20261120",
+            "watch_date": "20261201",
+            "risk": 0.08,
+            "funding_status": "funded_fill",
+            "allocation": 0.1,
+            "entry_date": "20261216",
+            "funded": true
           }
         ],
         "account": {
@@ -87702,13 +87604,13 @@
           "profit_factor": 0.0,
           "no_losses": false,
           "mean_pnl": -7.823386457752065,
-          "return_pct": -0.12910967180655986,
+          "return_pct": 0.7071177460907796,
           "drawdown_pct": 3.2951930506644356,
           "stale_marks": 0,
-          "cash": 0.38749006013441856,
-          "market_value": 0.6112188431475158,
-          "open_lots": 6,
-          "max_concurrent_lots": 6,
+          "cash": 0.2876191698062251,
+          "market_value": 0.7194520076546828,
+          "open_lots": 7,
+          "max_concurrent_lots": 7,
           "cash_skipped": 0
         },
         "windows": {
@@ -87719,13 +87621,13 @@
             "profit_factor": 0.0,
             "no_losses": false,
             "mean_pnl": -7.823386457752065,
-            "return_pct": -0.12910967180655986,
+            "return_pct": 0.7071177460907796,
             "drawdown_pct": 3.2951930506644356,
             "start": "2026-11-27",
-            "end": "2026-12-15",
-            "requested_start": "2024-12-15",
+            "end": "2026-12-16",
+            "requested_start": "2024-12-16",
             "coverage_complete": false,
-            "sessions": 13
+            "sessions": 14
           },
           "1y": {
             "trades": 3,
@@ -87734,13 +87636,13 @@
             "profit_factor": 0.0,
             "no_losses": false,
             "mean_pnl": -7.823386457752065,
-            "return_pct": -0.12910967180655986,
+            "return_pct": 0.7071177460907796,
             "drawdown_pct": 3.2951930506644356,
             "start": "2026-11-27",
-            "end": "2026-12-15",
-            "requested_start": "2025-12-15",
+            "end": "2026-12-16",
+            "requested_start": "2025-12-16",
             "coverage_complete": false,
-            "sessions": 13
+            "sessions": 14
           },
           "6m": {
             "trades": 3,
@@ -87749,13 +87651,13 @@
             "profit_factor": 0.0,
             "no_losses": false,
             "mean_pnl": -7.823386457752065,
-            "return_pct": -0.12910967180655986,
+            "return_pct": 0.7071177460907796,
             "drawdown_pct": 3.2951930506644356,
             "start": "2026-11-27",
-            "end": "2026-12-15",
-            "requested_start": "2026-06-15",
+            "end": "2026-12-16",
+            "requested_start": "2026-06-16",
             "coverage_complete": false,
-            "sessions": 13
+            "sessions": 14
           },
           "3m": {
             "trades": 3,
@@ -87764,13 +87666,13 @@
             "profit_factor": 0.0,
             "no_losses": false,
             "mean_pnl": -7.823386457752065,
-            "return_pct": -0.12910967180655986,
+            "return_pct": 0.7071177460907796,
             "drawdown_pct": 3.2951930506644356,
             "start": "2026-11-27",
-            "end": "2026-12-15",
-            "requested_start": "2026-09-15",
+            "end": "2026-12-16",
+            "requested_start": "2026-09-16",
             "coverage_complete": false,
-            "sessions": 13
+            "sessions": 14
           }
         },
         "recorded_runs": 18,
@@ -87783,7 +87685,7 @@
         "review_due": "2026-12-20",
         "review_basis": "approved_action_clock_research_release_20261120_recent_failure_disclosed",
         "state": "due_soon",
-        "days_remaining": 5,
+        "days_remaining": 4,
         "last_reviewed_at": null,
         "automatic_renewal": false
       }
@@ -87890,7 +87792,7 @@
         "status": "当前版本待验证",
         "tone": "warn",
         "performance": "证据不足",
-        "lag_sessions": 154,
+        "lag_sessions": 155,
         "reference_end": "2026-05-11",
         "certified_valid": false,
         "certified_failed": false
@@ -91056,7 +90958,7 @@
       },
       "observation_asof": null,
       "reference_label": "精选确认方案 · 历史归档候选开发测试，非当前代码完整历史重跑",
-      "signal_message": "筛选已完成，没有满足全部条件的股票。每日观察与下方历史模拟账户分别记录，尚未产生实盘成绩。",
+      "signal_message": "数据构建失败，未产生名单。每日观察与下方历史模拟账户分别记录，尚未产生实盘成绩。",
       "ledger": [
         {
           "date": "2024-08-07",
@@ -92744,25 +92646,35 @@
           },
           "observation_policy": "review-warning-observations-v1-20261103",
           "review_state": "not_applicable"
+        },
+        {
+          "date": "2026-12-16",
+          "state": "blocked",
+          "message": "数据构建失败，未产生名单",
+          "captured_at": "2026-12-16T17:49:11.846087+08:00",
+          "timely": false,
+          "pool_rows": null,
+          "selected_rows": 0,
+          "sources": {},
+          "observation_policy": "review-warning-observations-v1-20261103",
+          "review_state": null,
+          "reason_code": "build_failed",
+          "status_label": "生成失败"
         }
       ],
       "daily_run": {
-        "date": "2026-12-15",
-        "state": "ready",
-        "message": "筛选已完成，没有满足全部条件的股票",
-        "captured_at": "2026-12-16T08:38:53.496000+08:00",
-        "timely": true,
-        "pool_rows": 9,
+        "date": "2026-12-16",
+        "state": "blocked",
+        "message": "数据构建失败，未产生名单",
+        "captured_at": "2026-12-16T17:49:11.846087+08:00",
+        "timely": false,
+        "pool_rows": null,
         "selected_rows": 0,
-        "sources": {
-          "prices": "20261215",
-          "daily_basic": "20261215",
-          "moneyflow": "20261215",
-          "cyq_perf": "20261214",
-          "limit_ths_up": "20261215"
-        },
+        "sources": {},
         "observation_policy": "review-warning-observations-v1-20261103",
-        "review_state": "not_applicable"
+        "review_state": null,
+        "reason_code": "build_failed",
+        "status_label": "生成失败"
       },
       "upgrade_study": {
         "rows": [
@@ -92882,8 +92794,8 @@
       "forward": {
         "state": "active",
         "evidence": "盘前留存名单的日线模拟核算；非实盘成交，不与历史回测拼接",
-        "asof": "20261215",
-        "account_asof": "20261215",
+        "asof": "20261216",
+        "account_asof": "20261216",
         "start": "20261130",
         "observations": 2,
         "pending": 0,
@@ -92956,8 +92868,8 @@
           "profit_factor": 0.0,
           "no_losses": false,
           "mean_pnl": -4.200000000000004,
-          "return_pct": 2.083640151221422,
-          "drawdown_pct": 2.8113171704214235,
+          "return_pct": -1.2189189802248923,
+          "drawdown_pct": 3.2351502420506106,
           "stale_marks": 0
         },
         "windows": {
@@ -92968,13 +92880,13 @@
             "profit_factor": 0.0,
             "no_losses": false,
             "mean_pnl": -4.200000000000004,
-            "return_pct": 2.083640151221422,
-            "drawdown_pct": 2.8113171704214235,
+            "return_pct": -1.2189189802248923,
+            "drawdown_pct": 3.2351502420506106,
             "start": "2026-11-30",
-            "end": "2026-12-15",
-            "requested_start": "2024-12-15",
+            "end": "2026-12-16",
+            "requested_start": "2024-12-16",
             "coverage_complete": false,
-            "sessions": 12
+            "sessions": 13
           },
           "1y": {
             "trades": 1,
@@ -92983,13 +92895,13 @@
             "profit_factor": 0.0,
             "no_losses": false,
             "mean_pnl": -4.200000000000004,
-            "return_pct": 2.083640151221422,
-            "drawdown_pct": 2.8113171704214235,
+            "return_pct": -1.2189189802248923,
+            "drawdown_pct": 3.2351502420506106,
             "start": "2026-11-30",
-            "end": "2026-12-15",
-            "requested_start": "2025-12-15",
+            "end": "2026-12-16",
+            "requested_start": "2025-12-16",
             "coverage_complete": false,
-            "sessions": 12
+            "sessions": 13
           },
           "6m": {
             "trades": 1,
@@ -92998,13 +92910,13 @@
             "profit_factor": 0.0,
             "no_losses": false,
             "mean_pnl": -4.200000000000004,
-            "return_pct": 2.083640151221422,
-            "drawdown_pct": 2.8113171704214235,
+            "return_pct": -1.2189189802248923,
+            "drawdown_pct": 3.2351502420506106,
             "start": "2026-11-30",
-            "end": "2026-12-15",
-            "requested_start": "2026-06-15",
+            "end": "2026-12-16",
+            "requested_start": "2026-06-16",
             "coverage_complete": false,
-            "sessions": 12
+            "sessions": 13
           },
           "3m": {
             "trades": 1,
@@ -93013,13 +92925,13 @@
             "profit_factor": 0.0,
             "no_losses": false,
             "mean_pnl": -4.200000000000004,
-            "return_pct": 2.083640151221422,
-            "drawdown_pct": 2.8113171704214235,
+            "return_pct": -1.2189189802248923,
+            "drawdown_pct": 3.2351502420506106,
             "start": "2026-11-30",
-            "end": "2026-12-15",
-            "requested_start": "2026-09-15",
+            "end": "2026-12-16",
+            "requested_start": "2026-09-16",
             "coverage_complete": false,
-            "sessions": 12
+            "sessions": 13
           }
         },
         "recorded_runs": 60,
@@ -93608,7 +93520,8 @@
     "2026-12-10",
     "2026-12-11",
     "2026-12-14",
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-16"
   ],
   "account_version": "per-stock-50pct-20260911",
   "publication": "公开研究展示，不是自动交易许可",
