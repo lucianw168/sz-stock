@@ -81,7 +81,7 @@
           const kind=row.kind==='daily_observation'?'盘后观察':row.kind==='late_reconstruction'?'开盘后补生成':
             row.kind==='manual_observation'?'规则观察':'历史回测';
           const pnl=row.pnl_pct==null?'未结算':`${row.pnl_pct>0?'+':''}${Number(row.pnl_pct).toFixed(2)}%`;
-          return `<tr><td class="cn-code"><a href="${esc(config.stockLink(row,card.key,hash()))}"><strong>${esc(row.ts_code.slice(0,6))}</strong> ${esc(row.name)}</a><small>${esc(row.ts_code)} · <a href="${esc(config.root+'analyzer/search.html?q='+encodeURIComponent(row.ts_code.slice(0,6)))}">公司分析</a></small>${config.evidenceButton?.(row)||''}</td>
+          return `<tr><td class="cn-code"><a href="${esc(config.stockLink(row,card.key,hash()))}"><strong>${esc(row.ts_code.slice(0,6))}</strong> ${esc(row.name)}</a>${row.label?` <small class="cn-edition-tag">${esc(row.label)} · ${esc(row.branch)}</small>`:card.edition?' <small>原版记录</small>':''}<small>${esc(row.ts_code)} · <a href="${esc(config.root+'analyzer/search.html?q='+encodeURIComponent(row.ts_code.slice(0,6)))}">公司分析</a></small>${config.evidenceButton?.(row)||''}</td>
             <td><a href="#${esc(card.key)}?date=${esc(day.date)}&range=all&market=${esc(state.market)}">${esc(card.name)}</a></td>
             <td title="${esc(score.tooltip)}">${esc(score.main)}<small>${esc(score.detail)}</small>${row.sources?`<small>${esc(row.sources)}</small>`:''}</td>
             <td>${esc(kind)}<small>${esc(row.account_status)}</small></td>
@@ -152,7 +152,7 @@
       const rows=[['信号日','产品线','股票代码','名称','记录类型','账户状态','已兑现净收益%','模型版本','账户版本','实际仓位%','买入日','退出日','规则来源','池内名次','候选数量','原分']];
       for(const day of result.allDays)for(const group of day.cells)for(const r of group.rows){
         const card=config.cards.find(c=>c.key===group.key);
-        rows.push([day.date,group.name,r.ts_code,r.name,r.kind,r.account_status,r.pnl_pct,card.version,
+        rows.push([day.date,group.name,r.ts_code,r.name,r.kind,r.account_status,r.pnl_pct,r.edition?`${card.live_version} · ${r.label}`:card.version,
           card.account_version,r.allocation_pct,r.entry_date,r.exit_date,r.sources,r.pool_rank,r.pool_size,r.score]);
       }
       const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));

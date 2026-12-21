@@ -126,16 +126,16 @@
       <div class="cn-card-grid">${data.cards.map(c=>{
         const s=view.snapshot(c,market,data.expected_session);
         return `<article class="cn-product-card" style="--cn-line:${c.color}" data-card="${c.key}">
-          <header><h2><a href="#${c.key}" data-detail="${c.key}">${esc(c.name)}</a></h2><a class="cn-card-arrow" href="#${c.key}" data-detail="${c.key}" aria-label="${esc(c.name)}详情" title="${esc(c.name)}详情">${icon('arrow-up-right')}</a></header>
+          <header><h2><a href="#${c.key}" data-detail="${c.key}">${esc(c.name)}${c.edition?' · 2.0':''}</a></h2><a class="cn-card-arrow" href="#${c.key}" data-detail="${c.key}" aria-label="${esc(c.name)}详情" title="${esc(c.name)}详情">${icon('arrow-up-right')}</a></header>
           <p class="cn-card-date">${s.state==='pending_activation'?'待首次收盘筛选':s.archived?'历史归档':s.state==='blocked'?view.runLabel(s):s.timely?'盘后观察':'补生成记录'} · ${esc(s.date||(c.activation_pending?c.activation_date:'暂无记录'))}${s.stale?' <span class="cn-warn">非今日名单</span>':''}</p>
-          ${c.model_review?.state==='expired'&&s.state==='ready'?`<p class="cn-card-date cn-warn" title="${esc(view.reviewText(c))}">研究观察 · 复核待完成</p>`:''}
-          <div class="cn-stock-list">${s.rows.length?s.rows.slice(0,8).map(r=>`<span class="cn-stock-entry"><a class="cn-stock" href="${esc(stockLink(r))}"><strong>${esc(r.ts_code.slice(0,6))}</strong><span>${esc(r.name||r.ts_code.slice(-2))}</span></a>${evidenceButton(r)}</span>`).join(''):`<p class="cn-muted">${esc(s.state==='pending_activation'?s.message:s.state==='blocked'?s.message||'本次暂停选股':s.state==='ready'?'本次此市场无精选股票':'此市场暂无该版本记录')}</p>`}</div>
+          ${!c.edition&&c.model_review?.state==='expired'&&s.state==='ready'?`<p class="cn-card-date cn-warn" title="${esc(view.reviewText(c))}">研究观察 · 复核待完成</p>`:''}
+          <div class="cn-stock-list">${s.rows.length?s.rows.slice(0,8).map(r=>`<span class="cn-stock-entry"><a class="cn-stock" href="${esc(stockLink(r))}"><strong>${esc(r.ts_code.slice(0,6))}</strong><span>${esc(r.name||r.ts_code.slice(-2))}</span></a>${r.label?`<small class="cn-edition-tag">${esc(r.label)}</small>`:''}${evidenceButton(r)}</span>`).join(''):`<p class="cn-muted">${esc(s.state==='pending_activation'?s.message:s.state==='blocked'?s.message||'本次暂停选股':s.state==='ready'?'本次此市场无精选股票':'此市场暂无该版本记录')}</p>`}</div>
           ${s.rows.length>8?`<small>另有 ${s.rows.length-8} 只，详情中查看</small>`:''}
-          <footer><span class="cn-muted">${c.opportunity_stats?`历史机会胜率 ${pct(c.opportunity_stats.win_rate)} · ${c.opportunity_stats.trades} 笔`:c.key==='manual'?`开发期胜率 ${pct(c.full.win_rate)} · ${c.full.trades} 笔`:`历史胜率 ${pct(c.full.win_rate)} · PF ${pf(c.full)}`}</span><a href="#${c.key}" data-detail="${c.key}">逻辑与回测</a></footer>
+          <footer><span class="cn-muted">${c.edition?`模拟达标 ${c.edition.base.hits}/${c.edition.base.n} · ${pct(c.edition.base.rate)}`:c.opportunity_stats?`历史机会胜率 ${pct(c.opportunity_stats.win_rate)} · ${c.opportunity_stats.trades} 笔`:c.key==='manual'?`开发期胜率 ${pct(c.full.win_rate)} · ${c.full.trades} 笔`:`历史胜率 ${pct(c.full.win_rate)} · PF ${pf(c.full)}`}</span><a href="#${c.key}" data-detail="${c.key}">逻辑与回测</a></footer>
         </article>`;
       }).join('')}</div>
       <section class="cn-section"><div class="cn-chart-head"><h2>近期选股记录</h2><a href="#history" data-records>全部日期 ${icon('arrow-right')}</a></div>${recentRecords()}</section>
-      <section class="cn-section"><div class="cn-chart-head"><h2>运行监测</h2><a href="#monitor" id="cn-overview-monitor">全部窗口 ${icon('arrow-right')}</a></div><div class="cn-table-wrap"><table><thead><tr><th>产品线</th><th>数据状态</th><th class="cn-num">历史末三个月收益</th><th class="cn-num">盈利胜率</th><th class="cn-num">退出笔数</th></tr></thead><tbody>${data.cards.map(c=>{const m=c.windows['3m'];return `<tr><td><a href="#${c.key}" data-detail="${c.key}">${esc(c.name)}</a>${c.key==='manual'?'<small>精选开发测试</small>':''}</td><td>${status(c)}<small>账户至 ${esc(c.account_asof)}</small></td><td class="cn-num ${tone(m?.return_pct)}">${signed(m?.return_pct)}</td><td class="cn-num">${pct(m?.win_rate)}</td><td class="cn-num">${m?.trades??'无记录'}</td></tr>`;}).join('')}</tbody></table></div></section>`;
+      <section class="cn-section"><div class="cn-chart-head"><h2>策略报告与每日监测</h2><a href="#monitor" id="cn-overview-monitor">原版账户窗口 ${icon('arrow-right')}</a></div><p class="cn-muted">2.0 模拟成交口径 · 信号 2025-07-01 至 2026-12-07 · 非实盘业绩</p><div class="cn-table-wrap"><table><thead><tr><th>策略</th><th>每日筛选</th><th>目标</th><th>达标 / 成交</th><th>盈利胜率</th><th>单笔均净</th><th>研究报告</th></tr></thead><tbody>${data.cards.map(c=>`<tr><td><a href="#${c.key}" data-detail="${c.key}">${esc(c.name)}</a></td><td>${status(c)}</td><td>${esc(c.edition?.goal||"开发期归档")}</td><td>${c.edition?c.edition.base.hits+" / "+c.edition.base.n:"不适用"}</td><td>${pct(c.edition?.win??c.full.win_rate)}</td><td>${signed(c.edition?.base.avg??c.full.mean_pnl)}</td><td>${c.report_pdf?`<a target="_blank" rel="noopener" href="${esc(asset+"reports/"+c.report_pdf)}" aria-label="${esc(c.name)}研究报告">PDF</a>`:""}</td></tr>`).join("")}</tbody></table></div></section>`;
     document.getElementById('cn-overview-market').value=market;
     document.getElementById('cn-overview-market').onchange=e=>{market=e.target.value;history.pushState(null,'',view.marketRoute('overview',market));renderOverview();if(window.lucide)window.lucide.createIcons();};
     const open=key=>{navigate(key);window.scrollTo({top:0});};
@@ -168,17 +168,49 @@
     document.getElementById('cn-panel').innerHTML=`<div class="cn-chart-head"><h2>每日产品线记录</h2><details class="cn-legacy-links"><summary>旧市场档案</summary><nav aria-label="旧市场策略历史">${[['sz','深圳主板'],['sh','上海主板'],['cy','创业板'],['kc','科创板']].map(([m,n])=>`<a href="${esc(root+m+'/history.html')}">${n}</a>`).join('')}</nav></details></div><div id="cn-records"></div>`;
     mountRecords();
   }
+  function editionPanel(c){
+    const e=c.edition;
+    if(!e)return '';
+    const {base:b,stress:s,book:a}=e;
+    const table=(heads,rows)=>`<div class="cn-table-wrap"><table><thead><tr>${heads.map(v=>`<th>${esc(v)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    const list=items=>`<ol>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+    const ymd=x=>String(x).replace(/^(\d{4})(\d\d)(\d\d)$/,'$1-$2-$3');
+    return `<section id="cn-performance" class="cn-section">
+      <div class="cn-chart-head"><h2>${esc(e.name)} · 2.0 研究回测</h2><a class="cn-report" href="${esc(asset+'reports/'+e.pdf)}" target="_blank" rel="noopener">${icon('file-text')} 策略报告 PDF</a></div>
+      <p class="cn-muted">信号 2025-07-01 至 2026-12-07 · 行情至 12-18 · ${esc(e.goal)} · 按卖出净收益，不按盘中最高价</p>
+      <div class="cn-kpis">${[['达标 / 模拟成交',b.hits+' / '+b.n],['净收益达标率',pct(b.rate)],['扣费盈利胜率',pct(e.win)],['平均单笔净收益',signed(b.avg)],['最差单笔',signed(b.worst)]].map(([label,v])=>`<div class="cn-kpi"><label>${label}</label><strong>${esc(v)}</strong></div>`).join('')}</div>
+      <p>${e.picks} 次提名，${e.picks-b.n} 次未买入。全部提名中 ${pct(b.hits/e.picks*100)} 最终达标。18 个月中有 ${b.months} 个月成交。</p>
+      <p class="cn-notice">${esc(e.caveat)} 历史样本反复用于筛选，未经过独立实盘验证。</p>
+      <div class="cn-chart-head"><h2>模拟净值 · 每笔固定初始本金 10%</h2><span>累计 ${signed(b.pp)} · 收盘最大回撤 ${signed(e.dd)} · PF ${num(e.pf)}</span></div>
+      <canvas id="cn-edition-equity" class="cn-chart" role="img" aria-label="新版固定初始本金模拟净值"></canvas>
+      <small>不复利，非年化。盈利因子为正收益合计除以负收益合计的绝对值。</small>
+      <details><summary>年度与逐月交易频次</summary>${table(['信号归属','提名','未买','成交','达标','单笔均净','累计贡献'],[...e.periods,...e.months].map(r=>[r.period==='recent'?'其中：2026-08-07 起':r.period,r.signals,r.rejected,r.n,r.goal,r.n?signed(r.avg):'无成交',signed(r.pp)]))}</details>
+      </section>
+      <section id="cn-logic" class="cn-section cn-financial-grid"><div><h2>金融逻辑与筛选过程</h2>${list(e.process)}</div><div><h2>操作思路与执行边界</h2>${list(e.operation)}</div></section>
+      <section class="cn-section"><h2>新版改变了什么？</h2><p>${esc(e.insight)}</p>
+      <p class="cn-muted">2025-07-01 至 ${ymd(e.compare[0].end)} 的交集，按新版退出规则统一重算，非原网页账户收益。</p>
+      ${table(['名单','提名','未定价','成交','达标','达标率','单笔均净'],e.compare.map((r,i)=>[i?'新版':'原网页',r.signals,r.unknown,r.closed,r.hits,pct(r.rate),signed(r.avg)]))}
+      <h2>交易摩擦与资金约束</h2>${table(['情景','达标 / 成交','达标率','单笔均净','最差单笔','累计贡献'],[b,s].map((r,i)=>[i?'联合压力':'基准',r.hits+' / '+r.n,pct(r.rate),signed(r.avg),signed(r.worst),signed(r.pp)]))}
+      <p>往返成本由 0.50 提升到 0.80 个百分点，买价上移 0.30% 后向上取分，${c.key==='abc'?'收紧跌停处理，跳空止盈封顶，605111 模拟买价以日高为界':'止盈多穿一分才计触发'}。开盘价仅作模拟，未验证排队与成交容量。</p>
+      <p>另按入场前权益每票 ${a.size}%，${a.size===10?'允许重叠':'同一时间只持一批'}：纳入 ${a.n} 笔，达标 ${a.hits} 笔，跳过 ${a.skipped} 笔（其中 ${a.missed_hits} 笔达标），最大收盘回撤 ${signed(a.dd)}。与上方固定初本口径不同。</p>
+      <details><summary>最好与最差个案 · 证据边界</summary>
+      ${table(['基础情景','信号日','股票','退出日','净收益','压力净收益'],[e.best,e.worst].map((r,i)=>[i?'最低':'最高',ymd(r.date),r.code,ymd(r.end),signed(r.net),signed(r.stress)]))}
+      <p>按单笔净收益机械选择两个极端，压力情景可能改变退出日。18 个月分组重抽一万次，达标比例的中间 95% 范围为 ${pct(b.low)} 至 ${pct(b.high)}，不能消除研究筛选偏差。</p></details>
+      <p class="cn-notice">${esc(e.risk)}。${esc(e.pilot)}</p><small>本地行情、Tushare 缓存与 2026-12-21 冻结研究记录。仅供技术评估，不构成投资建议。</small></section>
+      <section class="cn-section"><h2>原版归档 · ${esc(c.version)}</h2><p class="cn-muted">以下账户及规则仅对应原版，未拼接新版候选或收益。</p></section>`;
+  }
   function renderProduct() {
     const c=cardMap[active], panel=document.getElementById('cn-panel');
-    panel.innerHTML=`<div class="cn-title-line"><h2>${esc(c.name)}</h2>${status(c)}</div><p class="cn-muted cn-model">${esc(c.model)}<small>${esc(c.version)}</small></p>
-      <p>${esc(c.thesis)}</p>
+    panel.innerHTML=`<div class="cn-title-line"><h2>${esc(c.name)}${c.edition?" · 2.0":""}</h2>${status(c)}</div><p class="cn-muted cn-model">${esc(c.edition?.model||c.model)}<small>${esc(c.live_version||c.version)}</small></p>
+      <p>${esc(c.edition?.thesis||c.thesis)}</p>
       <div class="cn-notice">${esc(c.signal_message)}${c.key==='manual'?`<br>${esc(c.reference_label)}`:''}</div>
-      ${reviewNotice(c)}
-      ${c.daily_run?`<div class="cn-toolbar"><span>最近筛选 ${esc(c.daily_run.date)}</span><span>候选 ${c.daily_run.pool_rows??'未完成'} 只 · 精选 ${c.daily_run.selected_rows} 只</span><span class="cn-muted">记录于 ${esc(c.daily_run.captured_at.replace('T',' ').slice(0,19))}</span></div>`:''}
+      ${c.report_pdf?`<p class="cn-report-link"><a href="${esc(asset+'reports/'+c.report_pdf)}" target="_blank" rel="noopener">${icon('file-text')} ${esc(c.name)} · 策略研究报告 PDF</a></p>`:''}${c.edition?'':reviewNotice(c)}
+      ${c.daily_run?`<div class="cn-toolbar"><span>最近筛选 ${esc(c.daily_run.date)}</span><span>候选 ${c.daily_run.pool_rows??'未完成'} 只 · 精选 ${c.daily_run.passed_rows??c.daily_run.selected_rows} 只${c.edition&&c.key==='first_open'?' · 另保留 1.0 对照':''}</span><span class="cn-muted">记录于 ${esc(c.daily_run.captured_at.replace('T',' ').slice(0,19))}</span></div>`:''}
       <nav class="cn-section-links" aria-label="产品详情章节"><a href="#${active}" data-section="cn-records">${icon('list')}观察记录</a><a href="#${active}" data-section="cn-performance">${icon('chart-no-axes-combined')}回测表现</a><a href="#${active}" data-section="cn-logic">${icon('book-open')}逻辑与执行</a></nav>
       <section class="cn-section"><div class="cn-chart-head"><h2>观察名单与历史记录</h2><a href="#history?product=${active}" data-all-history>五线历史总览 ${icon('arrow-right')}</a></div><div id="cn-records"></div></section>
+      ${editionPanel(c)}
       ${forwardSection(c)}
-      <section id="cn-performance" class="cn-section">
+      <section id="${c.edition?'cn-archive':'cn-performance'}" class="cn-section">
       <div class="cn-chart-head"><h2>${c.key==='manual'?'精选确认 · 开发期模拟':'历史模拟表现'}</h2><span class="cn-muted">信号截至 ${esc(c.signal_asof)} · 账户截至 ${esc(c.account_asof)}</span></div>
       ${c.opportunity_stats?`<p class="cn-notice">全部历史精选机会：${c.opportunity_stats.trades} 笔，扣费盈利 ${c.opportunity_stats.wins} 笔，胜率 ${pct(c.opportunity_stats.win_rate)}，PF ${pf(c.opportunity_stats)}。下列资金账户仅统计实际分配模拟仓位的 ${c.full.trades} 笔，账户胜率 ${pct(c.full.win_rate)}，不是全部选股胜率。</p>`:''}
       ${kpis(c.full)}<small>每只股票 ${num(c.allocation_pct,0)}% 仓位 · ${c.allocation_pct===10?'允许多笔重叠，不中途换股':c.key==='bottom'?'同批最多两只，不加杠杆':'同一时间一批'} · 历史模拟，非实盘收益</small>
@@ -188,7 +220,7 @@
       ${c.version_comparison?releaseComparison(c):''}
       ${c.upgrade_study?manualComparison(c):''}
       <section class="cn-section"><div class="cn-chart-head"><h2>滚动表现</h2><button id="cn-open-monitor">查看五线监测</button></div><div class="cn-table-wrap"><table><thead><tr><th>窗口</th><th>实际覆盖</th><th class="cn-num">账户收益</th><th class="cn-num">盈利胜率</th><th class="cn-num">PF</th><th class="cn-num">最大回撤</th></tr></thead><tbody>${periodRows(c)}</tbody></table></div><p class="cn-muted">截至各账户最近数据日回看，不以今天冒充最新回测。胜率按窗口内退出计，收益包含跨窗持仓的净值变化。</p></section>
-      </section><section id="cn-logic" class="cn-section cn-financial-grid"><div><h2>金融逻辑与筛选过程</h2><ol>${c.process.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div><div><h2>操作思路与执行边界</h2><ol>${c.operation.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></section><p class="cn-notice">${esc(c.limitation)}</p>
+      </section><section id="${c.edition?'cn-old-logic':'cn-logic'}" class="cn-section cn-financial-grid"><div><h2>${c.edition?'原版筛选过程':'金融逻辑与筛选过程'}</h2><ol>${c.process.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div><div><h2>${c.edition?'原版交易规则':'操作思路与执行边界'}</h2><ol>${c.operation.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></section><p class="cn-notice">${esc(c.limitation)}</p>
       ${c.key==='manual'?rulesSection(c):''}<details><summary>统计定义与风险说明</summary>${Object.entries(data.methodology).map(([,v])=>`<p class="cn-muted">${esc(v)}</p>`).join('')}</details>`;
     document.getElementById('cn-open-monitor').onclick=()=>navigate('monitor');
     panel.querySelector('[data-all-history]').onclick=e=>{e.preventDefault();navigate('history?product='+active);};
@@ -219,7 +251,7 @@
     const panel=document.getElementById('cn-panel');
     panel.removeAttribute('aria-labelledby');
     panel.setAttribute('aria-label','五条产品线运行监测');
-    panel.innerHTML=`<h2>历史账户窗口</h2><p class="cn-muted">每日筛选状态与历史账户表现分别展示</p><div class="cn-notice">数据中断、样本不足与策略承压分开处理。目前没有任何一条线被认证为可直接实盘。盘前留存名单单独核算；以下历史窗口仍以各账户截止日计算。</div><div class="cn-table-wrap"><table class="cn-health-table"><thead><tr><th>产品线 / 版本</th><th>监测状态</th>${periods.map(([,label])=>`<th class="cn-num">${label}<small>收益 / 胜率</small></th>`).join('')}</tr></thead><tbody>${data.cards.map(c=>`<tr><td><a href="#${c.key}" data-open="${c.key}">${esc(c.name)}</a><small>账户至 ${esc(c.account_asof)}</small>${c.key==='manual'?'<small>精选开发测试</small>':''}</td><td>${status(c)}<small>截止当时：${esc(c.health.performance)}</small><small>历史回测信号距今 ${c.health.lag_sessions} 个交易日</small></td>${periods.map(([key])=>{const m=c.windows[key];return m?`<td class="cn-num"><strong class="${tone(m.return_pct)}">${signed(m.return_pct)}</strong><br>${pct(m.win_rate)}<small>${m.trades} 笔${m.trades<20?' · 小样本':''}</small>${!m.coverage_complete?'<small class="cn-warn">窗口未满</small>':''}</td>`:'<td>无记录</td>';}).join('')}</tr>`).join('')}</tbody></table></div>
+    panel.innerHTML=`<h2>历史账户窗口 · 原版归档</h2><p class="cn-muted">当前四条新版模拟业绩见各策略详情，以下为原版及手工精选账户</p><div class="cn-notice">数据中断、样本不足与策略承压分开处理。目前没有任何一条线被认证为可直接实盘。盘前留存名单单独核算；以下历史窗口仍以各账户截止日计算。</div><div class="cn-table-wrap"><table class="cn-health-table"><thead><tr><th>产品线 / 版本</th><th>监测状态</th>${periods.map(([,label])=>`<th class="cn-num">${label}<small>收益 / 胜率</small></th>`).join('')}</tr></thead><tbody>${data.cards.map(c=>`<tr><td><a href="#${c.key}" data-open="${c.key}">${esc(c.name)}</a><small>账户至 ${esc(c.account_asof)}</small>${c.key==='manual'?'<small>精选开发测试</small>':''}</td><td>${status(c)}<small>截止当时：${esc(c.health.performance)}</small><small>历史回测信号距今 ${c.health.lag_sessions} 个交易日</small></td>${periods.map(([key])=>{const m=c.windows[key];return m?`<td class="cn-num"><strong class="${tone(m.return_pct)}">${signed(m.return_pct)}</strong><br>${pct(m.win_rate)}<small>${m.trades} 笔${m.trades<20?' · 小样本':''}</small>${!m.coverage_complete?'<small class="cn-warn">窗口未满</small>':''}</td>`:'<td>无记录</td>';}).join('')}</tr>`).join('')}</tbody></table></div>
       <section class="cn-section"><h2>近三个月窗口的历史变化</h2><div class="cn-toolbar"><label>产品线 <select id="cn-monitor-product">${data.cards.map(c=>`<option value="${c.key}" ${active===c.key?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label></div><p class="cn-muted">沿同一连续账户，每5个交易日观察一次当时近三个月表现；这是历史回看，不是前向影子盘。</p><div class="cn-table-wrap"><table class="cn-history"><thead><tr><th>统计截至</th><th>实际窗口起点</th><th class="cn-num">收益</th><th class="cn-num">胜率</th><th class="cn-num">退出数</th><th class="cn-num">PF</th><th class="cn-num">回撤</th></tr></thead><tbody id="cn-health-history"></tbody></table></div></section><details open><summary>怎样解读状态</summary>${['status','windows','returns','wins','forward'].map(k=>`<p class="cn-muted">${esc(data.methodology[k])}</p>`).join('')}</details>`;
     panel.querySelector('.cn-notice').textContent='数据中断、模型待复核与策略承压分开处理。盘前留存名单已单独核算，不与开发期回测拼接；历史窗口仍以各账户截止日计算。目前没有任何一条线被认证为可直接实盘。';
     panel.insertAdjacentHTML('afterbegin', forwardMonitor());
@@ -230,8 +262,9 @@
   function renderHistory() {
     document.getElementById('cn-health-history').innerHTML=[...cardMap[active].history].reverse().map(m=>`<tr><td>${esc(m.date)}</td><td>${esc(m.start)}</td><td class="cn-num ${tone(m.return_pct)}">${signed(m.return_pct)}</td><td class="cn-num">${pct(m.win_rate)}</td><td class="cn-num">${m.trades}</td><td class="cn-num">${pf(m)}</td><td class="cn-num">${pct(m.drawdown_pct)}</td></tr>`).join('');
   }
-  function drawChart(c) {
-    const canvas=document.getElementById('cn-equity');
+  function drawChart(c,id="cn-equity") {
+    if(c?.edition)drawChart({...c.edition,color:c.color},"cn-edition-equity");
+    const canvas=document.getElementById(id);
     if(!canvas) return;
     const box=canvas.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
     if(box.width<=0) return;
