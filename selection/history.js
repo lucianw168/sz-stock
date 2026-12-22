@@ -50,6 +50,7 @@
       if(cell.state==='inactive')return '未启用';
       if(!cell.count&&cell.unfilteredTotal)return '0 / '+cell.unfilteredTotal;
       if(cell.state==='unknown')return '—';
+      if(cell.rows.some(r=>r.passed_v2===false))return '新版 0 · 对照 1';
       return String(cell.count);
     }
     function provenance(cell){
@@ -64,7 +65,8 @@
     }
     function totalLabel(day){
       const known=day.cells.some(c=>c.state==='ready'||c.state==='recorded'||c.unfilteredTotal);
-      return known||day.count?String(day.count):'—';
+      const control=day.cells.flatMap(c=>c.rows).filter(r=>r.passed_v2===false).length;
+      return control?(day.count-control)+' + '+control+' 对照':known||day.count?String(day.count):'—';
     }
     function stockRows(day){
       return day.cells.filter(c=>state.focus==='all'||state.focus===c.key).map(cell=>{
@@ -149,11 +151,12 @@
     function page(delta){state.page+=delta;state.date='';commit();render();host.scrollIntoView({block:'start'});}
     function exportRows(){
       const cell=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
-      const rows=[['信号日','产品线','股票代码','名称','记录类型','账户状态','已兑现净收益%','模型版本','账户版本','实际仓位%','买入日','退出日','规则来源','池内名次','候选数量','原分']];
+      const rows=[['信号日','产品线','股票代码','名称','记录类型','账户状态','已兑现净收益%','模型版本','账户版本','实际仓位%','买入日','退出日','规则来源','池内名次','候选数量','原分','版本标签','按期达标']];
       for(const day of result.allDays)for(const group of day.cells)for(const r of group.rows){
         const card=config.cards.find(c=>c.key===group.key);
         rows.push([day.date,group.name,r.ts_code,r.name,r.kind,r.account_status,r.pnl_pct,r.edition?`${card.live_version} · ${r.label}`:card.version,
-          card.account_version,r.allocation_pct,r.entry_date,r.exit_date,r.sources,r.pool_rank,r.pool_size,r.score]);
+          r.edition?card.live_version:card.account_version,r.allocation_pct,r.entry_date,r.exit_date,r.sources,r.pool_rank,r.pool_size,r.score,
+          r.label,r.target_hit==null?'':r.target_hit?'是':'否']);
       }
       const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
       const a=document.createElement('a');a.href=url;a.download=`CN_history_${state.product}_${state.end}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
