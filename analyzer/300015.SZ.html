@@ -62,6 +62,15 @@ h1 { color: #58a6ff; margin-bottom: 5px; }
 .top-nav .market-btn[data-market="news"] { background: #9c27b0; }
 .top-nav .market-btn[data-market="sz"], .top-nav .market-btn[data-market="sh"] { background: #1f6feb; }
 .top-nav .market-btn[data-market="kc"], .top-nav .market-btn[data-market="cy"] { background: #3fb950; }
+.container { overflow-wrap:anywhere; }
+.search-box input { min-width:0; }
+@media(max-width:540px) {
+  .container { padding:12px; }
+  .card,.summary-box { padding:14px; }
+  .stock-list { grid-template-columns:minmax(0,1fr); }
+  .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  h1 { font-size:23px; }
+}
 </style>
 </head>
 <body>
@@ -76,49 +85,36 @@ h1 { color: #58a6ff; margin-bottom: 5px; }
 </nav>
 <div class="container">
   <h1>个股综合分析</h1>
-  <p class="subtitle">公司画像 / 财务数据 / 世界模型 / 信息仅供参考</p>
+  <p class="subtitle" id="scope">公司画像 / 财务数据 / 日线结构 / 研究参考</p>
 
   <div class="search-box">
     <input type="text" id="search" placeholder="输入股票代码 (如 000001 或 600519)" value="300015">
     <button onclick="doSearch()">分析</button>
   </div>
 
-  <div class="summary-box"><div class="summary-overall">★ **观望**（等待回调至7.78元附近再评估）</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📊 **估值与盈利**：公司当前PE(TTM)为34.0倍，略低于行业35倍的中位数，PB为3.63倍显著低于行业5.0倍的中位数，显示当前股价处于相对低估区间；但ROE(10.3%)与净利润同比(-26.2%)的背离表明，虽然营收微增(4.9%)，但利润端受成本或一次性因素冲击较大，盈利能力出现短期恶化。
-**财务健康**：负债率34.7%处于安全区间，但需警惕在利润下滑背景下维持高杠杆运营的风险。
-
-###</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📈 **世界模型判断**：市场处于“上涨趋势中的高位衰竭区”，具体表现为连续6笔上涨（动能接近衰竭），且MACD在零轴上方形成金叉（二次加速信号）。空间评估显示上方阻力极重（1.6 ATR），而下方支撑较远（4.2 ATR），导致盈亏比仅为0.4:1，属于典型的“高风险低回报”结构。
-**资金面验证**：资金面与世界模型的“高位风险”判断高度一致。尽管今日主力净流入，但近5日主力累计大幅流出-3.5亿，且融资余额逆势增加，说明主力资金在借利好或反弹进行调仓，散户在接盘，这种“主力卖、散户买”的背离结构极易引发短期回调。
-
-###</div><div style="margin:10px 0;padding:12px;background:#0d1117;border-radius:6px;border-left:3px solid #58a6ff"><div style="color:#58a6ff;font-weight:bold;margin-bottom:6px">📋 交易计划</div><div style="color:#c9d1d9;font-size:14px;white-space:pre-line">**分析师建议**：
-**不同意**世界模型建议的“立即入场”，**强烈建议执行其“等待回调”的策略**。
-**可行性分析**：虽然世界模型给出了具体的点位，但鉴于近5日主力持续流出和利润大幅下滑的基本面背景，此时追高极易被套在短期高点。资金面显示的“主力流出、融资增加”是典型的诱多特征，验证了世界模型中“追高风险大”的警告。
-**具体操作**：
-*   **不做多**：当前盈亏比0.4:1严重失衡，不建议建立新仓位。
-*   **观察信号**：等待股价回调至 **7.78元**（第一支撑位）附近，且伴随成交量萎缩（缩量企稳）时再考虑介入。
-*   **止损位**：若跌破 **7.55元**，则趋势结构破坏，需无条件离场。
-*   **目标价**：反弹至 **9.28元** 附近将面临强阻力，短期空间有限。
-
-###</div></div><div style="margin:8px 0;color:#f85149;font-size:14px">⚠️ 1.  **业绩兑现风险**：净利润同比大幅下滑26.2%若无法在后续财报中解释，将导致估值逻辑重构。
-2.  **主力出货风险**：近5日主力累计流出3.5亿，若股价在高位无法有效突破9.28元压力位，极大概率会开启快速回调。
-
-###</div><div class="financial-bar" style="margin-top:10px">PE 34.0 | PB 3.6 | ROE 10.3% | 利润-26% | 营收+5%</div></div><div class="card"><h2>300015.SZ 爱尔眼科医院集团股份有限公司 <span class="value positive" style="font-size:18px;margin-left:12px">8.87 (+0.00%)</span> <span style="color:#8b949e;font-size:13px;margin-left:8px">医疗保健</span></h2><div class="intro">爱尔眼科医院集团股份有限公司是全球规模领先的眼科医疗连锁机构。爱尔眼科致力于引进和吸收国际同步的眼科技术与医疗管理理念,以专业化、规模化、科学化为发展战略,推动中国眼科医疗事业的发展。通过不断的探索...</div><div class="main-biz">主营: 向患者提供各种眼科疾病的诊断、治疗及医学验光配镜等眼科医疗服务。</div><div style="color:#8b949e;font-size:13px">湖南长沙市 · 员工42,817人 · 成立2003年 · www.aierchina.com</div><div class="concepts" style="margin-top:10px"><span class="concept-tag">AI智能体</span><span class="concept-tag">AI眼镜</span><span class="concept-tag">DeepSeek概念</span><span class="concept-tag">人工智能</span><span class="concept-tag">养老概念</span><span class="concept-tag">创投</span><span class="concept-tag">医疗器械概念</span><span class="concept-tag">医美概念</span><span class="concept-tag">同花顺漂亮100</span><span class="concept-tag">智能医疗</span><span class="concept-tag">智能穿戴</span><span class="concept-tag">民营医院</span><span class="concept-tag">沪深300样本股</span><span class="concept-tag">眼科医疗</span><span class="concept-tag">虚拟数字人</span></div></div><div class="card"><h2>💰 资金动向</h2><div class="metric-grid"><div class="metric"><div class="label">今日主力</div><div class="value positive">净流入1762万</div></div><div class="metric"><div class="label">近5日主力</div><div class="value negative">-3.5亿</div></div><div class="metric"><div class="label">今日散户</div><div class="value negative">散户净卖出820万</div></div><div class="metric"><div class="label">融资融券</div><div class="value" style="font-size:13px">融资余额16.5亿(近5日+0.36亿)</div></div><div class="metric"><div class="label">北向资金</div><div class="value" style="font-size:13px">未进入沪深港通十大成交</div></div><div class="metric"><div class="label">大宗交易</div><div class="value" style="font-size:13px">近30日2笔大宗交易(合计0万)</div></div></div><div style="margin-top:8px;color:#8b949e;font-size:13px">📊 主力近5日持续流出，融资余额增加，主力买散户卖</div></div><div class="card"><h2>📰 新闻与板块</h2><div style="margin-bottom:8px">行业: <b>医疗保健</b></div><div style="color:#8b949e;margin-bottom:8px">未匹配当前热门板块</div><div style="color:#8b949e;font-size:13px">近期无重大相关新闻</div></div><div class="card"><h2>财务数据</h2><div class="metric-grid"><div class="metric"><div class="label">PE(TTM)</div><div class="value ">34.0 (行业中位35)</div></div><div class="metric"><div class="label">PB</div><div class="value ">3.63 (行业中位5.0)</div></div><div class="metric"><div class="label">市值</div><div class="value ">823亿</div></div><div class="metric"><div class="label">ROE</div><div class="value positive">10.3%</div></div><div class="metric"><div class="label">净利润YoY</div><div class="value negative">-26.2%</div></div><div class="metric"><div class="label">营收YoY</div><div class="value positive">+4.9%</div></div><div class="metric"><div class="label">负债率</div><div class="value ">34.7%</div></div><div class="metric"><div class="label">换手率</div><div class="value ">0.89%</div></div></div></div><div class="card"><h2>走势结构分析</h2><div class="intro" style="margin-bottom:15px">站稳关键均线上方，动能转强。持续上涨中，已走出6笔，涨幅较大。动能转强（MACD出现金叉，短期动能转向多方）。量能异常放量，买方明显主导。处于近60日高位区域。</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px"><span class="phase-breakout phase-badge">突破拉升</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">上涨趋势 · 6笔</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">动能转强</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">异常放量</span></div><div class="metric-grid"><div class="metric"><div class="label">趋势</div><div class="value " style="font-size:14px">上涨趋势</div></div><div class="metric"><div class="label">动能</div><div class="value " style="font-size:14px">转强</div></div><div class="metric"><div class="label">MACD</div><div class="value " style="font-size:14px">零轴上方 近期金叉</div></div><div class="metric"><div class="label">量能</div><div class="value " style="font-size:14px">异常放量</div></div><div class="metric"><div class="label">买卖力量</div><div class="value " style="font-size:14px">买方明显主导</div></div><div class="metric"><div class="label">位置</div><div class="value " style="font-size:14px">处于近60日高位区域</div></div><div class="metric"><div class="label">上方空间</div><div class="value " style="font-size:14px">1.6 ATR</div></div><div class="metric"><div class="label">下方风险</div><div class="value negative" style="font-size:14px">4.2 ATR</div></div></div><div style="margin-top:15px"><b style="color:#f0883e">关键发现</b></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">📈 <b>持续上涨6笔</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 涨幅已大，注意动能是否衰减</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">✅ <b>MACD零轴上方金叉</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 多头趋势中的二次加速信号</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">✅ <b>上涨笔中买方力量明显强于卖方</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 量价配合健康，趋势有支撑</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">📍 <b>处于近期极高位置</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 价格在近60日顶部，追高风险大</div></div></div>
+  <div class="summary-box"><div class="summary-overall">★ 20261218 结束的走势段：震荡。此后 2 根日线累计 +2.41%，20261222 收盘 8.94，前高低区间内，高于40日均线。</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📊 PE 34.2 · ROE 10.3% · 净利同比 -26.2% · 营收同比 4.9%</div><div style="margin:8px 0;color:#f85149;font-size:14px">⚠️ 尚无可核对的冲突项，不表示没有风险。</div><div class="financial-bar" style="margin-top:10px">报告期 20260930 · 披露 20261030</div></div><div class="card"><h2>300015.SZ 爱尔眼科医院集团股份有限公司 <span class="value" style="font-size:18px;margin-left:12px">8.94 · 20261222</span> <span style="color:#8b949e;font-size:13px;margin-left:8px">医疗保健</span></h2><div class="intro">爱尔眼科医院集团股份有限公司是全球规模领先的眼科医疗连锁机构。爱尔眼科致力于引进和吸收国际同步的眼科技术与医疗管理理念,以专业化、规模化、科学化为发展战略,推动中国眼科医疗事业的发展。通过不断的探索...</div><div class="main-biz">主营: 向患者提供各种眼科疾病的诊断、治疗及医学验光配镜等眼科医疗服务。</div><div style="color:#8b949e;font-size:13px">湖南长沙市 · 员工42,817人 · 成立2003年 · www.aierchina.com</div><div class="concepts" style="margin-top:10px"><span class="concept-tag">AI智能体</span><span class="concept-tag">AI眼镜</span><span class="concept-tag">DeepSeek概念</span><span class="concept-tag">人工智能</span><span class="concept-tag">养老概念</span><span class="concept-tag">创投</span><span class="concept-tag">医疗器械概念</span><span class="concept-tag">医美概念</span><span class="concept-tag">同花顺漂亮100</span><span class="concept-tag">智能医疗</span><span class="concept-tag">智能穿戴</span><span class="concept-tag">民营医院</span><span class="concept-tag">沪深300样本股</span><span class="concept-tag">眼科医疗</span><span class="concept-tag">虚拟数字人</span></div></div><div class="card"><h2>💰 资金动向</h2><div class="metric-grid"><div class="metric"><div class="label">大单及特大单 · 20261222</div><div class="value positive">净流入153万</div></div><div class="metric"><div class="label">近五笔日度大单净额（含特大单）</div><div class="value negative">-3.3亿</div></div><div class="metric"><div class="label">小单净额</div><div class="value negative">-952万</div></div><div class="metric"><div class="label">融资融券</div><div class="value" style="font-size:13px">融资余额16.3亿(近5日+0.47亿)</div></div><div class="metric"><div class="label">北向资金</div><div class="value" style="font-size:13px">未进入沪深港通十大成交</div></div><div class="metric"><div class="label">大宗交易</div><div class="value" style="font-size:13px">近30日2笔大宗交易(合计0万)</div></div></div><div style="margin-top:8px"><span class="tag tag-good">连续2日流入</span></div><div style="margin-top:8px;color:#8b949e;font-size:13px">📊 大单及特大单口径，截至 20261222，不代表特定交易主体，融资余额增加</div></div><div class="card"><h2>📰 新闻与板块</h2><div style="margin-bottom:8px">行业: <b>医疗保健</b></div><div style="color:#8b949e;margin-bottom:8px">暂无已核实的申万领涨行业匹配</div><div style="color:#8b949e;font-size:13px">暂无已匹配的近期新闻，不代表没有公告或风险</div></div><div class="card"><h2>财务数据</h2><div class="metric-grid"><div class="metric"><div class="label">PE(TTM)</div><div class="value ">34.2</div></div><div class="metric"><div class="label">PB</div><div class="value ">3.66</div></div><div class="metric"><div class="label">市值</div><div class="value ">830亿</div></div><div class="metric"><div class="label">ROE</div><div class="value positive">10.3%</div></div><div class="metric"><div class="label">净利润YoY</div><div class="value negative">-26.2%</div></div><div class="metric"><div class="label">营收YoY</div><div class="value positive">+4.9%</div></div><div class="metric"><div class="label">负债率</div><div class="value ">34.7%</div></div><div class="metric"><div class="label">换手率</div><div class="value ">0.81%</div></div></div></div><div class="card"><h2>走势结构分析</h2><p class="intro">V6j 日线规则 · 历史段截至 20261218 · 其后走势未计入该段</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px"><span class="phase-sideways phase-badge">震荡</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">下跌 · 2笔</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">动能死叉</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">常量</span></div><div class="metric-grid"><div class="metric"><div class="label">趋势</div><div class="value " style="font-size:14px">下跌</div></div><div class="metric"><div class="label">动能</div><div class="value " style="font-size:14px">死叉</div></div><div class="metric"><div class="label">MACD</div><div class="value " style="font-size:14px">DIF 未高于信号线 </div></div><div class="metric"><div class="label">量能</div><div class="value " style="font-size:14px">常量</div></div><div class="metric"><div class="label">最新量 / 前20日均量</div><div class="value " style="font-size:14px">0.76</div></div><div class="metric"><div class="label">最新位置</div><div class="value " style="font-size:14px">前高低区间内</div></div><div class="metric"><div class="label">历史收盘前高</div><div class="value " style="font-size:14px">9.28</div></div><div class="metric"><div class="label">历史收盘前低</div><div class="value " style="font-size:14px">8.65</div></div></div><div style="margin-top:15px"><b style="color:#f0883e">关键发现</b></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px"> <b>历史收盘边界 8.65 至 9.28</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 近六段端点，不是交易目标或止损</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px"> <b>最新收盘 8.94，高于40日线 8.85</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 距末段端点 2 根日线，尚未确认新的走势段</div></div></div>
 
   <div class="footer">
-    生成时间: 2026-12-21 18:22 · 数据来源: Tushare · 世界模型: V6j Joy-JEPA<br>
+    生成时间: 2026-12-22 18:08 · 数据来源: Tushare · V6j 日线结构规则，不预测收益<br>
     信息仅供参考，请结合自身判断做出投资决策
   </div>
 </div>
 
 <script>
+const params = new URLSearchParams(location.search);
+const signal = params.get('signal');
+if (signal && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(signal) && '300015') {
+  params.set('q','300015');
+  document.querySelector('.top-nav .brand').href='search.html?'+params;
+  document.getElementById('scope').textContent=signal+' 的观察记录 · 本页为最新报告，不是入选时的资料。';
+}
 function doSearch() {
   var code = document.getElementById('search').value.trim();
   if (!code) return;
   // 去掉点和后缀，只保留数字
   code = code.replace(/[^0-9]/g, '');
   if (code.length !== 6) { alert('请输入6位股票代码'); return; }
-  // 判断市场
-  var suffix = code.startsWith('6') ? '.SH' : '.SZ';
-  window.location.href = code + suffix + '.html';
+  window.location.href = 'search.html?q=' + code;
 }
 document.getElementById('search').addEventListener('keypress', function(e) {
   if (e.key === 'Enter') doSearch();

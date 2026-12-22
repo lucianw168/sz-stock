@@ -62,6 +62,15 @@ h1 { color: #58a6ff; margin-bottom: 5px; }
 .top-nav .market-btn[data-market="news"] { background: #9c27b0; }
 .top-nav .market-btn[data-market="sz"], .top-nav .market-btn[data-market="sh"] { background: #1f6feb; }
 .top-nav .market-btn[data-market="kc"], .top-nav .market-btn[data-market="cy"] { background: #3fb950; }
+.container { overflow-wrap:anywhere; }
+.search-box input { min-width:0; }
+@media(max-width:540px) {
+  .container { padding:12px; }
+  .card,.summary-box { padding:14px; }
+  .stock-list { grid-template-columns:minmax(0,1fr); }
+  .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  h1 { font-size:23px; }
+}
 </style>
 </head>
 <body>
@@ -76,49 +85,36 @@ h1 { color: #58a6ff; margin-bottom: 5px; }
 </nav>
 <div class="container">
   <h1>个股综合分析</h1>
-  <p class="subtitle">公司画像 / 财务数据 / 世界模型 / 信息仅供参考</p>
+  <p class="subtitle" id="scope">公司画像 / 财务数据 / 日线结构 / 研究参考</p>
 
   <div class="search-box">
     <input type="text" id="search" placeholder="输入股票代码 (如 000001 或 600519)" value="000001">
     <button onclick="doSearch()">分析</button>
   </div>
 
-  <div class="summary-box"><div class="summary-overall">★ **谨慎观望**：当前处于“估值低但趋势弱”的尴尬期，建议耐心等待11.79元附近的企稳信号及主力资金回流后再行介入。</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📊 **估值与盈利**：平安银行当前PE(TTM)为5.3倍，PB为0.48倍，均显著低于银行业中位数（PE 6.0，PB 0.60），显示其处于明显的低估区间；ROE为7.1%且净利润、营收保持双位数增长（+2.2%/+2.4%），盈利能力稳健且具备成长性。
-**财务健康**：虽然负债率高达90.6%符合银行行业特性，但结合其“高股息精选”概念及低估值安全垫，财务风险可控，具备较高的安全边际。
-
-###</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📈 **模型判断**：世界模型判定市场处于“下跌趋势中的第2笔走势”，动能转弱（MACD死叉），且空间评估显示上方阻力（3.9 ATR）远大于下方支撑（0.1 ATR），导致盈亏比极度恶化（-257:1）。
-**关键发现**：模型识别出“动能转空”与“上方空间有限”的矛盾信号，提示当前并非理想的建仓点，反而存在短期回调风险；资金面验证了模型判断，主力连续2日净流出1.3亿，呈现“主力抛压、散户接盘”的背离特征，缺乏向上驱动力。
-**结论**：基本面低估与短期技术面弱势形成错配，资金流出进一步确认了短期调整的需求，此时入场面临“接飞刀”风险。
-
-###</div><div style="margin:10px 0;padding:12px;background:#0d1117;border-radius:6px;border-left:3px solid #58a6ff"><div style="color:#58a6ff;font-weight:bold;margin-bottom:6px">📋 交易计划</div><div style="color:#c9d1d9;font-size:14px;white-space:pre-line">**建议**：**不同意**世界模型当前的“立即入场”建议（因为模型本身也建议等待），但**强烈同意**其“等待回调”的策略。
-**可行性分析**：资金面主力持续流出与模型判断的“动能转弱”高度一致，此时强行做多胜率极低。
-**具体操作**：
-*   **当前策略**：**观望/空仓**。
-*   **等待信号**：等待股价回踩至**11.79元**（第一支撑位）附近企稳，且伴随主力资金停止流出或转为净流入时。
-*   **目标与止损**：若届时企稳，第一目标看**12.45元**（压力位），止损设于**11.44元**（跌破支撑位）。
-*   **仓位**：当前不建议建立任何仓位，仅保留现金等待右侧确认。
-
-###</div></div><div style="margin:8px 0;color:#f85149;font-size:14px">⚠️ 1.  **流动性陷阱风险**：当前主力连续流出且散户承接，若大盘风格切换至成长股，银行板块可能面临进一步的杀估值。
-2.  **技术破位风险**：一旦有效跌破11.79元支撑，将打开下行空间至11.44元，且模型提示上方空间有限，容易形成“阴跌不止”的磨底行情。
-
-###</div><div class="financial-bar" style="margin-top:10px">PE 5.3 | PB 0.5 | ROE 7.1% | 利润+2% | 营收+2%</div></div><div class="card"><h2>000001.SZ 平安银行股份有限公司 <span class="value positive" style="font-size:18px;margin-left:12px">11.77 (+0.00%)</span> <span style="color:#8b949e;font-size:13px;margin-left:8px">银行</span></h2><div class="intro">公司是深圳发展银行股份有限公司以吸收合并原平安银行股份有限公司的方式完成两行整合并更名后的银行，是全国性股份制商业银行。公司自2016年开始全面向零售银行转型，全力打造智能化零售银行，大力推进精品公司...</div><div class="main-biz">主营: 人民币、外币存贷款;国际、国内结算;票据贴现;外汇买卖;提供担保及信用证服务;提供保管箱服务等。</div><div style="color:#8b949e;font-size:13px">广东深圳市 · 员工41,043人 · 成立1987年 · bank.pingan.com</div><div class="concepts" style="margin-top:10px"><span class="concept-tag">沪深300样本股</span><span class="concept-tag">证金持股</span><span class="concept-tag">跨境支付(CIPS)</span><span class="concept-tag">高股息精选</span></div></div><div class="card"><h2>💰 资金动向</h2><div class="metric-grid"><div class="metric"><div class="label">今日主力</div><div class="value negative">净流出7531万</div></div><div class="metric"><div class="label">近5日主力</div><div class="value negative">-1.3亿</div></div><div class="metric"><div class="label">今日散户</div><div class="value positive">散户净买入6734万</div></div><div class="metric"><div class="label">融资融券</div><div class="value" style="font-size:13px">融资余额43.1亿(近5日+0.83亿)</div></div><div class="metric"><div class="label">北向资金</div><div class="value" style="font-size:13px">沪深港通十大成交股(净卖出0万)</div></div><div class="metric"><div class="label">大宗交易</div><div class="value" style="font-size:13px">近30日2笔大宗交易(合计0万)</div></div></div><div style="margin-top:8px"><span class="tag tag-bad">连续2日流出</span></div><div style="margin-top:8px;color:#8b949e;font-size:13px">📊 主力近5日持续流出，融资余额增加，外资关注(港通十大)，主力卖散户买</div></div><div class="card"><h2>📰 新闻与板块</h2><div style="margin-bottom:8px">行业: <b>银行</b></div><div style="color:#8b949e;margin-bottom:8px">未匹配当前热门板块</div><div style="color:#8b949e;font-size:13px">近期无重大相关新闻</div></div><div class="card"><h2>财务数据</h2><div class="metric-grid"><div class="metric"><div class="label">PE(TTM)</div><div class="value ">5.3 (行业中位6)</div></div><div class="metric"><div class="label">PB</div><div class="value ">0.48 (行业中位0.6)</div></div><div class="metric"><div class="label">市值</div><div class="value ">2284亿</div></div><div class="metric"><div class="label">ROE</div><div class="value positive">7.1%</div></div><div class="metric"><div class="label">净利润YoY</div><div class="value positive">+2.2%</div></div><div class="metric"><div class="label">营收YoY</div><div class="value positive">+2.4%</div></div><div class="metric"><div class="label">负债率</div><div class="value negative">90.6%</div></div><div class="metric"><div class="label">换手率</div><div class="value ">0.56%</div></div></div></div><div class="card"><h2>走势结构分析</h2><div class="intro" style="margin-bottom:15px">没有明显的趋势方向。高位回调2.1%，可能是正常获利回吐。动能转弱（MACD出现死叉，短期动能转向空方）。量能温和，卖方明显主导。处于近60日中上方区域。</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px"><span class="phase-sideways phase-badge">震荡</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">下跌趋势 · 2笔</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">动能转弱</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">温和</span></div><div class="metric-grid"><div class="metric"><div class="label">趋势</div><div class="value " style="font-size:14px">下跌趋势</div></div><div class="metric"><div class="label">动能</div><div class="value " style="font-size:14px">转弱</div></div><div class="metric"><div class="label">MACD</div><div class="value " style="font-size:14px">零轴下方 近期死叉</div></div><div class="metric"><div class="label">量能</div><div class="value " style="font-size:14px">温和</div></div><div class="metric"><div class="label">买卖力量</div><div class="value " style="font-size:14px">卖方明显主导</div></div><div class="metric"><div class="label">位置</div><div class="value " style="font-size:14px">处于近60日中上方区域</div></div><div class="metric"><div class="label">上方空间</div><div class="value positive" style="font-size:14px">3.9 ATR</div></div><div class="metric"><div class="label">下方风险</div><div class="value " style="font-size:14px">-0.1 ATR</div></div></div><div style="margin-top:15px"><b style="color:#f0883e">关键发现</b></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">🔴 <b>MACD死叉</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 短期动能转空</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">🎯 <b>回调但仍在40日均线上方</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 中期趋势仍在，回调可能是上升途中的正常调整</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">📊 <b>上方空间(4.3ATR)明显大于下方风险(0.4ATR)</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 盈亏比有利</div></div></div>
+  <div class="summary-box"><div class="summary-overall">★ 20261204 结束的走势段：震荡。此后 12 根日线累计 -2.21%，20261222 收盘 11.92，前高低区间内，低于40日均线。</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📊 PE 5.3 · ROE 7.1% · 净利同比 2.2% · 营收同比 2.4%</div><div style="margin:8px 0;color:#f85149;font-size:14px">⚠️ 规则核对：最后走势段距今已过 12 根日线，不能代表实时方向。</div><div class="financial-bar" style="margin-top:10px">报告期 20260930 · 披露 20261024</div></div><div class="card"><h2>000001.SZ 平安银行股份有限公司 <span class="value" style="font-size:18px;margin-left:12px">11.92 · 20261222</span> <span style="color:#8b949e;font-size:13px;margin-left:8px">银行</span></h2><div class="intro">公司是深圳发展银行股份有限公司以吸收合并原平安银行股份有限公司的方式完成两行整合并更名后的银行，是全国性股份制商业银行。公司自2016年开始全面向零售银行转型，全力打造智能化零售银行，大力推进精品公司...</div><div class="main-biz">主营: 人民币、外币存贷款;国际、国内结算;票据贴现;外汇买卖;提供担保及信用证服务;提供保管箱服务等。</div><div style="color:#8b949e;font-size:13px">广东深圳市 · 员工41,043人 · 成立1987年 · bank.pingan.com</div><div class="concepts" style="margin-top:10px"><span class="concept-tag">沪深300样本股</span><span class="concept-tag">证金持股</span><span class="concept-tag">跨境支付(CIPS)</span><span class="concept-tag">高股息精选</span></div></div><div class="card"><h2>💰 资金动向</h2><div class="metric-grid"><div class="metric"><div class="label">大单及特大单 · 20261222</div><div class="value positive">净流入3.0亿</div></div><div class="metric"><div class="label">近五笔日度大单净额（含特大单）</div><div class="value positive">+1.1亿</div></div><div class="metric"><div class="label">小单净额</div><div class="value negative">-20689万</div></div><div class="metric"><div class="label">融资融券</div><div class="value" style="font-size:13px">融资余额42.7亿(近5日+0.07亿)</div></div><div class="metric"><div class="label">北向资金</div><div class="value" style="font-size:13px">沪深港通十大成交股(净卖出0万)</div></div><div class="metric"><div class="label">大宗交易</div><div class="value" style="font-size:13px">近30日2笔大宗交易(合计0万)</div></div></div><div style="margin-top:8px;color:#8b949e;font-size:13px">📊 大单及特大单口径，截至 20261222，不代表特定交易主体，外资关注(港通十大)</div></div><div class="card"><h2>📰 新闻与板块</h2><div style="margin-bottom:8px">行业: <b>银行</b></div><div style="color:#8b949e;margin-bottom:8px">暂无已核实的申万领涨行业匹配</div><div style="color:#8b949e;font-size:13px">暂无已匹配的近期新闻，不代表没有公告或风险</div></div><div class="card"><h2>财务数据</h2><div class="metric-grid"><div class="metric"><div class="label">PE(TTM)</div><div class="value ">5.3</div></div><div class="metric"><div class="label">PB</div><div class="value ">0.49</div></div><div class="metric"><div class="label">市值</div><div class="value ">2313亿</div></div><div class="metric"><div class="label">ROE</div><div class="value positive">7.1%</div></div><div class="metric"><div class="label">净利润YoY</div><div class="value positive">+2.2%</div></div><div class="metric"><div class="label">营收YoY</div><div class="value positive">+2.4%</div></div><div class="metric"><div class="label">负债率</div><div class="value negative">90.6%</div></div><div class="metric"><div class="label">换手率</div><div class="value ">0.74%</div></div></div></div><div class="card"><h2>走势结构分析</h2><p class="intro">V6j 日线规则 · 历史段截至 20261204 · 其后走势未计入该段</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px"><span class="phase-sideways phase-badge">震荡</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">下跌 · 2笔</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">动能死叉</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">常量</span></div><div class="metric-grid"><div class="metric"><div class="label">趋势</div><div class="value " style="font-size:14px">下跌</div></div><div class="metric"><div class="label">动能</div><div class="value " style="font-size:14px">死叉</div></div><div class="metric"><div class="label">MACD</div><div class="value " style="font-size:14px">DIF 未高于信号线 </div></div><div class="metric"><div class="label">量能</div><div class="value " style="font-size:14px">常量</div></div><div class="metric"><div class="label">最新量 / 前20日均量</div><div class="value " style="font-size:14px">1.01</div></div><div class="metric"><div class="label">最新位置</div><div class="value " style="font-size:14px">前高低区间内</div></div><div class="metric"><div class="label">历史收盘前高</div><div class="value " style="font-size:14px">12.45</div></div><div class="metric"><div class="label">历史收盘前低</div><div class="value " style="font-size:14px">11.79</div></div></div><div style="margin-top:15px"><b style="color:#f0883e">关键发现</b></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px"> <b>历史收盘边界 11.79 至 12.45</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 近六段端点，不是交易目标或止损</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px"> <b>最新收盘 11.92，低于40日线 11.98</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 距末段端点 12 根日线，尚未确认新的走势段</div></div></div>
 
   <div class="footer">
-    生成时间: 2026-12-21 18:12 · 数据来源: Tushare · 世界模型: V6j Joy-JEPA<br>
+    生成时间: 2026-12-22 18:07 · 数据来源: Tushare · V6j 日线结构规则，不预测收益<br>
     信息仅供参考，请结合自身判断做出投资决策
   </div>
 </div>
 
 <script>
+const params = new URLSearchParams(location.search);
+const signal = params.get('signal');
+if (signal && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(signal) && '000001') {
+  params.set('q','000001');
+  document.querySelector('.top-nav .brand').href='search.html?'+params;
+  document.getElementById('scope').textContent=signal+' 的观察记录 · 本页为最新报告，不是入选时的资料。';
+}
 function doSearch() {
   var code = document.getElementById('search').value.trim();
   if (!code) return;
   // 去掉点和后缀，只保留数字
   code = code.replace(/[^0-9]/g, '');
   if (code.length !== 6) { alert('请输入6位股票代码'); return; }
-  // 判断市场
-  var suffix = code.startsWith('6') ? '.SH' : '.SZ';
-  window.location.href = code + suffix + '.html';
+  window.location.href = 'search.html?q=' + code;
 }
 document.getElementById('search').addEventListener('keypress', function(e) {
   if (e.key === 'Enter') doSearch();

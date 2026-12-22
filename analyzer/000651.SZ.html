@@ -62,6 +62,15 @@ h1 { color: #58a6ff; margin-bottom: 5px; }
 .top-nav .market-btn[data-market="news"] { background: #9c27b0; }
 .top-nav .market-btn[data-market="sz"], .top-nav .market-btn[data-market="sh"] { background: #1f6feb; }
 .top-nav .market-btn[data-market="kc"], .top-nav .market-btn[data-market="cy"] { background: #3fb950; }
+.container { overflow-wrap:anywhere; }
+.search-box input { min-width:0; }
+@media(max-width:540px) {
+  .container { padding:12px; }
+  .card,.summary-box { padding:14px; }
+  .stock-list { grid-template-columns:minmax(0,1fr); }
+  .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  h1 { font-size:23px; }
+}
 </style>
 </head>
 <body>
@@ -76,53 +85,36 @@ h1 { color: #58a6ff; margin-bottom: 5px; }
 </nav>
 <div class="container">
   <h1>个股综合分析</h1>
-  <p class="subtitle">公司画像 / 财务数据 / 世界模型 / 信息仅供参考</p>
+  <p class="subtitle" id="scope">公司画像 / 财务数据 / 日线结构 / 研究参考</p>
 
   <div class="search-box">
     <input type="text" id="search" placeholder="输入股票代码 (如 000001 或 600519)" value="000651">
     <button onclick="doSearch()">分析</button>
   </div>
 
-  <div class="summary-box"><div class="summary-overall">★ **谨慎观望**（等待回调至36.60附近再考虑轻仓介入）</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📊 **估值与盈利**：格力电器PE(TTM)为8.9倍，显著低于家电行业平均水平，处于历史低位区间，具备极高的安全边际；ROE维持11.7%的高水平，显示核心造血能力依然强劲。
-**成长性与财务**：受房地产下行周期影响，营收与净利润出现双位数下滑（-8.1%/-19.5%），成长性暂时受阻；负债率60.2%虽略高但考虑到家电行业特性及经营性现金流覆盖，短期财务风险可控。
-**总结**：公司处于“低估值、高股息、弱成长”的防御性配置区间，适合防守，但缺乏进攻弹性。
-
-###</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📈 **市场结构与动能**：世界模型判定股价处于“上升趋势中的第6笔”，意味着上涨动能已充分展开并接近衰竭区；MACD顶背驰与死叉信号确认了上涨力量的实质性减弱，当前处于“高抛”信号区。
-**资金验证**：资金面数据与世界模型判断高度共振，主力连续5日净流出4.5亿，且融资余额减少，表明机构资金正在借反弹之机调仓，散户的买入无法扭转机构抛压。
-**结论**：世界模型判断的“动能衰竭”与资金面的“主力出逃”相互印证，当前并非左侧抄底良机，而是右侧调整的开始。
-
-###</div><div style="margin:10px 0;padding:12px;background:#0d1117;border-radius:6px;border-left:3px solid #58a6ff"><div style="color:#58a6ff;font-weight:bold;margin-bottom:6px">📋 交易计划</div><div style="color:#c9d1d9;font-size:14px;white-space:pre-line">**分析师判断**：
-**不同意**世界模型的“立即入场”建议，**强烈同意**其“等待回调”的判断。
-**可行性分析**：虽然世界模型给出的空间评估（上方1.9 ATR vs 下方3.3 ATR）看似有利，但资金面的持续流出表明市场情绪脆弱，强行做多容易遭遇“接飞刀”。
-**具体操作建议**：
-*   **策略**： **观望/右侧交易**。
-*   **入场价**： **暂不入场**。若必须参与，需等待股价回调至 **36.60**（第一支撑位）附近，且伴随缩量企稳信号。
-*   **目标价**： 短期反弹目标 **40.75**，中期看 **42.50**（前高压力区）。
-*   **止损价**： **35.50**（跌破此位确认结构破坏，需离场）。
-*   **盈亏比**： 在36.60入场，盈亏比约为 **1:1.5**，符合交易标准。
-*   **仓位**： 建议 **轻仓**（<10%），作为防御性底仓配置。
-
-###</div></div><div style="margin:8px 0;color:#f85149;font-size:14px">⚠️ 1.  **房地产复苏不及预期**：作为空调龙头，其业绩与地产竣工数据强相关，若地产政策落地效果差，业绩下滑可能进一步加剧。
-2.  **机构持续减仓风险**：主力连续5日大幅流出，若跌破36.60支撑，可能引发恐慌性抛售，导致短期跌幅扩大。
-
-###</div><div class="financial-bar" style="margin-top:10px">PE 8.9 | PB 1.5 | ROE 11.7% | 利润-20% | 营收-8%</div></div><div class="card"><h2>000651.SZ 珠海格力电器股份有限公司 <span class="value positive" style="font-size:18px;margin-left:12px">39.25 (+0.00%)</span> <span style="color:#8b949e;font-size:13px;margin-left:8px">家用电器</span></h2><div class="intro">珠海格力电器股份有限公司成立于1991年，1996年11月在深交所挂牌上市。公司成立初期，主要依靠组装生产家用空调，现已发展成为多元化的工业集团，产业覆盖空调、高端装备、生活品类、通信设备等领域，产品...</div><div class="main-biz">主营: 生产销售空调器、自营空调器出口业务及其相关零配件的进出口业务。</div><div style="color:#8b949e;font-size:13px">广东珠海市 · 员工71,966人 · 成立1989年 · www.gree.com.cn</div><div class="concepts" style="margin-top:10px"><span class="concept-tag">MCU芯片</span><span class="concept-tag">一体化压铸</span><span class="concept-tag">储能</span><span class="concept-tag">净水概念</span><span class="concept-tag">同花顺漂亮100</span><span class="concept-tag">家用电器</span><span class="concept-tag">工业互联网</span><span class="concept-tag">工业母机</span><span class="concept-tag">新能源汽车</span><span class="concept-tag">智能家居</span><span class="concept-tag">智能物流</span><span class="concept-tag">机器人概念</span><span class="concept-tag">沪深300样本股</span><span class="concept-tag">液冷服务器</span><span class="concept-tag">空气能热泵</span></div></div><div class="card"><h2>💰 资金动向</h2><div class="metric-grid"><div class="metric"><div class="label">今日主力</div><div class="value negative">净流出1.0亿</div></div><div class="metric"><div class="label">近5日主力</div><div class="value negative">-4.5亿</div></div><div class="metric"><div class="label">今日散户</div><div class="value positive">散户净买入2034万</div></div><div class="metric"><div class="label">融资融券</div><div class="value" style="font-size:13px">融资余额40.0亿(近5日-0.19亿)</div></div><div class="metric"><div class="label">北向资金</div><div class="value" style="font-size:13px">未进入沪深港通十大成交</div></div><div class="metric"><div class="label">大宗交易</div><div class="value" style="font-size:13px">近30日3笔大宗交易(合计0万)</div></div></div><div style="margin-top:8px"><span class="tag tag-bad">连续5日流出</span></div><div style="margin-top:8px;color:#8b949e;font-size:13px">📊 主力近5日持续流出，融资余额减少，主力卖散户买</div></div><div class="card"><h2>📰 新闻与板块</h2><div style="margin-bottom:8px">行业: <b>家用电器</b></div><div style="color:#8b949e;margin-bottom:8px">未匹配当前热门板块</div><div style="color:#8b949e;font-size:13px">近期无重大相关新闻</div></div><div class="card"><h2>财务数据</h2><div class="metric-grid"><div class="metric"><div class="label">PE(TTM)</div><div class="value ">8.9</div></div><div class="metric"><div class="label">PB</div><div class="value ">1.46</div></div><div class="metric"><div class="label">市值</div><div class="value ">2199亿</div></div><div class="metric"><div class="label">ROE</div><div class="value positive">11.7%</div></div><div class="metric"><div class="label">净利润YoY</div><div class="value negative">-19.5%</div></div><div class="metric"><div class="label">营收YoY</div><div class="value negative">-8.1%</div></div><div class="metric"><div class="label">负债率</div><div class="value ">60.2%</div></div><div class="metric"><div class="label">换手率</div><div class="value ">0.50%</div></div></div></div><div class="card"><h2>走势结构分析</h2><div class="intro" style="margin-bottom:15px">在上升趋势中运行。持续上涨中，已走出6笔，涨幅较大。动能背驰（价格创新高/低但动能指标未跟随，趋势动能在减弱）。量能温和，卖方略占优。处于近60日高位区域。</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px"><span class="phase-markup phase-badge">主升段</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">上涨趋势 · 6笔</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">动能背驰</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">温和</span></div><div class="metric-grid"><div class="metric"><div class="label">趋势</div><div class="value " style="font-size:14px">上涨趋势</div></div><div class="metric"><div class="label">动能</div><div class="value " style="font-size:14px">背驰</div></div><div class="metric"><div class="label">MACD</div><div class="value " style="font-size:14px">零轴下方 近期死叉</div></div><div class="metric"><div class="label">量能</div><div class="value " style="font-size:14px">温和</div></div><div class="metric"><div class="label">买卖力量</div><div class="value " style="font-size:14px">卖方略占优</div></div><div class="metric"><div class="label">位置</div><div class="value " style="font-size:14px">处于近60日高位区域</div></div><div class="metric"><div class="label">上方空间</div><div class="value " style="font-size:14px">1.9 ATR</div></div><div class="metric"><div class="label">下方风险</div><div class="value negative" style="font-size:14px">3.3 ATR</div></div></div><div style="margin-top:15px"><b style="color:#f0883e">关键发现</b></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">📈 <b>持续上涨6笔</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 涨幅已大，注意动能是否衰减</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">⚠️ <b>MACD顶背驰</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 价格创新高但动能未跟随，上涨力量在衰竭，注意回调风险</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">🔴 <b>MACD死叉</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 短期动能转空</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">📊 <b>上方空间(2.7ATR)明显大于下方风险(0.7ATR)</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 盈亏比有利</div></div></div>
+  <div class="summary-box"><div class="summary-overall">★ 20261218 结束的走势段：震荡。此后 2 根日线累计 -0.48%，20261222 收盘 39.38，前高低区间内，低于40日均线。</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📊 PE 8.9 · ROE 11.7% · 净利同比 -19.5% · 营收同比 -8.1%</div><div style="margin:8px 0;color:#f85149;font-size:14px">⚠️ 尚无可核对的冲突项，不表示没有风险。</div><div class="financial-bar" style="margin-top:10px">报告期 20260930 · 披露 20261027</div></div><div class="card"><h2>000651.SZ 珠海格力电器股份有限公司 <span class="value" style="font-size:18px;margin-left:12px">39.38 · 20261222</span> <span style="color:#8b949e;font-size:13px;margin-left:8px">家用电器</span></h2><div class="intro">珠海格力电器股份有限公司成立于1991年，1996年11月在深交所挂牌上市。公司成立初期，主要依靠组装生产家用空调，现已发展成为多元化的工业集团，产业覆盖空调、高端装备、生活品类、通信设备等领域，产品...</div><div class="main-biz">主营: 生产销售空调器、自营空调器出口业务及其相关零配件的进出口业务。</div><div style="color:#8b949e;font-size:13px">广东珠海市 · 员工71,966人 · 成立1989年 · www.gree.com.cn</div><div class="concepts" style="margin-top:10px"><span class="concept-tag">MCU芯片</span><span class="concept-tag">一体化压铸</span><span class="concept-tag">储能</span><span class="concept-tag">净水概念</span><span class="concept-tag">同花顺漂亮100</span><span class="concept-tag">家用电器</span><span class="concept-tag">工业互联网</span><span class="concept-tag">工业母机</span><span class="concept-tag">新能源汽车</span><span class="concept-tag">智能家居</span><span class="concept-tag">智能物流</span><span class="concept-tag">机器人概念</span><span class="concept-tag">沪深300样本股</span><span class="concept-tag">液冷服务器</span><span class="concept-tag">空气能热泵</span></div></div><div class="card"><h2>💰 资金动向</h2><div class="metric-grid"><div class="metric"><div class="label">大单及特大单 · 20261222</div><div class="value positive">净流入1.2亿</div></div><div class="metric"><div class="label">近五笔日度大单净额（含特大单）</div><div class="value negative">-2.6亿</div></div><div class="metric"><div class="label">小单净额</div><div class="value negative">-8039万</div></div><div class="metric"><div class="label">融资融券</div><div class="value" style="font-size:13px">融资余额39.9亿(近5日+0.16亿)</div></div><div class="metric"><div class="label">北向资金</div><div class="value" style="font-size:13px">未进入沪深港通十大成交</div></div><div class="metric"><div class="label">大宗交易</div><div class="value" style="font-size:13px">近30日3笔大宗交易(合计0万)</div></div></div><div style="margin-top:8px;color:#8b949e;font-size:13px">📊 大单及特大单口径，截至 20261222，不代表特定交易主体，融资余额增加</div></div><div class="card"><h2>📰 新闻与板块</h2><div style="margin-bottom:8px">行业: <b>家用电器</b></div><div style="color:#8b949e;margin-bottom:8px">暂无已核实的申万领涨行业匹配</div><div style="color:#8b949e;font-size:13px">暂无已匹配的近期新闻，不代表没有公告或风险</div></div><div class="card"><h2>财务数据</h2><div class="metric-grid"><div class="metric"><div class="label">PE(TTM)</div><div class="value ">8.9</div></div><div class="metric"><div class="label">PB</div><div class="value ">1.47</div></div><div class="metric"><div class="label">市值</div><div class="value ">2206亿</div></div><div class="metric"><div class="label">ROE</div><div class="value positive">11.7%</div></div><div class="metric"><div class="label">净利润YoY</div><div class="value negative">-19.5%</div></div><div class="metric"><div class="label">营收YoY</div><div class="value negative">-8.1%</div></div><div class="metric"><div class="label">负债率</div><div class="value ">60.2%</div></div><div class="metric"><div class="label">换手率</div><div class="value ">0.49%</div></div></div></div><div class="card"><h2>走势结构分析</h2><p class="intro">V6j 日线规则 · 历史段截至 20261218 · 其后走势未计入该段</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px"><span class="phase-sideways phase-badge">震荡</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">下跌 · 4笔</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">动能无交叉</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">缩量</span></div><div class="metric-grid"><div class="metric"><div class="label">趋势</div><div class="value " style="font-size:14px">下跌</div></div><div class="metric"><div class="label">动能</div><div class="value " style="font-size:14px">无交叉</div></div><div class="metric"><div class="label">MACD</div><div class="value " style="font-size:14px">DIF 未高于信号线 </div></div><div class="metric"><div class="label">量能</div><div class="value " style="font-size:14px">缩量</div></div><div class="metric"><div class="label">最新量 / 前20日均量</div><div class="value " style="font-size:14px">0.63</div></div><div class="metric"><div class="label">最新位置</div><div class="value " style="font-size:14px">前高低区间内</div></div><div class="metric"><div class="label">历史收盘前高</div><div class="value " style="font-size:14px">40.75</div></div><div class="metric"><div class="label">历史收盘前低</div><div class="value " style="font-size:14px">38.89</div></div></div><div style="margin-top:15px"><b style="color:#f0883e">关键发现</b></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px"> <b>历史收盘边界 38.89 至 40.75</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 近六段端点，不是交易目标或止损</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px"> <b>最新收盘 39.38，低于40日线 39.66</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 距末段端点 2 根日线，尚未确认新的走势段</div></div></div>
 
   <div class="footer">
-    生成时间: 2026-12-21 18:14 · 数据来源: Tushare · 世界模型: V6j Joy-JEPA<br>
+    生成时间: 2026-12-22 18:07 · 数据来源: Tushare · V6j 日线结构规则，不预测收益<br>
     信息仅供参考，请结合自身判断做出投资决策
   </div>
 </div>
 
 <script>
+const params = new URLSearchParams(location.search);
+const signal = params.get('signal');
+if (signal && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(signal) && '000651') {
+  params.set('q','000651');
+  document.querySelector('.top-nav .brand').href='search.html?'+params;
+  document.getElementById('scope').textContent=signal+' 的观察记录 · 本页为最新报告，不是入选时的资料。';
+}
 function doSearch() {
   var code = document.getElementById('search').value.trim();
   if (!code) return;
   // 去掉点和后缀，只保留数字
   code = code.replace(/[^0-9]/g, '');
   if (code.length !== 6) { alert('请输入6位股票代码'); return; }
-  // 判断市场
-  var suffix = code.startsWith('6') ? '.SH' : '.SZ';
-  window.location.href = code + suffix + '.html';
+  window.location.href = 'search.html?q=' + code;
 }
 document.getElementById('search').addEventListener('keypress', function(e) {
   if (e.key === 'Enter') doSearch();

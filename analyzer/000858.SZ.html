@@ -62,6 +62,15 @@ h1 { color: #58a6ff; margin-bottom: 5px; }
 .top-nav .market-btn[data-market="news"] { background: #9c27b0; }
 .top-nav .market-btn[data-market="sz"], .top-nav .market-btn[data-market="sh"] { background: #1f6feb; }
 .top-nav .market-btn[data-market="kc"], .top-nav .market-btn[data-market="cy"] { background: #3fb950; }
+.container { overflow-wrap:anywhere; }
+.search-box input { min-width:0; }
+@media(max-width:540px) {
+  .container { padding:12px; }
+  .card,.summary-box { padding:14px; }
+  .stock-list { grid-template-columns:minmax(0,1fr); }
+  .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  h1 { font-size:23px; }
+}
 </style>
 </head>
 <body>
@@ -76,53 +85,36 @@ h1 { color: #58a6ff; margin-bottom: 5px; }
 </nav>
 <div class="container">
   <h1>个股综合分析</h1>
-  <p class="subtitle">公司画像 / 财务数据 / 世界模型 / 信息仅供参考</p>
+  <p class="subtitle" id="scope">公司画像 / 财务数据 / 日线结构 / 研究参考</p>
 
   <div class="search-box">
     <input type="text" id="search" placeholder="输入股票代码 (如 000001 或 600519)" value="000858">
     <button onclick="doSearch()">分析</button>
   </div>
 
-  <div class="summary-box"><div class="summary-overall">★ **谨慎观望**：建议等待股价回调至71.73附近并确认主力回补后再行介入，切勿在当前高位盲目追涨。</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📊 **估值与成长**：五粮液当前PE(TTM)为23.9倍，显著低于行业28倍的中位数，PB为2.46倍也远低于行业8.0倍的中位数，显示出极高的安全边际和低估状态；虽然ROE(8.1%)看似一般，但结合净利润同比+50.0%的爆发式增长，说明公司正处于业绩释放期，具备极强的成长弹性。
-**财务健康**：负债率仅29.7%，现金流充沛，财务结构极其稳健，抗风险能力极强。
-**总结**：基本面呈现“低估值+高成长”的稀缺组合，是典型的防御性成长标的。
-
-###</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📈 **市场阶段与信号**：世界模型判断股价处于“上涨趋势第2笔”且“动能转强”，MACD在零轴上方金叉，这通常意味着多头趋势中的二次加速信号，理论上具备向上突破的潜力。
-**资金矛盾分析**：然而，资金面数据与世界模型的技术形态存在明显背离——尽管模型显示“买方主导”，但主力近5日累计净流出5.8亿，且今日主力净流出1.4亿，呈现“主力出货、散户接盘”的背离特征。
-**结论**：这种“技术看涨但主力撤退”的现象，往往意味着上方抛压沉重，所谓的“动能转强”可能是诱多或短期情绪博弈，而非趋势反转的确立。
-
-###</div><div style="margin:10px 0;padding:12px;background:#0d1117;border-radius:6px;border-left:3px solid #58a6ff"><div style="color:#58a6ff;font-weight:bold;margin-bottom:6px">📋 交易计划</div><div style="color:#c9d1d9;font-size:14px;white-space:pre-line">**分析师判断**：**不同意**世界模型的立即入场建议。虽然模型给出的空间评估（上方2.0 ATR）看似诱人，但主力资金的持续流出和散户的逆势买入，表明筹码交换尚未完成，此时追高极易被套在短期高点。
-**可行性分析**：该交易计划的可行性较低，因为模型预测的“上涨笔”缺乏主力资金的实质性配合，且当前处于近60日高位区域，盈亏比仅为1.1:1，不符合高胜率交易原则。
-**操作建议**：
-*   **建议**：**观望/等待回调**。
-*   **具体点位**：
-    *   **观察区**：重点关注 **71.73** 附近的支撑有效性。
-    *   **入场信号**：若股价回调至 **71.73** 附近企稳，且伴随主力资金回流（而非继续流出），方可考虑轻仓试错。
-    *   **止损位**：严格设置在 **69.58** 下方，一旦跌破说明结构破坏。
-    *   **目标价**：短期第一目标 **78.71**，但需警惕主力在75-78区间的高位派发。
-*   **仓位**：若入场，仓位不超过总资金的10%，作为波段配置。
-
-###</div></div><div style="margin:8px 0;color:#f85149;font-size:14px">⚠️ 1.  **主力背离风险**：技术面显示上涨，但主力资金连续5日大幅净流出，这种“量价背离”极易引发短期剧烈回调。
-2.  **高位诱多风险**：当前价格处于近60日高位，且散户在主力出逃时大举买入，存在典型的“主力借利好出货”嫌疑。
-
-###</div><div class="financial-bar" style="margin-top:10px">PE 23.9 | PB 2.5 | ROE 8.1% | 利润+50% | 营收+7%</div></div><div class="card"><h2>000858.SZ 宜宾五粮液股份有限公司 <span class="value positive" style="font-size:18px;margin-left:12px">75.12 (+0.00%)</span> <span style="color:#8b949e;font-size:13px;margin-left:8px">白酒</span></h2><div class="intro">宜宾五粮液股份有限公司是以五粮液及其系列酒的生产、销售为主要产业,同时生产经营精密塑胶制品、大中小高精尖注射和冲压模具现代制造产业,以及生物工程为发展产业,药业工业、印刷业、电子器件产业、物流运输和相...</div><div class="main-biz">主营: 酒类及相关辅助产品的生产销售。</div><div style="color:#8b949e;font-size:13px">四川宜宾市 · 员工25,216人 · 成立1998年 · www.wuliangye.com.cn</div><div class="concepts" style="margin-top:10px"><span class="concept-tag">2026中报预增</span><span class="concept-tag">参股券商</span><span class="concept-tag">同花顺漂亮100</span><span class="concept-tag">沪深300样本股</span><span class="concept-tag">白酒概念</span><span class="concept-tag">西部大开发</span><span class="concept-tag">证金持股</span><span class="concept-tag">超级品牌</span><span class="concept-tag">高股息精选</span></div></div><div class="card"><h2>💰 资金动向</h2><div class="metric-grid"><div class="metric"><div class="label">今日主力</div><div class="value negative">净流出1.4亿</div></div><div class="metric"><div class="label">近5日主力</div><div class="value negative">-5.8亿</div></div><div class="metric"><div class="label">今日散户</div><div class="value positive">散户净买入1.6亿</div></div><div class="metric"><div class="label">融资融券</div><div class="value" style="font-size:13px">融资余额50.3亿(近5日+0.29亿)</div></div><div class="metric"><div class="label">北向资金</div><div class="value" style="font-size:13px">未进入沪深港通十大成交</div></div><div class="metric"><div class="label">大宗交易</div><div class="value" style="font-size:13px">近30日1笔大宗交易(合计0万)</div></div></div><div style="margin-top:8px;color:#8b949e;font-size:13px">📊 主力近5日持续流出，融资余额增加，主力卖散户买</div></div><div class="card"><h2>📰 新闻与板块</h2><div style="margin-bottom:8px">行业: <b>白酒</b></div><div style="color:#8b949e;margin-bottom:8px">未匹配当前热门板块</div><div style="color:#8b949e;font-size:13px">近期无重大相关新闻</div></div><div class="card"><h2>财务数据</h2><div class="metric-grid"><div class="metric"><div class="label">PE(TTM)</div><div class="value ">23.9 (行业中位28)</div></div><div class="metric"><div class="label">PB</div><div class="value ">2.46 (行业中位8.0, 偏低)</div></div><div class="metric"><div class="label">市值</div><div class="value ">2916亿</div></div><div class="metric"><div class="label">ROE</div><div class="value positive">8.1%</div></div><div class="metric"><div class="label">净利润YoY</div><div class="value positive">+50.0%</div></div><div class="metric"><div class="label">营收YoY</div><div class="value positive">+7.2%</div></div><div class="metric"><div class="label">负债率</div><div class="value ">29.7%</div></div><div class="metric"><div class="label">换手率</div><div class="value ">0.67%</div></div></div></div><div class="card"><h2>走势结构分析</h2><div class="intro" style="margin-bottom:15px">站稳关键均线上方，动能转强。高位震荡后小幅上涨8.5%，追高风险较大。动能转强（MACD出现金叉，短期动能转向多方）。量能放量，买方明显主导。处于近60日高位区域。</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px"><span class="phase-breakout phase-badge">突破拉升</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">上涨趋势 · 2笔</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">动能转强</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">放量</span></div><div class="metric-grid"><div class="metric"><div class="label">趋势</div><div class="value " style="font-size:14px">上涨趋势</div></div><div class="metric"><div class="label">动能</div><div class="value " style="font-size:14px">转强</div></div><div class="metric"><div class="label">MACD</div><div class="value " style="font-size:14px">零轴上方 近期金叉</div></div><div class="metric"><div class="label">量能</div><div class="value " style="font-size:14px">放量</div></div><div class="metric"><div class="label">买卖力量</div><div class="value " style="font-size:14px">买方明显主导</div></div><div class="metric"><div class="label">位置</div><div class="value " style="font-size:14px">处于近60日高位区域</div></div><div class="metric"><div class="label">上方空间</div><div class="value positive" style="font-size:14px">2.0 ATR</div></div><div class="metric"><div class="label">下方风险</div><div class="value " style="font-size:14px">1.9 ATR</div></div></div><div style="margin-top:15px"><b style="color:#f0883e">关键发现</b></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">✅ <b>MACD零轴上方金叉</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 多头趋势中的二次加速信号</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">✅ <b>上涨笔中买方力量明显强于卖方</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 量价配合健康，趋势有支撑</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">📍 <b>处于近期极高位置</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 价格在近60日顶部，追高风险大</div></div></div>
+  <div class="summary-box"><div class="summary-overall">★ 20261214 结束的走势段：均线上攻。此后 6 根日线累计 -2.99%，20261222 收盘 76.36，前高低区间内，高于40日均线。</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📊 PE 24.3 · ROE 8.1% · 净利同比 50.0% · 营收同比 7.2%</div><div style="margin:8px 0;color:#f85149;font-size:14px">⚠️ 规则核对：最后走势段距今已过 6 根日线，不能代表实时方向。</div><div class="financial-bar" style="margin-top:10px">报告期 20260930 · 披露 20261028</div></div><div class="card"><h2>000858.SZ 宜宾五粮液股份有限公司 <span class="value" style="font-size:18px;margin-left:12px">76.36 · 20261222</span> <span style="color:#8b949e;font-size:13px;margin-left:8px">白酒</span></h2><div class="intro">宜宾五粮液股份有限公司是以五粮液及其系列酒的生产、销售为主要产业,同时生产经营精密塑胶制品、大中小高精尖注射和冲压模具现代制造产业,以及生物工程为发展产业,药业工业、印刷业、电子器件产业、物流运输和相...</div><div class="main-biz">主营: 酒类及相关辅助产品的生产销售。</div><div style="color:#8b949e;font-size:13px">四川宜宾市 · 员工25,216人 · 成立1998年 · www.wuliangye.com.cn</div><div class="concepts" style="margin-top:10px"><span class="concept-tag">2026中报预增</span><span class="concept-tag">参股券商</span><span class="concept-tag">同花顺漂亮100</span><span class="concept-tag">沪深300样本股</span><span class="concept-tag">白酒概念</span><span class="concept-tag">西部大开发</span><span class="concept-tag">证金持股</span><span class="concept-tag">超级品牌</span><span class="concept-tag">高股息精选</span></div></div><div class="card"><h2>💰 资金动向</h2><div class="metric-grid"><div class="metric"><div class="label">大单及特大单 · 20261222</div><div class="value positive">净流入2.8亿</div></div><div class="metric"><div class="label">近五笔日度大单净额（含特大单）</div><div class="value negative">-2.5亿</div></div><div class="metric"><div class="label">小单净额</div><div class="value negative">-42050万</div></div><div class="metric"><div class="label">融资融券</div><div class="value" style="font-size:13px">融资余额51.9亿(近5日+1.75亿)</div></div><div class="metric"><div class="label">北向资金</div><div class="value" style="font-size:13px">未进入沪深港通十大成交</div></div><div class="metric"><div class="label">大宗交易</div><div class="value" style="font-size:13px">近30日1笔大宗交易(合计0万)</div></div></div><div style="margin-top:8px;color:#8b949e;font-size:13px">📊 大单及特大单口径，截至 20261222，不代表特定交易主体，融资余额增加</div></div><div class="card"><h2>📰 新闻与板块</h2><div style="margin-bottom:8px">行业: <b>白酒</b></div><div style="color:#8b949e;margin-bottom:8px">暂无已核实的申万领涨行业匹配</div><div style="color:#8b949e;font-size:13px">暂无已匹配的近期新闻，不代表没有公告或风险</div></div><div class="card"><h2>财务数据</h2><div class="metric-grid"><div class="metric"><div class="label">PE(TTM)</div><div class="value ">24.3</div></div><div class="metric"><div class="label">PB</div><div class="value ">2.50</div></div><div class="metric"><div class="label">市值</div><div class="value ">2964亿</div></div><div class="metric"><div class="label">ROE</div><div class="value positive">8.1%</div></div><div class="metric"><div class="label">净利润YoY</div><div class="value positive">+50.0%</div></div><div class="metric"><div class="label">营收YoY</div><div class="value positive">+7.2%</div></div><div class="metric"><div class="label">负债率</div><div class="value ">29.7%</div></div><div class="metric"><div class="label">换手率</div><div class="value ">0.75%</div></div></div></div><div class="card"><h2>走势结构分析</h2><p class="intro">V6j 日线规则 · 历史段截至 20261214 · 其后走势未计入该段</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px"><span class="phase-breakout phase-badge">均线上攻</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">上涨 · 2笔</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">动能金叉</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">常量</span></div><div class="metric-grid"><div class="metric"><div class="label">趋势</div><div class="value " style="font-size:14px">上涨</div></div><div class="metric"><div class="label">动能</div><div class="value " style="font-size:14px">金叉</div></div><div class="metric"><div class="label">MACD</div><div class="value " style="font-size:14px">DIF 未高于信号线 </div></div><div class="metric"><div class="label">量能</div><div class="value " style="font-size:14px">常量</div></div><div class="metric"><div class="label">最新量 / 前20日均量</div><div class="value " style="font-size:14px">1.07</div></div><div class="metric"><div class="label">最新位置</div><div class="value " style="font-size:14px">前高低区间内</div></div><div class="metric"><div class="label">历史收盘前高</div><div class="value " style="font-size:14px">78.71</div></div><div class="metric"><div class="label">历史收盘前低</div><div class="value " style="font-size:14px">71.73</div></div></div><div style="margin-top:15px"><b style="color:#f0883e">关键发现</b></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px"> <b>历史收盘边界 71.73 至 78.71</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 近六段端点，不是交易目标或止损</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px"> <b>最新收盘 76.36，高于40日线 74.50</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 距末段端点 6 根日线，尚未确认新的走势段</div></div></div>
 
   <div class="footer">
-    生成时间: 2026-12-21 18:16 · 数据来源: Tushare · 世界模型: V6j Joy-JEPA<br>
+    生成时间: 2026-12-22 18:07 · 数据来源: Tushare · V6j 日线结构规则，不预测收益<br>
     信息仅供参考，请结合自身判断做出投资决策
   </div>
 </div>
 
 <script>
+const params = new URLSearchParams(location.search);
+const signal = params.get('signal');
+if (signal && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(signal) && '000858') {
+  params.set('q','000858');
+  document.querySelector('.top-nav .brand').href='search.html?'+params;
+  document.getElementById('scope').textContent=signal+' 的观察记录 · 本页为最新报告，不是入选时的资料。';
+}
 function doSearch() {
   var code = document.getElementById('search').value.trim();
   if (!code) return;
   // 去掉点和后缀，只保留数字
   code = code.replace(/[^0-9]/g, '');
   if (code.length !== 6) { alert('请输入6位股票代码'); return; }
-  // 判断市场
-  var suffix = code.startsWith('6') ? '.SH' : '.SZ';
-  window.location.href = code + suffix + '.html';
+  window.location.href = 'search.html?q=' + code;
 }
 document.getElementById('search').addEventListener('keypress', function(e) {
   if (e.key === 'Enter') doSearch();

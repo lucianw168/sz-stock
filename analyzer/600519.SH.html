@@ -62,6 +62,15 @@ h1 { color: #58a6ff; margin-bottom: 5px; }
 .top-nav .market-btn[data-market="news"] { background: #9c27b0; }
 .top-nav .market-btn[data-market="sz"], .top-nav .market-btn[data-market="sh"] { background: #1f6feb; }
 .top-nav .market-btn[data-market="kc"], .top-nav .market-btn[data-market="cy"] { background: #3fb950; }
+.container { overflow-wrap:anywhere; }
+.search-box input { min-width:0; }
+@media(max-width:540px) {
+  .container { padding:12px; }
+  .card,.summary-box { padding:14px; }
+  .stock-list { grid-template-columns:minmax(0,1fr); }
+  .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  h1 { font-size:23px; }
+}
 </style>
 </head>
 <body>
@@ -76,44 +85,36 @@ h1 { color: #58a6ff; margin-bottom: 5px; }
 </nav>
 <div class="container">
   <h1>个股综合分析</h1>
-  <p class="subtitle">公司画像 / 财务数据 / 世界模型 / 信息仅供参考</p>
+  <p class="subtitle" id="scope">公司画像 / 财务数据 / 日线结构 / 研究参考</p>
 
   <div class="search-box">
     <input type="text" id="search" placeholder="输入股票代码 (如 000001 或 600519)" value="600519">
     <button onclick="doSearch()">分析</button>
   </div>
 
-  <div class="summary-box"><div class="summary-overall">★ **观望**（等待回调至1318.49附近确认资金回流后再行介入）。</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📊 茅台当前估值处于**低估区间**，PE(TTM) 22.8倍显著低于行业28倍中位数，PB 6.92倍亦低于行业8.0倍中位数，具备较高的安全边际。盈利能力极强，ROE高达25.0%，且负债率极低（11.9%），财务结构极其稳健。虽然净利润同比微降0.2%，但营收保持2.0%增长，显示在消费疲软环境下仍具备极强的抗周期韧性，属于典型的“现金奶牛”型资产。
-
-###</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📈 世界模型判断市场处于**上涨趋势的第8笔**，动能转强但空间极度受限（上方空间仅0.8 ATR，下方6.2 ATR），盈亏比仅为0.1:1，属于典型的“高位钝刀”结构。关键发现显示MACD在零轴上方金叉，这通常是多头趋势中的二次加速信号，但结合“连续8笔”的形态，意味着动能可能接近衰竭，且价格处于近60日高位，追高风险极大。资金面与模型判断存在**严重背离**：模型提示动能转强，但主力资金已连续5日净流出累计10.5亿，这种“价涨量缩（资金出逃）”的背离是典型的诱多或主力出货信号，验证了模型中“追高风险大”的警告。
-
-###</div><div style="margin:10px 0;padding:12px;background:#0d1117;border-radius:6px;border-left:3px solid #58a6ff"><div style="color:#58a6ff;font-weight:bold;margin-bottom:6px">📋 交易计划</div><div style="color:#c9d1d9;font-size:14px;white-space:pre-line">**不同意**世界模型的直接入场建议，因为虽然模型提示动能转强，但极差的盈亏比（0.1:1）和主力资金的持续流出构成了巨大的下行风险，此时入场属于“接飞刀”或“站岗”。结合资金面数据，主力连续5日流出10.5亿，说明机构在利用反弹减仓，交易计划的可行性极低，除非等待主力回流。
-*   **建议策略**：**暂时观望，严禁追高**。
-*   **关键价位**：重点关注**1318.49**（第一强支撑位）和**1465.26**（40日均线）。
-*   **做多条件**：只有当价格回调至1318.49附近，且主力资金由流出转为流入，同时MACD出现底背离信号时，方可考虑轻仓试错。
-*   **止损/风控**：若跌破1318.49，结构破坏，需立即离场，下一支撑看1278.94。
-
-###</div></div><div style="margin:8px 0;color:#f85149;font-size:14px">⚠️ 1.  **资金背离风险**：世界模型显示动能转强，但主力资金连续5日大幅流出，这种“价强钱弱”的背离极易引发快速回调。
-2.  **高位滞涨风险**：价格处于近60日高位区域，上方空间不足（仅0.8 ATR），一旦动能衰竭，可能面临“双顶”或“头肩顶”形态的确认，导致深幅回撤。
-
-###</div><div class="financial-bar" style="margin-top:10px">PE 22.8 | PB 6.9 | ROE 25.0% | 利润-0% | 营收+2%</div></div><div class="card"><h2>600519.SH 贵州茅台酒股份有限公司 <span class="value positive" style="font-size:18px;margin-left:12px">1500.93 (+0.00%)</span> <span style="color:#8b949e;font-size:13px;margin-left:8px">白酒</span></h2><div class="intro">贵州茅台酒股份有限公司是由中国贵州茅台酒厂有限责任公司、贵州茅台酒厂技术开发公司、贵州省轻纺集体工业联社、深圳清华大学研究院、中国食品发酵工业研究所、北京糖业烟酒公司、江苏省糖烟酒总公司、上海捷强烟草...</div><div class="main-biz">主营: 贵州茅台酒系列产品的生产与销售,饮料、食品、包装材料的生产与销售,防伪技术开发;信息产业相关产品的研制和开发等。</div><div style="color:#8b949e;font-size:13px">贵州遵义市 · 员工34,992人 · 成立1999年 · www.moutaichina.com</div><div class="concepts" style="margin-top:10px"><span class="concept-tag">上证180成份股</span><span class="concept-tag">上证50样本股</span><span class="concept-tag">乡村振兴</span><span class="concept-tag">同花顺漂亮100</span><span class="concept-tag">沪深300样本股</span><span class="concept-tag">白酒概念</span><span class="concept-tag">西部大开发</span><span class="concept-tag">证金持股</span><span class="concept-tag">超级品牌</span></div></div><div class="card"><h2>💰 资金动向</h2><div class="metric-grid"><div class="metric"><div class="label">今日主力</div><div class="value negative">净流出3.2亿</div></div><div class="metric"><div class="label">近5日主力</div><div class="value negative">-10.5亿</div></div><div class="metric"><div class="label">今日散户</div><div class="value negative">散户净卖出24万</div></div><div class="metric"><div class="label">融资融券</div><div class="value" style="font-size:13px"></div></div><div class="metric"><div class="label">北向资金</div><div class="value" style="font-size:13px"></div></div></div><div style="margin-top:8px"><span class="tag tag-bad">连续5日流出</span></div><div style="margin-top:8px;color:#8b949e;font-size:13px">📊 主力近5日持续流出</div></div><div class="card"><h2>📰 新闻与板块</h2><div style="color:#8b949e;margin-bottom:8px">未匹配当前热门板块</div><div style="color:#8b949e;font-size:13px">近期无重大相关新闻</div></div><div class="card"><h2>财务数据</h2><div class="metric-grid"><div class="metric"><div class="label">PE(TTM)</div><div class="value ">22.8 (行业中位28)</div></div><div class="metric"><div class="label">PB</div><div class="value ">6.92 (行业中位8.0)</div></div><div class="metric"><div class="label">市值</div><div class="value ">18763亿</div></div><div class="metric"><div class="label">ROE</div><div class="value positive">25.0%</div></div><div class="metric"><div class="label">净利润YoY</div><div class="value negative">-0.2%</div></div><div class="metric"><div class="label">营收YoY</div><div class="value positive">+2.0%</div></div><div class="metric"><div class="label">负债率</div><div class="value ">11.9%</div></div><div class="metric"><div class="label">换手率</div><div class="value ">0.23%</div></div></div></div><div class="card"><h2>走势结构分析</h2><div class="intro" style="margin-bottom:15px">站稳关键均线上方，动能转强。持续上涨中，已走出8笔，涨幅较大。动能转强（MACD出现金叉，短期动能转向多方）。量能温和，买方明显主导。处于近60日高位区域。</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px"><span class="phase-breakout phase-badge">突破拉升</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">上涨趋势 · 8笔</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">动能转强</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">温和</span></div><div class="metric-grid"><div class="metric"><div class="label">趋势</div><div class="value " style="font-size:14px">上涨趋势</div></div><div class="metric"><div class="label">动能</div><div class="value " style="font-size:14px">转强</div></div><div class="metric"><div class="label">MACD</div><div class="value " style="font-size:14px">零轴上方 近期金叉</div></div><div class="metric"><div class="label">量能</div><div class="value " style="font-size:14px">温和</div></div><div class="metric"><div class="label">买卖力量</div><div class="value " style="font-size:14px">买方明显主导</div></div><div class="metric"><div class="label">位置</div><div class="value " style="font-size:14px">处于近60日高位区域</div></div><div class="metric"><div class="label">上方空间</div><div class="value " style="font-size:14px">0.8 ATR</div></div><div class="metric"><div class="label">下方风险</div><div class="value negative" style="font-size:14px">6.2 ATR</div></div></div><div style="margin-top:15px"><b style="color:#f0883e">关键发现</b></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">📈 <b>持续上涨8笔</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 涨幅已大，注意动能是否衰减</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">✅ <b>MACD零轴上方金叉</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 多头趋势中的二次加速信号</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">✅ <b>上涨笔中买方力量明显强于卖方</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 量价配合健康，趋势有支撑</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">📍 <b>处于近期极高位置</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 价格在近60日顶部，追高风险大</div></div></div>
+  <div class="summary-box"><div class="summary-overall">★ 20261215 结束的走势段：均线上攻。此后 5 根日线累计 +2.06%，20261222 收盘 1530.00，已越过前高，高于40日均线。</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📊 PE 23.3 · ROE 25.0% · 净利同比 -0.2% · 营收同比 2.0%</div><div style="margin:8px 0;color:#f85149;font-size:14px">⚠️ 规则核对（本地模型排序）：收盘不低于前高 1499.18，近六段没有更高的收盘端点可作参照。 最后走势段距今已过 5 根日线，不能代表实时方向。</div><div class="financial-bar" style="margin-top:10px">报告期 20260930 · 披露 20261031</div></div><div class="card"><h2>600519.SH 贵州茅台酒股份有限公司 <span class="value" style="font-size:18px;margin-left:12px">1530.00 · 20261222</span> <span style="color:#8b949e;font-size:13px;margin-left:8px">白酒</span></h2><div class="intro">贵州茅台酒股份有限公司是由中国贵州茅台酒厂有限责任公司、贵州茅台酒厂技术开发公司、贵州省轻纺集体工业联社、深圳清华大学研究院、中国食品发酵工业研究所、北京糖业烟酒公司、江苏省糖烟酒总公司、上海捷强烟草...</div><div class="main-biz">主营: 贵州茅台酒系列产品的生产与销售,饮料、食品、包装材料的生产与销售,防伪技术开发;信息产业相关产品的研制和开发等。</div><div style="color:#8b949e;font-size:13px">贵州遵义市 · 员工34,992人 · 成立1999年 · www.moutaichina.com</div><div class="concepts" style="margin-top:10px"><span class="concept-tag">上证180成份股</span><span class="concept-tag">上证50样本股</span><span class="concept-tag">乡村振兴</span><span class="concept-tag">同花顺漂亮100</span><span class="concept-tag">沪深300样本股</span><span class="concept-tag">白酒概念</span><span class="concept-tag">西部大开发</span><span class="concept-tag">证金持股</span><span class="concept-tag">超级品牌</span></div></div><div class="card"><h2>💰 资金动向</h2><div class="metric-grid"><div class="metric"><div class="label">大单及特大单 · 20261222</div><div class="value positive">净流入1.5亿</div></div><div class="metric"><div class="label">近五笔日度大单净额（含特大单）</div><div class="value negative">-8.1亿</div></div><div class="metric"><div class="label">小单净额</div><div class="value negative">-35万</div></div><div class="metric"><div class="label">融资融券</div><div class="value" style="font-size:13px">融资余额144.6亿(近5日-1.22亿)</div></div><div class="metric"><div class="label">北向资金</div><div class="value" style="font-size:13px">沪深港通十大成交股(净卖出0万)</div></div><div class="metric"><div class="label">大宗交易</div><div class="value" style="font-size:13px">近30日7笔大宗交易(合计1万)</div></div></div><div style="margin-top:8px;color:#8b949e;font-size:13px">📊 大单及特大单口径，截至 20261222，不代表特定交易主体，融资余额减少，外资关注(港通十大)</div></div><div class="card"><h2>📰 新闻与板块</h2><div style="margin-bottom:8px">行业: <b>白酒</b></div><div style="color:#8b949e;margin-bottom:8px">暂无已核实的申万领涨行业匹配</div><div style="color:#8b949e;font-size:13px">暂无已匹配的近期新闻，不代表没有公告或风险</div></div><div class="card"><h2>财务数据</h2><div class="metric-grid"><div class="metric"><div class="label">PE(TTM)</div><div class="value ">23.3</div></div><div class="metric"><div class="label">PB</div><div class="value ">7.05</div></div><div class="metric"><div class="label">市值</div><div class="value ">19126亿</div></div><div class="metric"><div class="label">ROE</div><div class="value positive">25.0%</div></div><div class="metric"><div class="label">净利润YoY</div><div class="value negative">-0.2%</div></div><div class="metric"><div class="label">营收YoY</div><div class="value positive">+2.0%</div></div><div class="metric"><div class="label">负债率</div><div class="value ">11.9%</div></div><div class="metric"><div class="label">换手率</div><div class="value ">0.30%</div></div></div></div><div class="card"><h2>走势结构分析</h2><p class="intro">V6j 日线规则 · 历史段截至 20261215 · 其后走势未计入该段</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px"><span class="phase-breakout phase-badge">均线上攻</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">上涨 · 8笔</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">动能金叉</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">常量</span></div><div class="metric-grid"><div class="metric"><div class="label">趋势</div><div class="value " style="font-size:14px">上涨</div></div><div class="metric"><div class="label">动能</div><div class="value " style="font-size:14px">金叉</div></div><div class="metric"><div class="label">MACD</div><div class="value " style="font-size:14px">DIF 未高于信号线 </div></div><div class="metric"><div class="label">量能</div><div class="value " style="font-size:14px">常量</div></div><div class="metric"><div class="label">最新量 / 前20日均量</div><div class="value " style="font-size:14px">1.0</div></div><div class="metric"><div class="label">最新位置</div><div class="value " style="font-size:14px">已越过前高</div></div><div class="metric"><div class="label">历史收盘前高</div><div class="value " style="font-size:14px">1499.18</div></div><div class="metric"><div class="label">历史收盘前低</div><div class="value " style="font-size:14px">1296.17</div></div></div><div style="margin-top:15px"><b style="color:#f0883e">关键发现</b></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px"> <b>历史收盘边界 1296.17 至 1499.18</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 近六段端点，不是交易目标或止损</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px"> <b>最新收盘 1530.00，高于40日线 1446.66</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 距末段端点 5 根日线，尚未确认新的走势段</div></div></div>
 
   <div class="footer">
-    生成时间: 2026-12-21 18:06 · 数据来源: Tushare · 世界模型: V6j Joy-JEPA<br>
+    生成时间: 2026-12-22 18:06 · 数据来源: Tushare · V6j 日线结构规则，不预测收益<br>
     信息仅供参考，请结合自身判断做出投资决策
   </div>
 </div>
 
 <script>
+const params = new URLSearchParams(location.search);
+const signal = params.get('signal');
+if (signal && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(signal) && '600519') {
+  params.set('q','600519');
+  document.querySelector('.top-nav .brand').href='search.html?'+params;
+  document.getElementById('scope').textContent=signal+' 的观察记录 · 本页为最新报告，不是入选时的资料。';
+}
 function doSearch() {
   var code = document.getElementById('search').value.trim();
   if (!code) return;
   // 去掉点和后缀，只保留数字
   code = code.replace(/[^0-9]/g, '');
   if (code.length !== 6) { alert('请输入6位股票代码'); return; }
-  // 判断市场
-  var suffix = code.startsWith('6') ? '.SH' : '.SZ';
-  window.location.href = code + suffix + '.html';
+  window.location.href = 'search.html?q=' + code;
 }
 document.getElementById('search').addEventListener('keypress', function(e) {
   if (e.key === 'Enter') doSearch();

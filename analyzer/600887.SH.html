@@ -62,6 +62,15 @@ h1 { color: #58a6ff; margin-bottom: 5px; }
 .top-nav .market-btn[data-market="news"] { background: #9c27b0; }
 .top-nav .market-btn[data-market="sz"], .top-nav .market-btn[data-market="sh"] { background: #1f6feb; }
 .top-nav .market-btn[data-market="kc"], .top-nav .market-btn[data-market="cy"] { background: #3fb950; }
+.container { overflow-wrap:anywhere; }
+.search-box input { min-width:0; }
+@media(max-width:540px) {
+  .container { padding:12px; }
+  .card,.summary-box { padding:14px; }
+  .stock-list { grid-template-columns:minmax(0,1fr); }
+  .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  h1 { font-size:23px; }
+}
 </style>
 </head>
 <body>
@@ -76,59 +85,36 @@ h1 { color: #58a6ff; margin-bottom: 5px; }
 </nav>
 <div class="container">
   <h1>个股综合分析</h1>
-  <p class="subtitle">公司画像 / 财务数据 / 世界模型 / 信息仅供参考</p>
+  <p class="subtitle" id="scope">公司画像 / 财务数据 / 日线结构 / 研究参考</p>
 
   <div class="search-box">
     <input type="text" id="search" placeholder="输入股票代码 (如 000001 或 600519)" value="600887">
     <button onclick="doSearch()">分析</button>
   </div>
 
-  <div class="summary-box"><div class="summary-overall">★ **谨慎观望**：当前处于“高位动能衰竭 + 主力持续流出”的共振下跌初期，建议等待回调至26.45附近再行评估，切勿盲目追高。</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📊 **估值与盈利**：伊利股份当前PE(TTM)为21.4倍，处于乳制品行业合理区间，但受净利润同比下滑15.6%影响，短期盈利承压；ROE维持15.8%的高水平，显示极强的造血能力。
-**成长性与财务**：营收微增3.6%但净利大幅下滑，反映行业竞争加剧或成本端压力；负债率61.5%在重资产制造业中属中等偏高水平，需关注现金流覆盖能力。
-**结论**：公司护城河深厚，但短期业绩拐点未现，属于“低增长、高确定性”的防御性标的，缺乏爆发性成长逻辑。
-
----
-
-###</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📈 **市场阶段与动能**：世界模型判定股价处于“上升趋势中的第8笔”，意味着上涨动能已充分展开且接近衰竭；MACD死叉确认短期动能转弱，且当前位于60日高位，上方空间仅1.3 ATR，下方却有8.2 ATR的深水区，盈亏比仅为0.2:1，极不划算。
-**关键信号与资金验证**：模型发出“动能转弱”与“追高风险大”的警示，这与资金面数据高度共振——主力连续4日净流出3.68亿，而散户在接盘，形成典型的“主力出货、散户接飞刀”背离结构。
-**结论**：世界模型判断的“高位滞涨”与资金面的“主力持续流出”相互印证，当前并非建仓良机，而是风险释放期。
-
----
-
-###</div><div style="margin:10px 0;padding:12px;background:#0d1117;border-radius:6px;border-left:3px solid #58a6ff"><div style="color:#58a6ff;font-weight:bold;margin-bottom:6px">📋 交易计划</div><div style="color:#c9d1d9;font-size:14px;white-space:pre-line">**分析师判断**：
-**不同意**世界模型的“立即入场”建议（因模型本身也建议等待），但**完全同意**其“等待回调”的核心逻辑。
-**可行性分析**：资金面显示主力在持续撤退，若强行做多，极易遭遇主力抛压导致止损；且融资余额增加说明杠杆资金在博弈反弹，一旦趋势反转，杠杆资金会加速踩踏。
-**具体操作建议**：
-*   **策略**：**观望/空仓等待**。
-*   **理由**：当前盈亏比（0.2:1）严重失衡，任何反弹都可能是诱多。
-*   **关注信号**：等待股价回调至 **26.45** 附近（即40日均线下方或更低的支撑位），此时盈亏比将改善至1:2以上，且主力流出可能阶段性结束。
-*   **若必须交易**：仅在 **26.45** 企稳且出现放量阳线时轻仓试错，目标看至 **34.86**，止损设在 **25.66**。
-
----
-
-###</div></div><div style="margin:8px 0;color:#f85149;font-size:14px">⚠️ 1.  **业绩兑现风险**：净利润同比下滑15.6%若无法在后续季度修复，将导致估值逻辑重构，引发股价进一步下行。
-2.  **主力持续流出风险**：主力连续4日净流出且融资盘增加，表明市场分歧巨大，一旦跌破26.45支撑，可能引发连锁反应，导致深幅回调。
-
----
-
-###</div><div class="financial-bar" style="margin-top:10px">PE 21.4 | PB 3.7 | ROE 15.8% | 利润-16% | 营收+4%</div></div><div class="card"><h2>600887.SH 内蒙古伊利实业集团股份有限公司 <span class="value positive" style="font-size:18px;margin-left:12px">33.69 (+0.00%)</span> <span style="color:#8b949e;font-size:13px;margin-left:8px">乳制品</span></h2><div class="intro">内蒙古伊利实业集团股份有限公司稳居全球乳业第一阵营,蝉联亚洲乳业第一,也是中国规模最大、产品品类最全的乳制品企业。同时,伊利还是中国唯一一家符合奥运会标准,为2008年北京奥运会提供服务的乳制品企业;...</div><div class="main-biz">主营: 乳制品制造,食品、饮料加工,农畜产品及饲料加工。</div><div style="color:#8b949e;font-size:13px">内蒙古呼和浩特市 · 员工62,666人 · 成立1993年 · www.yili.com</div><div class="concepts" style="margin-top:10px"><span class="concept-tag">三胎概念</span><span class="concept-tag">上证180成份股</span><span class="concept-tag">上证50样本股</span><span class="concept-tag">乳业</span><span class="concept-tag">养老概念</span><span class="concept-tag">华为概念</span><span class="concept-tag">同花顺漂亮100</span><span class="concept-tag">宠物经济</span><span class="concept-tag">沪深300样本股</span><span class="concept-tag">生态农业</span><span class="concept-tag">西部大开发</span><span class="concept-tag">证金持股</span><span class="concept-tag">超级品牌</span><span class="concept-tag">高股息精选</span></div></div><div class="card"><h2>💰 资金动向</h2><div class="metric-grid"><div class="metric"><div class="label">今日主力</div><div class="value negative">净流出3681万</div></div><div class="metric"><div class="label">近5日主力</div><div class="value negative">-3.8亿</div></div><div class="metric"><div class="label">今日散户</div><div class="value positive">散户净买入5523万</div></div><div class="metric"><div class="label">融资融券</div><div class="value" style="font-size:13px">融资余额17.6亿(近5日+1.21亿)</div></div><div class="metric"><div class="label">北向资金</div><div class="value" style="font-size:13px">未进入沪深港通十大成交</div></div><div class="metric"><div class="label">大宗交易</div><div class="value" style="font-size:13px">近30日5笔大宗交易(合计0万)</div></div></div><div style="margin-top:8px"><span class="tag tag-bad">连续4日流出</span></div><div style="margin-top:8px;color:#8b949e;font-size:13px">📊 主力近5日持续流出，融资余额增加，主力卖散户买</div></div><div class="card"><h2>📰 新闻与板块</h2><div style="margin-bottom:8px">行业: <b>乳制品</b></div><div style="color:#8b949e;margin-bottom:8px">未匹配当前热门板块</div><div style="color:#8b949e;font-size:13px">近期无重大相关新闻</div></div><div class="card"><h2>财务数据</h2><div class="metric-grid"><div class="metric"><div class="label">PE(TTM)</div><div class="value ">21.4</div></div><div class="metric"><div class="label">PB</div><div class="value ">3.75</div></div><div class="metric"><div class="label">市值</div><div class="value ">2131亿</div></div><div class="metric"><div class="label">ROE</div><div class="value positive">15.8%</div></div><div class="metric"><div class="label">净利润YoY</div><div class="value negative">-15.6%</div></div><div class="metric"><div class="label">营收YoY</div><div class="value positive">+3.6%</div></div><div class="metric"><div class="label">负债率</div><div class="value ">61.5%</div></div><div class="metric"><div class="label">换手率</div><div class="value ">0.60%</div></div></div></div><div class="card"><h2>走势结构分析</h2><div class="intro" style="margin-bottom:15px">在上升趋势中运行。持续上涨中，已走出8笔，涨幅较大。动能转弱（MACD出现死叉，短期动能转向空方）。量能温和，买方明显主导。处于近60日高位区域。</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px"><span class="phase-markup phase-badge">主升段</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">上涨趋势 · 8笔</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">动能转弱</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">温和</span></div><div class="metric-grid"><div class="metric"><div class="label">趋势</div><div class="value " style="font-size:14px">上涨趋势</div></div><div class="metric"><div class="label">动能</div><div class="value " style="font-size:14px">转弱</div></div><div class="metric"><div class="label">MACD</div><div class="value " style="font-size:14px">零轴上方 近期死叉</div></div><div class="metric"><div class="label">量能</div><div class="value " style="font-size:14px">温和</div></div><div class="metric"><div class="label">买卖力量</div><div class="value " style="font-size:14px">买方明显主导</div></div><div class="metric"><div class="label">位置</div><div class="value " style="font-size:14px">处于近60日高位区域</div></div><div class="metric"><div class="label">上方空间</div><div class="value " style="font-size:14px">1.3 ATR</div></div><div class="metric"><div class="label">下方风险</div><div class="value negative" style="font-size:14px">8.2 ATR</div></div></div><div style="margin-top:15px"><b style="color:#f0883e">关键发现</b></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">📈 <b>持续上涨8笔</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 涨幅已大，注意动能是否衰减</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">🔴 <b>MACD死叉</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 短期动能转空</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">✅ <b>上涨笔中买方力量明显强于卖方</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 量价配合健康，趋势有支撑</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">📍 <b>处于近期极高位置</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 价格在近60日顶部，追高风险大</div></div></div>
+  <div class="summary-box"><div class="summary-overall">★ 20261218 结束的走势段：震荡。此后 2 根日线累计 +0.21%，20261222 收盘 33.97，前高低区间内，高于40日均线。</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📊 PE 21.6 · ROE 15.8% · 净利同比 -15.6% · 营收同比 3.6%</div><div style="margin:8px 0;color:#f85149;font-size:14px">⚠️ 规则核对（本地模型排序）：段后价格上涨，但最新成交量仅为前20日均量的 0.66 倍，成交条件待核。 段后价格上涨，但最新大单与特大单合计净额为负，两个观察窗口不同。</div><div class="financial-bar" style="margin-top:10px">报告期 20260930 · 披露 20261030</div></div><div class="card"><h2>600887.SH 内蒙古伊利实业集团股份有限公司 <span class="value" style="font-size:18px;margin-left:12px">33.97 · 20261222</span> <span style="color:#8b949e;font-size:13px;margin-left:8px">乳制品</span></h2><div class="intro">内蒙古伊利实业集团股份有限公司稳居全球乳业第一阵营,蝉联亚洲乳业第一,也是中国规模最大、产品品类最全的乳制品企业。同时,伊利还是中国唯一一家符合奥运会标准,为2008年北京奥运会提供服务的乳制品企业;...</div><div class="main-biz">主营: 乳制品制造,食品、饮料加工,农畜产品及饲料加工。</div><div style="color:#8b949e;font-size:13px">内蒙古呼和浩特市 · 员工62,666人 · 成立1993年 · www.yili.com</div><div class="concepts" style="margin-top:10px"><span class="concept-tag">三胎概念</span><span class="concept-tag">上证180成份股</span><span class="concept-tag">上证50样本股</span><span class="concept-tag">乳业</span><span class="concept-tag">养老概念</span><span class="concept-tag">华为概念</span><span class="concept-tag">同花顺漂亮100</span><span class="concept-tag">宠物经济</span><span class="concept-tag">沪深300样本股</span><span class="concept-tag">生态农业</span><span class="concept-tag">西部大开发</span><span class="concept-tag">证金持股</span><span class="concept-tag">超级品牌</span><span class="concept-tag">高股息精选</span></div></div><div class="card"><h2>💰 资金动向</h2><div class="metric-grid"><div class="metric"><div class="label">大单及特大单 · 20261222</div><div class="value negative">净流出1.5亿</div></div><div class="metric"><div class="label">近五笔日度大单净额（含特大单）</div><div class="value negative">-6.7亿</div></div><div class="metric"><div class="label">小单净额</div><div class="value positive">+10558万</div></div><div class="metric"><div class="label">融资融券</div><div class="value" style="font-size:13px">融资余额17.6亿(近5日-0.66亿)</div></div><div class="metric"><div class="label">北向资金</div><div class="value" style="font-size:13px">未进入沪深港通十大成交</div></div><div class="metric"><div class="label">大宗交易</div><div class="value" style="font-size:13px">近30日5笔大宗交易(合计0万)</div></div></div><div style="margin-top:8px"><span class="tag tag-bad">连续5日流出</span></div><div style="margin-top:8px;color:#8b949e;font-size:13px">📊 大单及特大单口径，截至 20261222，不代表特定交易主体，融资余额减少</div></div><div class="card"><h2>📰 新闻与板块</h2><div style="margin-bottom:8px">行业: <b>乳制品</b></div><div style="color:#8b949e;margin-bottom:8px">暂无已核实的申万领涨行业匹配</div><div style="color:#8b949e;font-size:13px">暂无已匹配的近期新闻，不代表没有公告或风险</div></div><div class="card"><h2>财务数据</h2><div class="metric-grid"><div class="metric"><div class="label">PE(TTM)</div><div class="value ">21.6</div></div><div class="metric"><div class="label">PB</div><div class="value ">3.78</div></div><div class="metric"><div class="label">市值</div><div class="value ">2149亿</div></div><div class="metric"><div class="label">ROE</div><div class="value positive">15.8%</div></div><div class="metric"><div class="label">净利润YoY</div><div class="value negative">-15.6%</div></div><div class="metric"><div class="label">营收YoY</div><div class="value positive">+3.6%</div></div><div class="metric"><div class="label">负债率</div><div class="value ">61.5%</div></div><div class="metric"><div class="label">换手率</div><div class="value ">0.72%</div></div></div></div><div class="card"><h2>走势结构分析</h2><p class="intro">V6j 日线规则 · 历史段截至 20261218 · 其后走势未计入该段</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px"><span class="phase-sideways phase-badge">震荡</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">下跌 · 2笔</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">动能死叉</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">缩量</span></div><div class="metric-grid"><div class="metric"><div class="label">趋势</div><div class="value " style="font-size:14px">下跌</div></div><div class="metric"><div class="label">动能</div><div class="value " style="font-size:14px">死叉</div></div><div class="metric"><div class="label">MACD</div><div class="value " style="font-size:14px">DIF 未高于信号线 </div></div><div class="metric"><div class="label">量能</div><div class="value " style="font-size:14px">缩量</div></div><div class="metric"><div class="label">最新量 / 前20日均量</div><div class="value " style="font-size:14px">0.66</div></div><div class="metric"><div class="label">最新位置</div><div class="value " style="font-size:14px">前高低区间内</div></div><div class="metric"><div class="label">历史收盘前高</div><div class="value " style="font-size:14px">34.18</div></div><div class="metric"><div class="label">历史收盘前低</div><div class="value " style="font-size:14px">27.47</div></div></div><div style="margin-top:15px"><b style="color:#f0883e">关键发现</b></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px"> <b>历史收盘边界 27.47 至 34.18</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 近六段端点，不是交易目标或止损</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px"> <b>最新收盘 33.97，高于40日线 32.27</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 距末段端点 2 根日线，尚未确认新的走势段</div></div></div>
 
   <div class="footer">
-    生成时间: 2026-12-21 18:07 · 数据来源: Tushare · 世界模型: V6j Joy-JEPA<br>
+    生成时间: 2026-12-22 18:06 · 数据来源: Tushare · V6j 日线结构规则，不预测收益<br>
     信息仅供参考，请结合自身判断做出投资决策
   </div>
 </div>
 
 <script>
+const params = new URLSearchParams(location.search);
+const signal = params.get('signal');
+if (signal && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(signal) && '600887') {
+  params.set('q','600887');
+  document.querySelector('.top-nav .brand').href='search.html?'+params;
+  document.getElementById('scope').textContent=signal+' 的观察记录 · 本页为最新报告，不是入选时的资料。';
+}
 function doSearch() {
   var code = document.getElementById('search').value.trim();
   if (!code) return;
   // 去掉点和后缀，只保留数字
   code = code.replace(/[^0-9]/g, '');
   if (code.length !== 6) { alert('请输入6位股票代码'); return; }
-  // 判断市场
-  var suffix = code.startsWith('6') ? '.SH' : '.SZ';
-  window.location.href = code + suffix + '.html';
+  window.location.href = 'search.html?q=' + code;
 }
 document.getElementById('search').addEventListener('keypress', function(e) {
   if (e.key === 'Enter') doSearch();

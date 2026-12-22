@@ -62,6 +62,15 @@ h1 { color: #58a6ff; margin-bottom: 5px; }
 .top-nav .market-btn[data-market="news"] { background: #9c27b0; }
 .top-nav .market-btn[data-market="sz"], .top-nav .market-btn[data-market="sh"] { background: #1f6feb; }
 .top-nav .market-btn[data-market="kc"], .top-nav .market-btn[data-market="cy"] { background: #3fb950; }
+.container { overflow-wrap:anywhere; }
+.search-box input { min-width:0; }
+@media(max-width:540px) {
+  .container { padding:12px; }
+  .card,.summary-box { padding:14px; }
+  .stock-list { grid-template-columns:minmax(0,1fr); }
+  .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  h1 { font-size:23px; }
+}
 </style>
 </head>
 <body>
@@ -76,53 +85,36 @@ h1 { color: #58a6ff; margin-bottom: 5px; }
 </nav>
 <div class="container">
   <h1>个股综合分析</h1>
-  <p class="subtitle">公司画像 / 财务数据 / 世界模型 / 信息仅供参考</p>
+  <p class="subtitle" id="scope">公司画像 / 财务数据 / 日线结构 / 研究参考</p>
 
   <div class="search-box">
     <input type="text" id="search" placeholder="输入股票代码 (如 000001 或 600519)" value="603259">
     <button onclick="doSearch()">分析</button>
   </div>
 
-  <div class="summary-box"><div class="summary-overall">★ **积极关注**（短期等待回踩40日线低吸，长期逻辑未变）。</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📊 **估值与盈利：** 公司PE(TTM)为18.0倍，与行业18倍中位数持平，PB为4.91倍显著高于行业2.0倍中位数，显示市场对其品牌溢价或资产质量有较高认可；ROE高达22.0%，净利润同比激增60.6%，营收增长38.6%，展现了极强的盈利能力和高成长性。
-**财务健康：** 负债率仅22.1%，现金流充沛，财务结构极其稳健，抗风险能力强。
-**总结：** 基本面属于A股第一梯队，业绩爆发式增长且估值合理，具备长期持有的核心资产属性。
-
-###</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📈 **市场阶段与动能：** 世界模型判定当前处于“下跌趋势”的第2笔走势中，动能状态“转弱”（MACD死叉），且下方风险空间（3.2 ATR）远大于上方空间（0.2 ATR），意味着短期空头力量占优，处于调整期而非主升浪。
-**关键信号：** 虽然MACD死叉提示短期动能衰竭，但股价仍位于40日均线上方，这符合“上升途中的正常调整”特征，而非趋势反转的背驰信号；资金面显示主力净流入4.0亿而散户卖出，且融资余额下降，说明机构资金在逆势吸筹，验证了世界模型中“主力略占优”的判断，但尚未形成合力拉升。
-**结论：** 基本面强劲但短期技术面受制于调整压力，资金面呈现“机构承接、散户离场”的分化格局，短期难有爆发力。
-
-###</div><div style="margin:10px 0;padding:12px;background:#0d1117;border-radius:6px;border-left:3px solid #58a6ff"><div style="color:#58a6ff;font-weight:bold;margin-bottom:6px">📋 交易计划</div><div style="color:#c9d1d9;font-size:14px;white-space:pre-line">**分析师判断：** 我**部分同意**世界模型的“不建议立即入场”判断，但认为其“等待跌破140.80离场”的止损逻辑过于保守。鉴于基本面极强且主力资金持续流入，当前更可能是“洗盘”而非“出货”。
-**可行性分析：** 世界模型建议的盈亏比0.1:1确实极低，但在强基本面支撑下，短期波动往往被快速修复。资金面主力持续流入4.0亿/日，说明下方承接盘有力，直接做空风险较大。
-**具体操作建议：**
-*   **策略：** **左侧轻仓试错，右侧确认加仓**。
-*   **入场价：** 不建议现价追高，建议等待回踩 **147.00 - 150.00** 区间（40日线附近）企稳后介入。
-*   **目标价：** 短期看前高 **165.00**，中期看 **180.00**。
-*   **止损价：** 设在 **140.00**（若有效跌破40日线且放量，则确认趋势转弱）。
-*   **盈亏比：** 约 1:2.5（150入场，止损140，目标165）。
-*   **仓位：** 建议 **20%-30%** 底仓，待突破158压力位后加仓。
-**等待信号：** 若股价跌破140.80且3日内无法收回，则确认世界模型预测的“结构破坏”，此时应离场观望，等待下一轮主升浪。
-
-###</div></div><div style="margin:8px 0;color:#f85149;font-size:14px">⚠️ 1.  **地缘政治风险（核心风险）：** 作为CRO龙头，公司高度依赖海外订单，美国《生物安全法案》等政策变动可能瞬间改变估值逻辑，导致流动性危机。
-2.  **技术面超跌风险：** 世界模型显示下方空间大，若大盘系统性风险爆发，即便主力护盘也可能出现惯性杀跌，触及140支撑位。
-
-###</div><div class="financial-bar" style="margin-top:10px">PE 18.0 | PB 4.9 | ROE 22.0% | 利润+61% | 营收+39%</div></div><div class="card"><h2>603259.SH 无锡药明康德新药开发股份有限公司 <span class="value positive" style="font-size:18px;margin-left:12px">156.68 (+0.00%)</span> <span style="color:#8b949e;font-size:13px;margin-left:8px">化学制药</span></h2><div class="intro">药明康德于2000年12月成立，是全球领先的制药以及医疗器械研发开放式能力和技术平台公司。作为一家以研究为首任，以客户为中心的公司，药明康德向全球制药公司、生物技术公司以及医疗器械公司提供一系列全方位...</div><div class="main-biz">主营: 小分子化学药的发现、研发及生产的全方位、一体化平台服务,以全产业链平台的形式面向全球制药企业提供各类新药的研发、生产及配套服务;此外,发行人还在境外提供医疗器械检测及境外精准医疗研发生产服务</div><div style="color:#8b949e;font-size:13px">江苏无锡市 · 员工35,584人 · 成立2000年 · www.wuxiapptec.com.cn</div><div class="concepts" style="margin-top:10px"><span class="concept-tag">CRO概念</span><span class="concept-tag">上证180成份股</span><span class="concept-tag">上证50样本股</span><span class="concept-tag">人民币贬值受益</span><span class="concept-tag">创新药</span><span class="concept-tag">同花顺出海50</span><span class="concept-tag">同花顺漂亮100</span><span class="concept-tag">沪深300样本股</span></div></div><div class="card"><h2>💰 资金动向</h2><div class="metric-grid"><div class="metric"><div class="label">今日主力</div><div class="value positive">净流入4.0亿</div></div><div class="metric"><div class="label">近5日主力</div><div class="value positive">+2.9亿</div></div><div class="metric"><div class="label">今日散户</div><div class="value negative">散户净卖出4.4亿</div></div><div class="metric"><div class="label">融资融券</div><div class="value" style="font-size:13px">融资余额41.8亿(近5日-2.39亿)</div></div><div class="metric"><div class="label">北向资金</div><div class="value" style="font-size:13px">沪深港通十大成交股(净卖出0万)</div></div><div class="metric"><div class="label">大宗交易</div><div class="value" style="font-size:13px">近30日14笔大宗交易(合计1万)</div></div></div><div style="margin-top:8px;color:#8b949e;font-size:13px">📊 主力近5日持续流入，融资余额减少，外资关注(港通十大)，主力买散户卖</div></div><div class="card"><h2>📰 新闻与板块</h2><div style="margin-bottom:8px">行业: <b>化学制药</b></div><div style="color:#8b949e;margin-bottom:8px">未匹配当前热门板块</div><div style="color:#8b949e;font-size:13px">近期无重大相关新闻</div></div><div class="card"><h2>财务数据</h2><div class="metric-grid"><div class="metric"><div class="label">PE(TTM)</div><div class="value ">18.0 (行业中位18)</div></div><div class="metric"><div class="label">PB</div><div class="value ">4.91 (行业中位2.0, 偏高)</div></div><div class="metric"><div class="label">市值</div><div class="value ">4755亿</div></div><div class="metric"><div class="label">ROE</div><div class="value positive">22.0%</div></div><div class="metric"><div class="label">净利润YoY</div><div class="value positive">+60.6%</div></div><div class="metric"><div class="label">营收YoY</div><div class="value positive">+38.6%</div></div><div class="metric"><div class="label">负债率</div><div class="value ">22.1%</div></div><div class="metric"><div class="label">换手率</div><div class="value ">1.07%</div></div></div></div><div class="card"><h2>走势结构分析</h2><div class="intro" style="margin-bottom:15px">没有明显的趋势方向。短期回调3.5%。动能转弱（MACD出现死叉，短期动能转向空方）。量能温和，卖方略占优。处于近60日中间位置。</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px"><span class="phase-sideways phase-badge">震荡</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">下跌趋势 · 2笔</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">动能转弱</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">温和</span></div><div class="metric-grid"><div class="metric"><div class="label">趋势</div><div class="value " style="font-size:14px">下跌趋势</div></div><div class="metric"><div class="label">动能</div><div class="value " style="font-size:14px">转弱</div></div><div class="metric"><div class="label">MACD</div><div class="value " style="font-size:14px">零轴上方 近期死叉</div></div><div class="metric"><div class="label">量能</div><div class="value " style="font-size:14px">温和</div></div><div class="metric"><div class="label">买卖力量</div><div class="value " style="font-size:14px">卖方略占优</div></div><div class="metric"><div class="label">位置</div><div class="value " style="font-size:14px">处于近60日中间位置</div></div><div class="metric"><div class="label">上方空间</div><div class="value " style="font-size:14px">0.2 ATR</div></div><div class="metric"><div class="label">下方风险</div><div class="value negative" style="font-size:14px">3.2 ATR</div></div></div><div style="margin-top:15px"><b style="color:#f0883e">关键发现</b></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">🔴 <b>MACD死叉</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 短期动能转空</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">🎯 <b>回调但仍在40日均线上方</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 中期趋势仍在，回调可能是上升途中的正常调整</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">📊 <b>下方风险(3.1ATR)明显大于上方空间(0.4ATR)</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 盈亏比不利</div></div></div>
+  <div class="summary-box"><div class="summary-overall">★ 20261216 结束的走势段：震荡。此后 4 根日线累计 +3.79%，20261222 收盘 156.20，已越过前高，高于40日均线。</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📊 PE 17.9 · ROE 22.0% · 净利同比 60.6% · 营收同比 38.6%</div><div style="margin:8px 0;color:#f85149;font-size:14px">⚠️ 规则核对（本地模型排序）：收盘不低于前高 155.92，近六段没有更高的收盘端点可作参照。 段后价格上涨，但最新大单与特大单合计净额为负，两个观察窗口不同。</div><div class="financial-bar" style="margin-top:10px">报告期 20260930 · 披露 20261027</div></div><div class="card"><h2>603259.SH 无锡药明康德新药开发股份有限公司 <span class="value" style="font-size:18px;margin-left:12px">156.20 · 20261222</span> <span style="color:#8b949e;font-size:13px;margin-left:8px">化学制药</span></h2><div class="intro">药明康德于2000年12月成立，是全球领先的制药以及医疗器械研发开放式能力和技术平台公司。作为一家以研究为首任，以客户为中心的公司，药明康德向全球制药公司、生物技术公司以及医疗器械公司提供一系列全方位...</div><div class="main-biz">主营: 小分子化学药的发现、研发及生产的全方位、一体化平台服务,以全产业链平台的形式面向全球制药企业提供各类新药的研发、生产及配套服务;此外,发行人还在境外提供医疗器械检测及境外精准医疗研发生产服务</div><div style="color:#8b949e;font-size:13px">江苏无锡市 · 员工35,584人 · 成立2000年 · www.wuxiapptec.com.cn</div><div class="concepts" style="margin-top:10px"><span class="concept-tag">CRO概念</span><span class="concept-tag">上证180成份股</span><span class="concept-tag">上证50样本股</span><span class="concept-tag">人民币贬值受益</span><span class="concept-tag">创新药</span><span class="concept-tag">同花顺出海50</span><span class="concept-tag">同花顺漂亮100</span><span class="concept-tag">沪深300样本股</span></div></div><div class="card"><h2>💰 资金动向</h2><div class="metric-grid"><div class="metric"><div class="label">大单及特大单 · 20261222</div><div class="value negative">净流出2.2亿</div></div><div class="metric"><div class="label">近五笔日度大单净额（含特大单）</div><div class="value positive">+3.4亿</div></div><div class="metric"><div class="label">小单净额</div><div class="value positive">+11570万</div></div><div class="metric"><div class="label">融资融券</div><div class="value" style="font-size:13px">融资余额41.0亿(近5日-3.15亿)</div></div><div class="metric"><div class="label">北向资金</div><div class="value" style="font-size:13px">沪深港通十大成交股(净卖出0万)</div></div><div class="metric"><div class="label">大宗交易</div><div class="value" style="font-size:13px">近30日14笔大宗交易(合计1万)</div></div></div><div style="margin-top:8px;color:#8b949e;font-size:13px">📊 大单及特大单口径，截至 20261222，不代表特定交易主体，融资余额减少，外资关注(港通十大)</div></div><div class="card"><h2>📰 新闻与板块</h2><div style="margin-bottom:8px">行业: <b>化学制药</b></div><div style="color:#8b949e;margin-bottom:8px">暂无已核实的申万领涨行业匹配</div><div style="color:#8b949e;font-size:13px">暂无已匹配的近期新闻，不代表没有公告或风险</div></div><div class="card"><h2>财务数据</h2><div class="metric-grid"><div class="metric"><div class="label">PE(TTM)</div><div class="value ">17.9</div></div><div class="metric"><div class="label">PB</div><div class="value ">4.89</div></div><div class="metric"><div class="label">市值</div><div class="value ">4741亿</div></div><div class="metric"><div class="label">ROE</div><div class="value positive">22.0%</div></div><div class="metric"><div class="label">净利润YoY</div><div class="value positive">+60.6%</div></div><div class="metric"><div class="label">营收YoY</div><div class="value positive">+38.6%</div></div><div class="metric"><div class="label">负债率</div><div class="value ">22.1%</div></div><div class="metric"><div class="label">换手率</div><div class="value ">0.89%</div></div></div></div><div class="card"><h2>走势结构分析</h2><p class="intro">V6j 日线规则 · 历史段截至 20261216 · 其后走势未计入该段</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px"><span class="phase-sideways phase-badge">震荡</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">下跌 · 2笔</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">动能死叉</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">常量</span></div><div class="metric-grid"><div class="metric"><div class="label">趋势</div><div class="value " style="font-size:14px">下跌</div></div><div class="metric"><div class="label">动能</div><div class="value " style="font-size:14px">死叉</div></div><div class="metric"><div class="label">MACD</div><div class="value " style="font-size:14px">DIF 在信号线上方 </div></div><div class="metric"><div class="label">量能</div><div class="value " style="font-size:14px">常量</div></div><div class="metric"><div class="label">最新量 / 前20日均量</div><div class="value " style="font-size:14px">0.75</div></div><div class="metric"><div class="label">最新位置</div><div class="value " style="font-size:14px">已越过前高</div></div><div class="metric"><div class="label">历史收盘前高</div><div class="value " style="font-size:14px">155.92</div></div><div class="metric"><div class="label">历史收盘前低</div><div class="value " style="font-size:14px">140.8</div></div></div><div style="margin-top:15px"><b style="color:#f0883e">关键发现</b></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px"> <b>历史收盘边界 140.80 至 155.92</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 近六段端点，不是交易目标或止损</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px"> <b>最新收盘 156.20，高于40日线 148.14</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 距末段端点 4 根日线，尚未确认新的走势段</div></div></div>
 
   <div class="footer">
-    生成时间: 2026-12-21 18:09 · 数据来源: Tushare · 世界模型: V6j Joy-JEPA<br>
+    生成时间: 2026-12-22 18:06 · 数据来源: Tushare · V6j 日线结构规则，不预测收益<br>
     信息仅供参考，请结合自身判断做出投资决策
   </div>
 </div>
 
 <script>
+const params = new URLSearchParams(location.search);
+const signal = params.get('signal');
+if (signal && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(signal) && '603259') {
+  params.set('q','603259');
+  document.querySelector('.top-nav .brand').href='search.html?'+params;
+  document.getElementById('scope').textContent=signal+' 的观察记录 · 本页为最新报告，不是入选时的资料。';
+}
 function doSearch() {
   var code = document.getElementById('search').value.trim();
   if (!code) return;
   // 去掉点和后缀，只保留数字
   code = code.replace(/[^0-9]/g, '');
   if (code.length !== 6) { alert('请输入6位股票代码'); return; }
-  // 判断市场
-  var suffix = code.startsWith('6') ? '.SH' : '.SZ';
-  window.location.href = code + suffix + '.html';
+  window.location.href = 'search.html?q=' + code;
 }
 document.getElementById('search').addEventListener('keypress', function(e) {
   if (e.key === 'Enter') doSearch();

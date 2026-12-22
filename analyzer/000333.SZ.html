@@ -62,6 +62,15 @@ h1 { color: #58a6ff; margin-bottom: 5px; }
 .top-nav .market-btn[data-market="news"] { background: #9c27b0; }
 .top-nav .market-btn[data-market="sz"], .top-nav .market-btn[data-market="sh"] { background: #1f6feb; }
 .top-nav .market-btn[data-market="kc"], .top-nav .market-btn[data-market="cy"] { background: #3fb950; }
+.container { overflow-wrap:anywhere; }
+.search-box input { min-width:0; }
+@media(max-width:540px) {
+  .container { padding:12px; }
+  .card,.summary-box { padding:14px; }
+  .stock-list { grid-template-columns:minmax(0,1fr); }
+  .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  h1 { font-size:23px; }
+}
 </style>
 </head>
 <body>
@@ -76,58 +85,36 @@ h1 { color: #58a6ff; margin-bottom: 5px; }
 </nav>
 <div class="container">
   <h1>个股综合分析</h1>
-  <p class="subtitle">公司画像 / 财务数据 / 世界模型 / 信息仅供参考</p>
+  <p class="subtitle" id="scope">公司画像 / 财务数据 / 日线结构 / 研究参考</p>
 
   <div class="search-box">
     <input type="text" id="search" placeholder="输入股票代码 (如 000001 或 600519)" value="000333">
     <button onclick="doSearch()">分析</button>
   </div>
 
-  <div class="summary-box"><div class="summary-overall">★ **观望**（等待回调至85.04元附近企稳后再做决策，切勿在当前高位追涨）。</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📊 **估值与盈利：** 公司PE(TTM)为14.5倍，显著低于家电行业平均水平（通常20-25倍），PB为3.10倍，显示极高的安全边际；ROE高达18.5%，且净利润同比增长9.3%，展现了极强的盈利能力和成长韧性。
-**财务健康度：** 尽管负债率62.4%看似较高，但考虑到美的作为制造业巨头的重资产属性及经营性现金流通常覆盖债务，其财务结构稳健，具备抗风险能力。
-**总结：** 基本面属于“低估值、高盈利、稳健增长”的优质蓝筹，具备长期配置价值。
-
----
-
-###</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📈 **1. 市场阶段与空间：** 模型判定处于“上升趋势中的第8笔”，意味着上涨动能已充分展开，接近衰竭临界点；当前位于60日高位，上方空间（1.3 ATR）小于下方支撑（3.5 ATR），盈亏比仅为0.4:1，处于“高风险区”。
-**2. 关键信号：** 出现“背驰”信号（价格创新高但动能未跟随），这是典型的顶部预警，表明多头力量正在衰退，随时可能发生技术性回调。
-**3. 资金验证：** 资金面与模型判断形成**共振验证**。主力连续5日净流出8.9亿，且今日融资余额增加（杠杆资金在高位接盘），说明聪明钱在撤退，而散户和融资盘在高位承接，这加剧了“背驰”后的下跌风险。
-
----
-
-###</div><div style="margin:10px 0;padding:12px;background:#0d1117;border-radius:6px;border-left:3px solid #58a6ff"><div style="color:#58a6ff;font-weight:bold;margin-bottom:6px">📋 交易计划</div><div style="color:#c9d1d9;font-size:14px;white-space:pre-line">**分析师判断：** **不同意**世界模型的“立即入场”建议，**强烈同意**其“等待回调”的策略。
-**可行性分析：** 虽然基本面优秀，但技术面（背驰）和资金面（主力流出）的双重压制下，此时追高极易被套在短期头部。资金面的背离（主力卖、散户买）进一步确认了短期调整的需求。
-**具体操作建议：**
-*   **不做多：** 当前盈亏比0.4:1极差，不符合专业交易原则。
-*   **等待信号：** 建议等待股价回调至 **85.04元** 附近（第一支撑位）企稳，且MACD绿柱缩短或出现底背离时再考虑介入。
-*   **止损位：** 若跌破 **82.49元**，则趋势结构破坏，需无条件离场。
-*   **目标价：** 反弹至 **94.82元** 附近即有强压力。
-
----
-
-###</div></div><div style="margin:8px 0;color:#f85149;font-size:14px">⚠️ 1.  **技术面顶背离风险：** 价格创新高但动能衰竭，若大盘情绪转弱，极易引发快速杀跌，击穿85元支撑。
-2.  **资金面背离风险：** 主力持续流出叠加融资盘增加，一旦融资盘平仓，将引发连锁抛压。
-
----
-
-###</div><div class="financial-bar" style="margin-top:10px">PE 14.5 | PB 3.1 | ROE 18.5% | 利润+9% | 营收+1%</div></div><div class="card"><h2>000333.SZ 美的集团股份有限公司 <span class="value positive" style="font-size:18px;margin-left:12px">92.10 (+0.00%)</span> <span style="color:#8b949e;font-size:13px;margin-left:8px">家用电器</span></h2><div class="intro">美的集团股份有限公司是一家主要从事家用电器的制造和销售的中国公司。该公司主要产品分为消费电器、暖通空调（HAVC）和机器人及自动化系统三类。该公司的产品主要包括中央空调、供暖及通风系统、厨房家电、冰箱...</div><div class="main-biz">主营: 以家电产业为主,涉足电机、物流等领域,旗下分为四大业务板块,分别为大家电、小家电、电机及物流</div><div style="color:#8b949e;font-size:13px">广东佛山市 · 员工198,570人 · 成立2000年 · www.midea.com</div><div class="concepts" style="margin-top:10px"><span class="concept-tag">AI智能体</span><span class="concept-tag">MCU芯片</span><span class="concept-tag">一带一路</span><span class="concept-tag">人形机器人</span><span class="concept-tag">储能</span><span class="concept-tag">净水概念</span><span class="concept-tag">华为概念</span><span class="concept-tag">同花顺出海50</span><span class="concept-tag">同花顺漂亮100</span><span class="concept-tag">家用电器</span><span class="concept-tag">工业互联网</span><span class="concept-tag">数据中心(AIDC)</span><span class="concept-tag">智能家居</span><span class="concept-tag">智能物流</span><span class="concept-tag">智能电网</span></div></div><div class="card"><h2>💰 资金动向</h2><div class="metric-grid"><div class="metric"><div class="label">今日主力</div><div class="value negative">净流出2.3亿</div></div><div class="metric"><div class="label">近5日主力</div><div class="value negative">-8.9亿</div></div><div class="metric"><div class="label">今日散户</div><div class="value positive">散户净买入4139万</div></div><div class="metric"><div class="label">融资融券</div><div class="value" style="font-size:13px">融资余额22.6亿(近5日+1.08亿)</div></div><div class="metric"><div class="label">北向资金</div><div class="value" style="font-size:13px">沪深港通十大成交股(净卖出0万)</div></div><div class="metric"><div class="label">大宗交易</div><div class="value" style="font-size:13px">近30日15笔大宗交易(合计4万)</div></div></div><div style="margin-top:8px;color:#8b949e;font-size:13px">📊 主力近5日持续流出，融资余额增加，外资关注(港通十大)，主力卖散户买</div></div><div class="card"><h2>📰 新闻与板块</h2><div style="margin-bottom:8px">行业: <b>家用电器</b></div><div style="color:#8b949e;margin-bottom:8px">未匹配当前热门板块</div><div style="color:#8b949e;font-size:13px">近期无重大相关新闻</div></div><div class="card"><h2>财务数据</h2><div class="metric-grid"><div class="metric"><div class="label">PE(TTM)</div><div class="value ">14.5</div></div><div class="metric"><div class="label">PB</div><div class="value ">3.10</div></div><div class="metric"><div class="label">市值</div><div class="value ">6891亿</div></div><div class="metric"><div class="label">ROE</div><div class="value positive">18.5%</div></div><div class="metric"><div class="label">净利润YoY</div><div class="value positive">+9.3%</div></div><div class="metric"><div class="label">营收YoY</div><div class="value positive">+1.2%</div></div><div class="metric"><div class="label">负债率</div><div class="value ">62.4%</div></div><div class="metric"><div class="label">换手率</div><div class="value ">0.33%</div></div></div></div><div class="card"><h2>走势结构分析</h2><div class="intro" style="margin-bottom:15px">在上升趋势中运行。持续上涨中，已走出8笔，涨幅较大。动能背驰（价格创新高/低但动能指标未跟随，趋势动能在减弱）。量能温和，买方明显主导。处于近60日高位区域。</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px"><span class="phase-markup phase-badge">主升段</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">上涨趋势 · 8笔</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">动能背驰</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">温和</span></div><div class="metric-grid"><div class="metric"><div class="label">趋势</div><div class="value " style="font-size:14px">上涨趋势</div></div><div class="metric"><div class="label">动能</div><div class="value " style="font-size:14px">背驰</div></div><div class="metric"><div class="label">MACD</div><div class="value " style="font-size:14px">零轴上方 </div></div><div class="metric"><div class="label">量能</div><div class="value " style="font-size:14px">温和</div></div><div class="metric"><div class="label">买卖力量</div><div class="value " style="font-size:14px">买方明显主导</div></div><div class="metric"><div class="label">位置</div><div class="value " style="font-size:14px">处于近60日高位区域</div></div><div class="metric"><div class="label">上方空间</div><div class="value " style="font-size:14px">1.3 ATR</div></div><div class="metric"><div class="label">下方风险</div><div class="value negative" style="font-size:14px">3.5 ATR</div></div></div><div style="margin-top:15px"><b style="color:#f0883e">关键发现</b></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">📈 <b>持续上涨8笔</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 涨幅已大，注意动能是否衰减</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">⚠️ <b>MACD顶背驰</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 价格创新高但动能未跟随，上涨力量在衰竭，注意回调风险</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">✅ <b>上涨笔中买方力量明显强于卖方</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 量价配合健康，趋势有支撑</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">📍 <b>处于近期极高位置</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 价格在近60日顶部，追高风险大</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">📊 <b>上方空间(2.2ATR)明显大于下方风险(1.0ATR)</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 盈亏比有利</div></div></div>
+  <div class="summary-box"><div class="summary-overall">★ 20261218 结束的走势段：震荡。此后 2 根日线累计 +0.43%，20261222 收盘 93.70，前高低区间内，高于40日均线。</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📊 PE 14.8 · ROE 18.5% · 净利同比 9.3% · 营收同比 1.2%</div><div style="margin:8px 0;color:#f85149;font-size:14px">⚠️ 尚无可核对的冲突项，不表示没有风险。</div><div class="financial-bar" style="margin-top:10px">报告期 20260930 · 披露 20261030</div></div><div class="card"><h2>000333.SZ 美的集团股份有限公司 <span class="value" style="font-size:18px;margin-left:12px">93.70 · 20261222</span> <span style="color:#8b949e;font-size:13px;margin-left:8px">家用电器</span></h2><div class="intro">美的集团股份有限公司是一家主要从事家用电器的制造和销售的中国公司。该公司主要产品分为消费电器、暖通空调（HAVC）和机器人及自动化系统三类。该公司的产品主要包括中央空调、供暖及通风系统、厨房家电、冰箱...</div><div class="main-biz">主营: 以家电产业为主,涉足电机、物流等领域,旗下分为四大业务板块,分别为大家电、小家电、电机及物流</div><div style="color:#8b949e;font-size:13px">广东佛山市 · 员工198,570人 · 成立2000年 · www.midea.com</div><div class="concepts" style="margin-top:10px"><span class="concept-tag">AI智能体</span><span class="concept-tag">MCU芯片</span><span class="concept-tag">一带一路</span><span class="concept-tag">人形机器人</span><span class="concept-tag">储能</span><span class="concept-tag">净水概念</span><span class="concept-tag">华为概念</span><span class="concept-tag">同花顺出海50</span><span class="concept-tag">同花顺漂亮100</span><span class="concept-tag">家用电器</span><span class="concept-tag">工业互联网</span><span class="concept-tag">数据中心(AIDC)</span><span class="concept-tag">智能家居</span><span class="concept-tag">智能物流</span><span class="concept-tag">智能电网</span></div></div><div class="card"><h2>💰 资金动向</h2><div class="metric-grid"><div class="metric"><div class="label">大单及特大单 · 20261222</div><div class="value positive">净流入3996万</div></div><div class="metric"><div class="label">近五笔日度大单净额（含特大单）</div><div class="value negative">-6.4亿</div></div><div class="metric"><div class="label">小单净额</div><div class="value negative">-4698万</div></div><div class="metric"><div class="label">融资融券</div><div class="value" style="font-size:13px">融资余额22.4亿(近5日+1.30亿)</div></div><div class="metric"><div class="label">北向资金</div><div class="value" style="font-size:13px">沪深港通十大成交股(净卖出0万)</div></div><div class="metric"><div class="label">大宗交易</div><div class="value" style="font-size:13px">近30日15笔大宗交易(合计4万)</div></div></div><div style="margin-top:8px;color:#8b949e;font-size:13px">📊 大单及特大单口径，截至 20261222，不代表特定交易主体，融资余额增加，外资关注(港通十大)</div></div><div class="card"><h2>📰 新闻与板块</h2><div style="margin-bottom:8px">行业: <b>家用电器</b></div><div style="color:#8b949e;margin-bottom:8px">暂无已核实的申万领涨行业匹配</div><div style="color:#8b949e;font-size:13px">暂无已匹配的近期新闻，不代表没有公告或风险</div></div><div class="card"><h2>财务数据</h2><div class="metric-grid"><div class="metric"><div class="label">PE(TTM)</div><div class="value ">14.8</div></div><div class="metric"><div class="label">PB</div><div class="value ">3.15</div></div><div class="metric"><div class="label">市值</div><div class="value ">7011亿</div></div><div class="metric"><div class="label">ROE</div><div class="value positive">18.5%</div></div><div class="metric"><div class="label">净利润YoY</div><div class="value positive">+9.3%</div></div><div class="metric"><div class="label">营收YoY</div><div class="value positive">+1.2%</div></div><div class="metric"><div class="label">负债率</div><div class="value ">62.4%</div></div><div class="metric"><div class="label">换手率</div><div class="value ">0.33%</div></div></div></div><div class="card"><h2>走势结构分析</h2><p class="intro">V6j 日线规则 · 历史段截至 20261218 · 其后走势未计入该段</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px"><span class="phase-sideways phase-badge">震荡</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">下跌 · 2笔</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">动能无交叉</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">常量</span></div><div class="metric-grid"><div class="metric"><div class="label">趋势</div><div class="value " style="font-size:14px">下跌</div></div><div class="metric"><div class="label">动能</div><div class="value " style="font-size:14px">无交叉</div></div><div class="metric"><div class="label">MACD</div><div class="value " style="font-size:14px">DIF 未高于信号线 </div></div><div class="metric"><div class="label">量能</div><div class="value " style="font-size:14px">常量</div></div><div class="metric"><div class="label">最新量 / 前20日均量</div><div class="value " style="font-size:14px">0.73</div></div><div class="metric"><div class="label">最新位置</div><div class="value " style="font-size:14px">前高低区间内</div></div><div class="metric"><div class="label">历史收盘前高</div><div class="value " style="font-size:14px">94.68</div></div><div class="metric"><div class="label">历史收盘前低</div><div class="value " style="font-size:14px">87.54</div></div></div><div style="margin-top:15px"><b style="color:#f0883e">关键发现</b></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px"> <b>历史收盘边界 87.54 至 94.68</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 近六段端点，不是交易目标或止损</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px"> <b>最新收盘 93.70，高于40日线 91.43</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 距末段端点 2 根日线，尚未确认新的走势段</div></div></div>
 
   <div class="footer">
-    生成时间: 2026-12-21 18:13 · 数据来源: Tushare · 世界模型: V6j Joy-JEPA<br>
+    生成时间: 2026-12-22 18:07 · 数据来源: Tushare · V6j 日线结构规则，不预测收益<br>
     信息仅供参考，请结合自身判断做出投资决策
   </div>
 </div>
 
 <script>
+const params = new URLSearchParams(location.search);
+const signal = params.get('signal');
+if (signal && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(signal) && '000333') {
+  params.set('q','000333');
+  document.querySelector('.top-nav .brand').href='search.html?'+params;
+  document.getElementById('scope').textContent=signal+' 的观察记录 · 本页为最新报告，不是入选时的资料。';
+}
 function doSearch() {
   var code = document.getElementById('search').value.trim();
   if (!code) return;
   // 去掉点和后缀，只保留数字
   code = code.replace(/[^0-9]/g, '');
   if (code.length !== 6) { alert('请输入6位股票代码'); return; }
-  // 判断市场
-  var suffix = code.startsWith('6') ? '.SH' : '.SZ';
-  window.location.href = code + suffix + '.html';
+  window.location.href = 'search.html?q=' + code;
 }
 document.getElementById('search').addEventListener('keypress', function(e) {
   if (e.key === 'Enter') doSearch();

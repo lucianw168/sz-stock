@@ -62,6 +62,15 @@ h1 { color: #58a6ff; margin-bottom: 5px; }
 .top-nav .market-btn[data-market="news"] { background: #9c27b0; }
 .top-nav .market-btn[data-market="sz"], .top-nav .market-btn[data-market="sh"] { background: #1f6feb; }
 .top-nav .market-btn[data-market="kc"], .top-nav .market-btn[data-market="cy"] { background: #3fb950; }
+.container { overflow-wrap:anywhere; }
+.search-box input { min-width:0; }
+@media(max-width:540px) {
+  .container { padding:12px; }
+  .card,.summary-box { padding:14px; }
+  .stock-list { grid-template-columns:minmax(0,1fr); }
+  .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  h1 { font-size:23px; }
+}
 </style>
 </head>
 <body>
@@ -76,48 +85,36 @@ h1 { color: #58a6ff; margin-bottom: 5px; }
 </nav>
 <div class="container">
   <h1>个股综合分析</h1>
-  <p class="subtitle">公司画像 / 财务数据 / 世界模型 / 信息仅供参考</p>
+  <p class="subtitle" id="scope">公司画像 / 财务数据 / 日线结构 / 研究参考</p>
 
   <div class="search-box">
     <input type="text" id="search" placeholder="输入股票代码 (如 000001 或 600519)" value="600000">
     <button onclick="doSearch()">分析</button>
   </div>
 
-  <div class="summary-box"><div class="summary-overall">★ **谨慎观望**（当前处于下跌主段，等待9.62元附近的结构性买点或右侧突破信号）。</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📊 **估值与盈利**：浦发银行（600000.SH）当前PE为6.8倍，PB为0.46，均低于行业平均水平（PE 6.0倍，PB 0.60倍），显示其估值处于历史低位区间，具备较高的安全边际；ROE为4.9%，虽低于部分头部大行，但在股份制银行中表现稳健，且净利润与营收均实现4.5%和4.4%的正增长，显示出良好的盈利韧性与成长性。
-**财务健康度**：公司负债率高达91.9%，这是银行业的常规经营杠杆，但考虑到其资产质量及拨备覆盖率（虽未列出，通常股份制银行较高），整体财务结构相对健康，流动性风险可控。
-
-###</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📈 **模型判断**：世界模型判定市场处于“下跌趋势中的第4笔走势”，且动能温和、卖方主导，这意味着股价尚未完成主跌段的调整，目前处于“下跌中继”或“震荡寻底”阶段，而非超跌反弹的起点。
-**关键发现与资金验证**：模型指出上方空间仅0.9倍ATR，下方空间3.8倍ATR，导致盈亏比仅为0.2:1，这是一个极不利的交易结构；虽然资金面显示主力近5日累计净流入8454万，呈现“主力买、散户卖”的分化格局，但这在下跌趋势中往往属于“抵抗式下跌”，并未改变主跌段（第4笔）尚未走完的结构事实，资金流入不足以扭转当前的空头排列。
-
-###</div><div style="margin:10px 0;padding:12px;background:#0d1117;border-radius:6px;border-left:3px solid #58a6ff"><div style="color:#58a6ff;font-weight:bold;margin-bottom:6px">📋 交易计划</div><div style="color:#c9d1d9;font-size:14px;white-space:pre-line">**分析师建议**：我**同意**世界模型的“不建议入场”及“等待回调”判断。
-**理由与可行性**：尽管主力有流入，但世界模型强调的“空间评估”是硬约束——上方阻力极近（10.72元），下方空间巨大（9.62元），此时做多属于“接飞刀”，盈亏比极差。资金面的主力流入更多是防御性配置，而非进攻性建仓，因此交易计划的可行性在于严格执行“右侧交易”或“左侧深蹲”。
-**具体操作方案**：
-*   **当前策略**：**观望/空仓**。
-*   **做多计划**：若必须参与，建议等待股价回调至**9.62元**附近（第一支撑位）再考虑轻仓试错，此时盈亏比将大幅改善；目标价看至**10.72元**，止损设在**9.33元**。
-*   **建议仓位**：当前阶段建议**0%**仓位，等待方向选择。
-*   **不做计划**：重点关注**9.62元**附近的支撑有效性，若跌破该位置，结构破坏，需离场观望下一支撑9.33元；若能在9.62元企稳并放量突破10.72元，则确认反转信号。
-
-###</div></div><div style="margin:8px 0;color:#f85149;font-size:14px">⚠️ 1.  **宏观利率风险**：作为高负债率的银行，若LPR继续下调或市场利率下行，将直接压缩净息差，影响其4.9%的ROE水平。
-2.  **技术面破位风险**：世界模型显示当前处于下跌趋势的第4笔，若股价有效跌破9.62元支撑，将打开向9.33元甚至更低的空间，且可能引发连锁抛售。
-
-###</div><div class="financial-bar" style="margin-top:10px">PE 6.8 | PB 0.5 | ROE 4.9% | 利润+5% | 营收+4%</div></div><div class="card"><h2>600000.SH 上海浦东发展银行股份有限公司 <span class="value positive" style="font-size:18px;margin-left:12px">10.50 (+0.00%)</span> <span style="color:#8b949e;font-size:13px;margin-left:8px">银行</span></h2><div class="intro">公司是1999年在上海证券交易所挂牌上市的全国性股份制商业银行。近年来,浦发银行加快国际化、综合化经营发展,以香港、新加坡分行开业、伦敦代表处、浦银国际成立为标志,迈出国际化经营的实质性步伐,以投资设...</div><div class="main-biz">主营: 吸收公众存款；发放短期、中期和长期贷款；办理结算；办理票据贴现；发行金融债券；代理发行、代理兑付、承销政府债券，买卖政府债券；同业拆借；提供信用证服务及担保；代理收付款项及代理保险业务；提供保管箱服务；外汇存款；外汇贷款；外汇汇款；外币兑换；国际结算；同业外汇拆借；外汇票据的承兑和贴现；外汇借款；外汇担保；结汇、售汇；买卖和代理买卖股票以外的外币有价证券；自营外汇买卖；代客外汇买卖；银行卡业务；资信调查、咨询、见证业务；离岸银行业务；证券投资基金托管业务；公募证券投资基金销售；经批准的其他业务。</div><div style="color:#8b949e;font-size:13px">上海上海市 · 员工62,204人 · 成立1992年 · www.spdb.com.cn</div><div class="concepts" style="margin-top:10px"><span class="concept-tag">上证180成份股</span><span class="concept-tag">信托概念</span><span class="concept-tag">沪深300样本股</span><span class="concept-tag">证金持股</span><span class="concept-tag">跨境支付(CIPS)</span><span class="concept-tag">高股息精选</span></div></div><div class="card"><h2>💰 资金动向</h2><div class="metric-grid"><div class="metric"><div class="label">今日主力</div><div class="value positive">净流入1160万</div></div><div class="metric"><div class="label">近5日主力</div><div class="value positive">+8454万</div></div><div class="metric"><div class="label">今日散户</div><div class="value negative">散户净卖出3904万</div></div><div class="metric"><div class="label">融资融券</div><div class="value" style="font-size:13px">融资余额29.3亿(近5日-0.64亿)</div></div><div class="metric"><div class="label">北向资金</div><div class="value" style="font-size:13px">未进入沪深港通十大成交</div></div><div class="metric"><div class="label">大宗交易</div><div class="value" style="font-size:13px">近30日无大宗交易</div></div></div><div style="margin-top:8px;color:#8b949e;font-size:13px">📊 主力近5日持续流入，融资余额减少，主力买散户卖</div></div><div class="card"><h2>📰 新闻与板块</h2><div style="margin-bottom:8px">行业: <b>银行</b></div><div style="color:#8b949e;margin-bottom:8px">未匹配当前热门板块</div><div style="color:#8b949e;font-size:13px">近期无重大相关新闻</div></div><div class="card"><h2>财务数据</h2><div class="metric-grid"><div class="metric"><div class="label">PE(TTM)</div><div class="value ">6.8 (行业中位6)</div></div><div class="metric"><div class="label">PB</div><div class="value ">0.46 (行业中位0.6)</div></div><div class="metric"><div class="label">市值</div><div class="value ">3497亿</div></div><div class="metric"><div class="label">ROE</div><div class="value positive">4.9%</div></div><div class="metric"><div class="label">净利润YoY</div><div class="value positive">+4.5%</div></div><div class="metric"><div class="label">营收YoY</div><div class="value positive">+4.4%</div></div><div class="metric"><div class="label">负债率</div><div class="value negative">91.9%</div></div><div class="metric"><div class="label">换手率</div><div class="value ">0.14%</div></div></div></div><div class="card"><h2>走势结构分析</h2><div class="intro" style="margin-bottom:15px">没有明显的趋势方向。下跌中（4笔），仍在主跌段。动能温和（动能平稳，没有明显的加速或减速）。量能温和，卖方明显主导。处于近60日中上方区域。</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px"><span class="phase-sideways phase-badge">震荡</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">下跌趋势 · 4笔</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">动能温和</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">温和</span></div><div class="metric-grid"><div class="metric"><div class="label">趋势</div><div class="value " style="font-size:14px">下跌趋势</div></div><div class="metric"><div class="label">动能</div><div class="value " style="font-size:14px">温和</div></div><div class="metric"><div class="label">MACD</div><div class="value " style="font-size:14px">零轴上方 </div></div><div class="metric"><div class="label">量能</div><div class="value " style="font-size:14px">温和</div></div><div class="metric"><div class="label">买卖力量</div><div class="value " style="font-size:14px">卖方明显主导</div></div><div class="metric"><div class="label">位置</div><div class="value " style="font-size:14px">处于近60日中上方区域</div></div><div class="metric"><div class="label">上方空间</div><div class="value " style="font-size:14px">0.9 ATR</div></div><div class="metric"><div class="label">下方风险</div><div class="value negative" style="font-size:14px">3.8 ATR</div></div></div><div style="margin-top:15px"><b style="color:#f0883e">关键发现</b></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px">⚠️ <b>下跌进行中（4笔）</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 仍在主跌段，不宜抄底</div></div></div>
+  <div class="summary-box"><div class="summary-overall">★ 20261214 结束的走势段：震荡。此后 6 根日线累计 +4.52%，20261222 收盘 10.64，前高低区间内，高于40日均线。</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📊 PE 6.8 · ROE 4.9% · 净利同比 4.5% · 营收同比 4.4%</div><div style="margin:8px 0;color:#f85149;font-size:14px">⚠️ 规则核对（本地模型排序）：段后价格上涨，但最新大单与特大单合计净额为负，两个观察窗口不同。 最后走势段距今已过 6 根日线，不能代表实时方向。</div><div class="financial-bar" style="margin-top:10px">报告期 20260930 · 披露 20261031</div></div><div class="card"><h2>600000.SH 上海浦东发展银行股份有限公司 <span class="value" style="font-size:18px;margin-left:12px">10.64 · 20261222</span> <span style="color:#8b949e;font-size:13px;margin-left:8px">银行</span></h2><div class="intro">公司是1999年在上海证券交易所挂牌上市的全国性股份制商业银行。近年来,浦发银行加快国际化、综合化经营发展,以香港、新加坡分行开业、伦敦代表处、浦银国际成立为标志,迈出国际化经营的实质性步伐,以投资设...</div><div class="main-biz">主营: 吸收公众存款；发放短期、中期和长期贷款；办理结算；办理票据贴现；发行金融债券；代理发行、代理兑付、承销政府债券，买卖政府债券；同业拆借；提供信用证服务及担保；代理收付款项及代理保险业务；提供保管箱服务；外汇存款；外汇贷款；外汇汇款；外币兑换；国际结算；同业外汇拆借；外汇票据的承兑和贴现；外汇借款；外汇担保；结汇、售汇；买卖和代理买卖股票以外的外币有价证券；自营外汇买卖；代客外汇买卖；银行卡业务；资信调查、咨询、见证业务；离岸银行业务；证券投资基金托管业务；公募证券投资基金销售；经批准的其他业务。</div><div style="color:#8b949e;font-size:13px">上海上海市 · 员工62,204人 · 成立1992年 · www.spdb.com.cn</div><div class="concepts" style="margin-top:10px"><span class="concept-tag">上证180成份股</span><span class="concept-tag">信托概念</span><span class="concept-tag">沪深300样本股</span><span class="concept-tag">证金持股</span><span class="concept-tag">跨境支付(CIPS)</span><span class="concept-tag">高股息精选</span></div></div><div class="card"><h2>💰 资金动向</h2><div class="metric-grid"><div class="metric"><div class="label">大单及特大单 · 20261222</div><div class="value negative">净流出3806万</div></div><div class="metric"><div class="label">近五笔日度大单净额（含特大单）</div><div class="value positive">+1507万</div></div><div class="metric"><div class="label">小单净额</div><div class="value negative">-79万</div></div><div class="metric"><div class="label">融资融券</div><div class="value" style="font-size:13px">融资余额29.2亿(近5日-0.33亿)</div></div><div class="metric"><div class="label">北向资金</div><div class="value" style="font-size:13px">未进入沪深港通十大成交</div></div><div class="metric"><div class="label">大宗交易</div><div class="value" style="font-size:13px">近30日无大宗交易</div></div></div><div style="margin-top:8px;color:#8b949e;font-size:13px">📊 大单及特大单口径，截至 20261222，不代表特定交易主体，融资余额减少</div></div><div class="card"><h2>📰 新闻与板块</h2><div style="margin-bottom:8px">行业: <b>银行</b></div><div style="color:#8b949e;margin-bottom:8px">暂无已核实的申万领涨行业匹配</div><div style="color:#8b949e;font-size:13px">暂无已匹配的近期新闻，不代表没有公告或风险</div></div><div class="card"><h2>财务数据</h2><div class="metric-grid"><div class="metric"><div class="label">PE(TTM)</div><div class="value ">6.8</div></div><div class="metric"><div class="label">PB</div><div class="value ">0.47</div></div><div class="metric"><div class="label">市值</div><div class="value ">3544亿</div></div><div class="metric"><div class="label">ROE</div><div class="value positive">4.9%</div></div><div class="metric"><div class="label">净利润YoY</div><div class="value positive">+4.5%</div></div><div class="metric"><div class="label">营收YoY</div><div class="value positive">+4.4%</div></div><div class="metric"><div class="label">负债率</div><div class="value negative">91.9%</div></div><div class="metric"><div class="label">换手率</div><div class="value ">0.17%</div></div></div></div><div class="card"><h2>走势结构分析</h2><p class="intro">V6j 日线规则 · 历史段截至 20261214 · 其后走势未计入该段</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px"><span class="phase-sideways phase-badge">震荡</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">下跌 · 4笔</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">动能无交叉</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">常量</span></div><div class="metric-grid"><div class="metric"><div class="label">趋势</div><div class="value " style="font-size:14px">下跌</div></div><div class="metric"><div class="label">动能</div><div class="value " style="font-size:14px">无交叉</div></div><div class="metric"><div class="label">MACD</div><div class="value " style="font-size:14px">DIF 在信号线上方 </div></div><div class="metric"><div class="label">量能</div><div class="value " style="font-size:14px">常量</div></div><div class="metric"><div class="label">最新量 / 前20日均量</div><div class="value " style="font-size:14px">0.88</div></div><div class="metric"><div class="label">最新位置</div><div class="value " style="font-size:14px">前高低区间内</div></div><div class="metric"><div class="label">历史收盘前高</div><div class="value " style="font-size:14px">10.72</div></div><div class="metric"><div class="label">历史收盘前低</div><div class="value " style="font-size:14px">9.62</div></div></div><div style="margin-top:15px"><b style="color:#f0883e">关键发现</b></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px"> <b>历史收盘边界 9.62 至 10.72</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 近六段端点，不是交易目标或止损</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px"> <b>最新收盘 10.64，高于40日线 10.36</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 距末段端点 6 根日线，尚未确认新的走势段</div></div></div>
 
   <div class="footer">
-    生成时间: 2026-12-21 18:04 · 数据来源: Tushare · 世界模型: V6j Joy-JEPA<br>
+    生成时间: 2026-12-22 18:06 · 数据来源: Tushare · V6j 日线结构规则，不预测收益<br>
     信息仅供参考，请结合自身判断做出投资决策
   </div>
 </div>
 
 <script>
+const params = new URLSearchParams(location.search);
+const signal = params.get('signal');
+if (signal && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(signal) && '600000') {
+  params.set('q','600000');
+  document.querySelector('.top-nav .brand').href='search.html?'+params;
+  document.getElementById('scope').textContent=signal+' 的观察记录 · 本页为最新报告，不是入选时的资料。';
+}
 function doSearch() {
   var code = document.getElementById('search').value.trim();
   if (!code) return;
   // 去掉点和后缀，只保留数字
   code = code.replace(/[^0-9]/g, '');
   if (code.length !== 6) { alert('请输入6位股票代码'); return; }
-  // 判断市场
-  var suffix = code.startsWith('6') ? '.SH' : '.SZ';
-  window.location.href = code + suffix + '.html';
+  window.location.href = 'search.html?q=' + code;
 }
 document.getElementById('search').addEventListener('keypress', function(e) {
   if (e.key === 'Enter') doSearch();
