@@ -86,7 +86,7 @@
     </main>
 
     <footer>
-        <p>KC 科创板量化选股系统 v2.0 | 数据来源: 上交所 | 生成于 2026-12-22 11:26 | 仅供研究参考</p>
+        <p>KC 科创板量化选股系统 v2.0 | 数据来源: 上交所 | 生成于 2026-12-22 11:56 | 仅供研究参考</p>
         <p style="font-size:0.75em;opacity:0.6">
             build 18a3d2692152 · 
             data_as_of 2026-12-22 · 
@@ -102,7 +102,8 @@
     var query = new URLSearchParams(location.search);
     var product = query.get('product');
     var back = query.get('return');
-    if (back && /^#(overview|history|second|bottom|first_open|abc|manual)(\?|$)/.test(back)) {
+    if (!/^#(overview|history|monitor|second|bottom|first_open|abc|manual)(\?|$)/.test(back || '')) back = null;
+    if (back) {
         document.getElementById('product-return').href = '../../index.html' + back;
     } else if (['second','bottom','first_open','abc','manual'].includes(product)) {
         var chosen = query.get('signal');
@@ -110,10 +111,11 @@
             (/^\d{4}-\d{2}-\d{2}$/.test(chosen || '') ? '?date=' + chosen + '&range=all' : '');
     }
     
-    draw(data, query.get('signal'));
+    drawStockChart(data, query.get('signal'));
     
+})();
 
-    function draw(data, signal, overlay) {
+function drawStockChart(data, signal, overlay) {
     if (!data.dates || !data.dates.length || !window.echarts) {
         document.getElementById('kline-chart').hidden = true;
         document.getElementById('chart-unavailable').hidden = false;
@@ -161,7 +163,7 @@
             { type: 'slider', xAxisIndex: [0,1,2,3,4], bottom: 5, height: 20, borderColor: gridColor, backgroundColor: '#0B1220', dataBackground: { lineStyle: { color: gridColor }, areaStyle: { color: 'rgba(76,141,255,0.1)' } }, fillerColor: 'rgba(76,141,255,0.15)', handleStyle: { color: '#4C8DFF' }, textStyle: { color: textColor } }
         ],
         grid: [
-            { left: 60, right: 20, top: '5%',  height: '28%' },
+            { left: 60, right: 20, top: '7%',  height: '25%' },
             { left: 60, right: 20, top: '35%', height: '10%' },
             { left: 60, right: 20, top: '48%', height: '13%' },
             { left: 60, right: 20, top: '64%', height: '13%' },
@@ -175,7 +177,7 @@
             { type: 'category', data: data.dates, gridIndex: 4, axisLabel: { color: textColor, fontSize: 10 }, axisLine: { lineStyle: { color: gridColor } } }
         ],
         yAxis: [
-            { gridIndex: 0, scale: true, splitArea: { show: false }, splitLine: { lineStyle: { color: gridColor } }, axisLine: { lineStyle: { color: gridColor } }, axisLabel: { color: textColor }, name: '价格', nameTextStyle: { fontSize: 10, color: textColor } },
+            { gridIndex: 0, scale: true, boundaryGap: ['10%','10%'], splitArea: { show: false }, splitLine: { lineStyle: { color: gridColor } }, axisLine: { lineStyle: { color: gridColor } }, axisLabel: { color: textColor }, name: '价格', nameTextStyle: { fontSize: 10, color: textColor } },
             { gridIndex: 1, scale: true, splitLine: { lineStyle: { color: gridColor } }, axisLine: { lineStyle: { color: gridColor } }, axisLabel: { color: textColor, formatter: function(v) { return v >= 1e6 ? (v/1e6).toFixed(1)+'M' : v >= 1e3 ? (v/1e3).toFixed(0)+'K' : v; } }, name: '成交量', nameTextStyle: { fontSize: 10, color: textColor } },
             { gridIndex: 2, scale: true, splitLine: { lineStyle: { color: gridColor } }, axisLine: { lineStyle: { color: gridColor } }, axisLabel: { color: textColor }, name: 'ADX', nameTextStyle: { fontSize: 10, color: textColor } },
             { gridIndex: 3, scale: true, splitLine: { lineStyle: { color: gridColor } }, axisLine: { lineStyle: { color: gridColor } }, axisLabel: { color: textColor }, name: 'RSI/CRSI', nameTextStyle: { fontSize: 10, color: textColor } },
@@ -223,8 +225,7 @@
     } else if (at >= 0) {
         chart.setOption({series:[{markLine:{symbol:['none','none'],label:{formatter:'选股日'},data:[{xAxis:signal}]}}]});
     }
-    }
-})();
+}
 </script>
 
 </body>
