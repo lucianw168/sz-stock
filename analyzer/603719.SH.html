@@ -1,22 +1,79 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>603719.SH 良品铺子</title>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个股分析 - 603719.SH 良品铺子股份有限公司</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,'PingFang SC',sans-serif;background:#0d1117;color:#c9d1d9;line-height:1.6}
-.c{max-width:900px;margin:0 auto;padding:20px}.card{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px;margin-bottom:12px}
-h1{color:#58a6ff;margin-bottom:3px}h2{color:#58a6ff;font-size:15px;margin-bottom:10px;border-bottom:1px solid #21262d;padding-bottom:5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}.m{background:#0d1117;border-radius:6px;padding:8px}
-.m .l{color:#8b949e;font-size:11px}.m .v{font-size:16px;font-weight:bold}.pos{color:#3fb950}.neg{color:#f85149}
-.back{color:#58a6ff;text-decoration:none;font-size:14px}.ft{text-align:center;color:#484f58;font-size:12px;margin-top:30px;padding:20px}
-.top-nav{background:#0d1117;border-bottom:1px solid #21262d;padding:0.5em 1em;display:flex;gap:0.6em;flex-wrap:wrap;align-items:center}
-.top-nav .brand{color:#f0883e;font-weight:700;margin-right:0.4em;text-decoration:none}
-.top-nav a{color:#9fb0c6;font-size:13px;text-decoration:none;padding:0.2em 0.6em;border-radius:4px}
-.top-nav a:hover{background:#161b22;color:#c9d1d9}
-.top-nav .market-btn{color:#fff;padding:0.2em 0.7em}
-.top-nav .market-btn[data-market="news"]{background:#9c27b0}
-.top-nav .market-btn[data-market="sz"],.top-nav .market-btn[data-market="sh"]{background:#1f6feb}
-.top-nav .market-btn[data-market="kc"],.top-nav .market-btn[data-market="cy"]{background:#3fb950}
-</style></head><body>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, 'PingFang SC', sans-serif; background: #0d1117; color: #c9d1d9; line-height: 1.6; }
+.container { max-width: 900px; margin: 0 auto; padding: 20px; }
+h1 { color: #58a6ff; margin-bottom: 5px; }
+.subtitle { color: #8b949e; margin-bottom: 20px; }
+.search-box { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 15px; margin-bottom: 20px; display: flex; gap: 10px; }
+.search-box input { flex: 1; background: #0d1117; border: 1px solid #30363d; border-radius: 6px; padding: 8px 12px; color: #c9d1d9; font-size: 16px; }
+.search-box button { background: #238636; color: white; border: none; border-radius: 6px; padding: 8px 20px; cursor: pointer; font-size: 14px; }
+.search-box button:hover { background: #2ea043; }
+.card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; margin-bottom: 15px; }
+.card h2 { color: #58a6ff; font-size: 16px; margin-bottom: 12px; border-bottom: 1px solid #21262d; padding-bottom: 8px; }
+.intro { color: #c9d1d9; font-size: 14px; }
+.main-biz { color: #f0883e; font-weight: bold; margin: 10px 0; }
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.metric { background: #0d1117; border-radius: 6px; padding: 10px; }
+.metric .label { color: #8b949e; font-size: 12px; }
+.metric .value { color: #c9d1d9; font-size: 18px; font-weight: bold; }
+.metric .value.positive { color: #3fb950; }
+.metric .value.negative { color: #f85149; }
+.signal { display: flex; align-items: center; gap: 8px; padding: 6px 0; }
+.signal .icon { font-size: 16px; }
+.signal .name { color: #c9d1d9; font-weight: bold; }
+.signal .desc { color: #8b949e; font-size: 13px; }
+.phase-badge { display: inline-block; padding: 4px 12px; border-radius: 12px; font-weight: bold; font-size: 14px; }
+.phase-oversold { background: #1f6feb33; color: #58a6ff; }
+.phase-decline { background: #f8514933; color: #f85149; }
+.phase-accumulation { background: #3fb95033; color: #3fb950; }
+.phase-breakout { background: #3fb95033; color: #3fb950; }
+.phase-markup { background: #3fb95033; color: #3fb950; }
+.phase-distribution { background: #f8514933; color: #f85149; }
+.phase-sideways { background: #8b949e33; color: #8b949e; }
+.concepts { display: flex; flex-wrap: wrap; gap: 6px; }
+.concept-tag { background: #21262d; color: #8b949e; padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+.concept-tag.hot { background: #f0883e33; color: #f0883e; border: 1px solid #f0883e55; }
+.summary-box { background: #161b22; border: 2px solid #f0883e; border-radius: 10px; padding: 18px 22px; margin-bottom: 18px; }
+.summary-overall { font-size: 17px; font-weight: bold; color: #f0883e; margin-bottom: 8px; }
+.summary-row { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: #8b949e; }
+.summary-row .tag { padding: 2px 10px; border-radius: 8px; font-size: 13px; }
+.tag-good { background: #3fb95022; color: #3fb950; }
+.tag-bad { background: #f8514922; color: #f85149; }
+.tag-neutral { background: #8b949e22; color: #c9d1d9; }
+.financial-bar { display: flex; gap: 12px; flex-wrap: wrap; padding: 8px 14px; background: #0d1117; border-radius: 6px; font-size: 14px; font-family: monospace; color: #c9d1d9; margin-bottom: 15px; }
+.footer { text-align: center; color: #484f58; font-size: 12px; margin-top: 30px; padding: 20px; }
+.stock-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; margin-top: 10px; }
+.stock-link { background: #0d1117; border: 1px solid #30363d; border-radius: 6px; padding: 10px 14px; text-decoration: none; color: #58a6ff; display: block; }
+.stock-link:hover { border-color: #58a6ff; }
+.stock-link .code { font-weight: bold; }
+.stock-link .name { color: #8b949e; font-size: 13px; }
+.stock-link .mini-summary { color: #c9d1d9; font-size: 12px; margin-top: 4px; display: block; }
+.top-nav { background: #0d1117; border-bottom: 1px solid #21262d; padding: 0.6em 1em; display: flex; gap: 0.6em; flex-wrap: wrap; align-items: center; }
+.top-nav .brand { color: #f0883e; font-weight: 700; margin-right: 0.6em; text-decoration: none; }
+.top-nav a { color: #9fb0c6; font-size: 13px; text-decoration: none; padding: 0.2em 0.6em; border-radius: 4px; }
+.top-nav a:hover { background: #161b22; color: #c9d1d9; }
+.top-nav .market-btn { color: #fff; padding: 0.25em 0.7em; }
+.top-nav .market-btn[data-market="news"] { background: #9c27b0; }
+.top-nav .market-btn[data-market="sz"], .top-nav .market-btn[data-market="sh"] { background: #1f6feb; }
+.top-nav .market-btn[data-market="kc"], .top-nav .market-btn[data-market="cy"] { background: #3fb950; }
+.container { overflow-wrap:anywhere; }
+.search-box input { min-width:0; }
+@media(max-width:540px) {
+  .container { padding:12px; }
+  .card,.summary-box { padding:14px; }
+  .stock-list { grid-template-columns:minmax(0,1fr); }
+  .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  h1 { font-size:23px; }
+}
+</style>
+</head>
+<body>
 <nav class="top-nav">
   <a class="brand" href="search.html">🔍 个股分析</a>
   <a href="../index.html">总览</a>
@@ -26,43 +83,42 @@ h1{color:#58a6ff;margin-bottom:3px}h2{color:#58a6ff;font-size:15px;margin-bottom
   <a class="market-btn" data-market="kc" href="../kc/index.html">KC</a>
   <a class="market-btn" data-market="cy" href="../cy/index.html">CY</a>
 </nav>
-<div class="c">
-<a href="search.html" class="back">← 返回搜索</a>
-<h1>603719.SH 良品铺子 <span style="color:#c9d1d9;font-size:20px">10.13 (+9.99%)</span></h1>
-<p style="color:#8b949e;margin-bottom:15px">行情: 20261222 · 行业: 食品 · 市值40.32亿</p>
+<div class="container">
+  <h1>个股综合分析</h1>
+  <p class="subtitle" id="scope">公司画像 / 财务数据 / 日线结构 / 研究参考</p>
 
-<div class="card" style="border:2px solid #f0883e">
-<div style="color:#f0883e;font-size:16px;font-weight:bold;margin-bottom:8px">★ 已越过前高 · 高于40日线</div>
-<div style="color:#8b949e;font-size:13px">PE 暂缺 · 20261214 结束的走势段：均线上攻。此后 6 根日线累计 +6.41%，20261222 收盘 10.13，已越过前高，高于40日均线。</div>
+  <div class="search-box">
+    <input type="text" id="search" placeholder="输入股票代码 (如 000001 或 600519)" value="603719">
+    <button onclick="doSearch()">分析</button>
+  </div>
 
+  <div class="summary-box"><div class="summary-overall">★ 20261221 结束的走势段：震荡。此后 2 根日线累计 +16.50%，20261223 收盘 10.73，已越过前高，高于40日均线。</div><div style="margin:8px 0;color:#c9d1d9;font-size:14px">📊 ROE 0.9% · 净利同比 113.7% · 营收同比 7.1%</div><div style="margin:8px 0;color:#f85149;font-size:14px">⚠️ 规则核对（本地模型排序）：收盘不低于前高 9.99，近六段没有更高的收盘端点可作参照。 段后价格上涨，但最新大单与特大单合计净额为负，两个观察窗口不同。</div><div class="financial-bar" style="margin-top:10px">报告期 20260930 · 披露 20261030</div></div><div class="card"><h2>603719.SH 良品铺子股份有限公司 <span class="value" style="font-size:18px;margin-left:12px">10.73 · 20261223</span> <span style="color:#8b949e;font-size:13px;margin-left:8px">食品</span></h2><div class="intro">2006年8月诞生于武汉的良品铺子，13年来深耕华中，辐射全国，迄今已有逾2000多家门店遍布华中、华东、华南、西北、西南等13省。良品铺子13年专注高端零食，精选全球32大产地食材，产品超过1000...</div><div class="main-biz">主营: 通过数字化技术融合供应链管理及全渠道销售体系开展高品质休闲食品业务的品牌运营企业</div><div style="color:#8b949e;font-size:13px">湖北武汉市 · 员工4,665人 · 成立2010年 · www.517lppz.com</div><div class="concepts" style="margin-top:10px"><span class="concept-tag">IP经济(谷子经济)</span><span class="concept-tag">三胎概念</span><span class="concept-tag">乳业</span><span class="concept-tag">网红经济</span></div></div><div class="card"><h2>💰 资金动向</h2><div class="metric-grid"><div class="metric"><div class="label">大单及特大单 · 20261223</div><div class="value negative">净流出3431万</div></div><div class="metric"><div class="label">近五笔日度大单净额（含特大单）</div><div class="value positive">+79万</div></div><div class="metric"><div class="label">小单净额</div><div class="value positive">+1790万</div></div><div class="metric"><div class="label">融资融券</div><div class="value" style="font-size:13px">融资余额1.1亿(近5日-0.03亿)</div></div><div class="metric"><div class="label">北向资金</div><div class="value" style="font-size:13px">未进入沪深港通十大成交</div></div><div class="metric"><div class="label">大宗交易</div><div class="value" style="font-size:13px">近30日无大宗交易</div></div></div><div style="margin-top:8px;color:#8b949e;font-size:13px">📊 大单及特大单口径，截至 20261223，不代表特定交易主体</div></div><div class="card"><h2>📰 新闻与板块</h2><div style="margin-bottom:8px">行业: <b>食品</b></div><div style="color:#8b949e;margin-bottom:8px">暂无已核实的申万领涨行业匹配</div><div style="color:#8b949e;font-size:13px">暂无已匹配的近期新闻，不代表没有公告或风险</div></div><div class="card"><h2>财务数据</h2><div class="metric-grid"><div class="metric"><div class="label">PE(TTM)</div><div class="value ">暂缺</div></div><div class="metric"><div class="label">PB</div><div class="value ">2.23</div></div><div class="metric"><div class="label">市值</div><div class="value ">43亿</div></div><div class="metric"><div class="label">ROE</div><div class="value positive">0.9%</div></div><div class="metric"><div class="label">净利润YoY</div><div class="value positive">+113.7%</div></div><div class="metric"><div class="label">营收YoY</div><div class="value positive">+7.1%</div></div><div class="metric"><div class="label">负债率</div><div class="value ">41.3%</div></div><div class="metric"><div class="label">换手率</div><div class="value ">13.98%</div></div></div></div><div class="card"><h2>走势结构分析</h2><p class="intro">V6j 日线规则 · 历史段截至 20261221 · 其后走势未计入该段</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px"><span class="phase-sideways phase-badge">震荡</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">下跌 · 4笔</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">动能无交叉</span><span class="phase-badge" style="background:#21262d;color:#c9d1d9">放量</span></div><div class="metric-grid"><div class="metric"><div class="label">趋势</div><div class="value " style="font-size:14px">下跌</div></div><div class="metric"><div class="label">动能</div><div class="value " style="font-size:14px">无交叉</div></div><div class="metric"><div class="label">MACD</div><div class="value " style="font-size:14px">DIF 在信号线上方 </div></div><div class="metric"><div class="label">量能</div><div class="value " style="font-size:14px">放量</div></div><div class="metric"><div class="label">最新量 / 前20日均量</div><div class="value " style="font-size:14px">7.52</div></div><div class="metric"><div class="label">最新位置</div><div class="value " style="font-size:14px">已越过前高</div></div><div class="metric"><div class="label">历史收盘前高</div><div class="value " style="font-size:14px">9.99</div></div><div class="metric"><div class="label">历史收盘前低</div><div class="value " style="font-size:14px">8.54</div></div></div><div style="margin-top:15px"><b style="color:#f0883e">关键发现</b></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px"> <b>历史收盘边界 8.54 至 9.99</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 近六段端点，不是交易目标或止损</div></div><div style="margin:8px 0;padding:10px;background:#0d1117;border-radius:6px;border-left:3px solid #30363d"><div style="font-size:15px"> <b>最新收盘 10.73，高于40日线 9.28</b></div><div style="color:#8b949e;font-size:13px;margin-top:4px">-> 距末段端点 2 根日线，尚未确认新的走势段</div></div></div>
+
+  <div class="footer">
+    生成时间: 2026-12-23 18:08 · 数据来源: Tushare · V6j 日线结构规则，不预测收益<br>
+    信息仅供参考，请结合自身判断做出投资决策
+  </div>
 </div>
 
-<div class="card"><h2>公司信息</h2>
-<div style="color:#c9d1d9;font-size:14px;margin-bottom:8px">2006年8月诞生于武汉的良品铺子，13年来深耕华中，辐射全国，迄今已有逾2000多家门店遍布华中、华东、华南、西北、西南等13省。良品铺子13年专注高端零食，精选全球32大产地食材，产品超过1000种，口味丰富多样，其中以十二经典产品最为...</div>
-<div style="color:#f0883e;font-weight:bold;font-size:13px">主营: 通过数字化技术融合供应链管理及全渠道销售体系开展高品质休闲食品业务的品牌运营企业</div>
-</div>
-
-<div class="card"><h2>历史走势段 · 端点 20261214</h2>
-<div class="grid">
-<div class="m"><div class="l">阶段</div><div class="v">均线上攻</div></div>
-<div class="m"><div class="l">趋势</div><div class="v">上涨 4笔</div></div>
-<div class="m"><div class="l">动能</div><div class="v">金叉</div></div>
-<div class="m"><div class="l">段均量 / 段前均量</div><div class="v">0.83 倍</div></div>
-<div class="m"><div class="l">近六段收盘前高</div><div class="v">9.99</div></div>
-<div class="m"><div class="l">近六段收盘前低</div><div class="v">8.54</div></div>
-<div class="m"><div class="l">最新40日线</div><div class="v">9.24</div></div>
-<div class="m"><div class="l">最新量 / 前20日均量</div><div class="v">1.62</div></div>
-</div>
-<p>端点需后续交易日确认。历史边界不代表目标价或止损价。</p>
-</div>
-
-<div class="card"><h2>基本面</h2>
-<div class="grid">
-<div class="m"><div class="l">PE(TTM)</div><div class="v">暂缺 · 同业正值中位 29.1（62只）</div></div>
-<div class="m"><div class="l">PB</div><div class="v">2.11 · 同业正值中位 2.0（83只）</div></div>
-<div class="m"><div class="l">市值</div><div class="v">40.32亿</div></div>
-<div class="m"><div class="l">换手率</div><div class="v">2.91%</div></div>
-</div></div>
-
-<div class="ft">仅供研究 · V6j 日线结构规则 · 不预测收益</div>
-</div></body></html>
+<script>
+const params = new URLSearchParams(location.search);
+const signal = params.get('signal');
+if (signal && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(signal) && '603719') {
+  params.set('q','603719');
+  document.querySelector('.top-nav .brand').href='search.html?'+params;
+  document.getElementById('scope').textContent=signal+' 的观察记录 · 本页为最新报告，不是入选时的资料。';
+}
+function doSearch() {
+  var code = document.getElementById('search').value.trim();
+  if (!code) return;
+  // 去掉点和后缀，只保留数字
+  code = code.replace(/[^0-9]/g, '');
+  if (code.length !== 6) { alert('请输入6位股票代码'); return; }
+  window.location.href = 'search.html?q=' + code;
+}
+document.getElementById('search').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') doSearch();
+});
+</script>
+</body>
+</html>
