@@ -1,63 +1,68 @@
 {
   "version": 1,
-  "date": "2026-12-23",
-  "snapshot_id": "20261224T083246_68352a32",
+  "date": "2026-12-24",
+  "snapshot_id": "20261224T175947_00a0d5db",
   "data_quality": {
     "trading_calendar": {
       "status": "current",
-      "asof": "20261223",
-      "report_date": "20261223",
-      "expected_session": "20261223",
-      "cutoff": "20261223",
+      "asof": "20261224",
+      "report_date": "20261224",
+      "expected_session": "20261224",
+      "cutoff": "20261224",
       "sha256": "7cae4c0430ba5834dabfa872f8508be4f469278b569645e3c6ec0141cb8f954d",
       "label": "A股交易日历"
     },
     "index_daily_core": {
       "dataset": "index_daily_core",
-      "status": "current",
+      "status": "lagged",
       "asof": "20261223",
-      "rejected": [],
+      "rejected": [
+        {
+          "partition": "20261224",
+          "reason": "index_daily_core:20261224:not_yet_available"
+        }
+      ],
       "rows": 8,
       "sha256": "08bb0669a052bc84e9f18339e3db0b4176d3c146501018f751d9b2c119d251fb",
       "verified_from": "2026-12-23T10:07:30.033409+00:00",
-      "expected_session": "20261223",
-      "report_date": "20261223",
+      "expected_session": "20261224",
+      "report_date": "20261224",
       "label": "A股指数"
     },
     "moneyflow_ind_dc": {
       "dataset": "moneyflow_ind_dc",
-      "status": "current",
+      "status": "lagged",
       "asof": "20261223",
       "rejected": [],
       "rows": 1102,
       "sha256": "bbf80191b3c748a938a71c752121c0557bec81542badf1a8afabd97ccac78ec0",
       "verified_from": "2026-12-23T15:16:28.222953+00:00",
-      "expected_session": "20261223",
-      "report_date": "20261223",
+      "expected_session": "20261224",
+      "report_date": "20261224",
       "label": "东财行业与概念"
     },
     "moneyflow_ind_ths": {
       "dataset": "moneyflow_ind_ths",
-      "status": "current",
+      "status": "lagged",
       "asof": "20261223",
       "rejected": [],
       "rows": 90,
       "sha256": "cc99b35b1a9c9bac190629b05f572565f5d0479e5f228eb5571442646976f687",
       "verified_from": "2026-12-23T14:53:49.412483+00:00",
-      "expected_session": "20261223",
-      "report_date": "20261223",
+      "expected_session": "20261224",
+      "report_date": "20261224",
       "label": "同花顺行业"
     },
     "sw_daily": {
       "dataset": "sw_daily",
-      "status": "current",
+      "status": "lagged",
       "asof": "20261223",
       "rejected": [],
       "rows": 439,
       "sha256": "468780f0d3840504e044909c712e42934aa892812c7657ba147c4575396252f9",
       "verified_from": "2026-12-23T14:50:08.803765+00:00",
-      "expected_session": "20261223",
-      "report_date": "20261223",
+      "expected_session": "20261224",
+      "report_date": "20261224",
       "label": "申万行业指数"
     },
     "sw_members": {
@@ -69,14 +74,19 @@
     },
     "limit_list_d": {
       "dataset": "limit_list_d",
-      "status": "current",
+      "status": "lagged",
       "asof": "20261223",
-      "rejected": [],
+      "rejected": [
+        {
+          "partition": "20261224",
+          "reason": "limit_list_d:20261224:not_yet_available"
+        }
+      ],
       "rows": 74,
       "sha256": "6a93429c07e713906cacf38bfe0d13a4495aed60c63a3c454676b0ada9ae5e4f",
       "verified_from": "2026-12-23T10:07:30.288713+00:00",
-      "expected_session": "20261223",
-      "report_date": "20261223",
+      "expected_session": "20261224",
+      "report_date": "20261224",
       "label": "涨跌停与炸板"
     },
     "northbound": {
@@ -85,23 +95,23 @@
       "note": "披露口径变化后，不把成交活跃度当作每日净流入；暂停方向性判断。",
       "label": "北向资金"
     },
-    "global": {
-      "status": "snapshot",
-      "asof": "2026-12-23T18:07:26.789919+08:00",
-      "note": "抓取时点报价；不同市场交易时段不同，不作为当日收盘共振证据。",
-      "error": null,
-      "label": "海外市场"
-    },
     "futures": {
       "status": "snapshot",
-      "asof": "2026-12-23T18:07:26.789919+08:00",
+      "asof": "2026-12-24T17:59:47.866174+08:00",
       "note": "抓取时点报价；不同市场交易时段不同，不作为当日收盘共振证据。",
       "error": null,
       "label": "国内期货"
     },
+    "global": {
+      "status": "snapshot",
+      "asof": "2026-12-24T17:59:47.866174+08:00",
+      "note": "抓取时点报价；不同市场交易时段不同，不作为当日收盘共振证据。",
+      "error": null,
+      "label": "海外市场"
+    },
     "news": {
       "status": "cached",
-      "asof": "2026-12-23 18:07:33",
+      "asof": "2026-12-24 17:59:53",
       "note": "来源报道未逐条独立核实；发布时间以原文为准。",
       "rejected_titles": 0,
       "label": "新闻来源"
@@ -112,16 +122,16 @@
     "market_text": "deterministic",
     "news_focus": {
       "status": "fallback",
-      "reason": "HTTP Error 502: Bad Gateway"
+      "reason": "<urlopen error [Errno 61] Connection refused>"
     }
   },
   "auxiliary": {
-    "industry_heat.json": "48203f32b6d5c364b3e128cad34cb4d1157e172f2d85f90520e825dc58005a41",
+    "industry_heat.json": "c63d1466a5d75813eac63078e3cff37b9b88ef857bdb64d5c708e9fdad981abc",
     "static/related.js": "cdfe1b51d51150f9b66366236757d0057197535d5373121aee4949462597fe88"
   },
   "files": {
-    "index.html": "3fccd55677fa87824ea3493d2db55df60bc0da7d30dfe5fd61872a186912757f",
-    "days/2026-12-23.html": "40d3094397c6020c4d5bf6dedbbff1bee4a6665a28e86d0870d34014d4ac07ef",
+    "index.html": "938a90cabd50c33935b64ad2b88dbd90c2aa597f0f48909b2d43d39de9b8461f",
+    "days/2026-12-24.html": "00445bc8b6d280bf618d463332b8f860395640f0a1fc3c946b1bf6333bd50c59",
     "static/style.css": "1e0bb8c880ccd78db169da8a2935eb5b47eac9db2b1acd22a97b5bcc6b742ece",
     "static/pico-2.1.1.min.css": "fbc9a63fc9fc9f72d12fd7fc9806e11fa9f77ae4f9cad146b27003a1119ba3db"
   }
