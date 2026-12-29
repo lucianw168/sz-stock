@@ -1,1 +1,1 @@
-window.CN_OBSERVATIONS={"date": "2026-12-28", "generated_at": "2026-12-29T12:56:20+08:00", "signals": [], "incomplete": [], "supplemental": {}};
+window.CN_OBSERVATIONS={"date": "2026-12-28", "generated_at": "2026-12-29T13:26:41+08:00", "signals": [], "incomplete": [], "supplemental": {}};
